@@ -232,6 +232,7 @@ Route::prefix('v1')->group(function (): void {
 
             Route::get('/careers/applications', [\App\Http\Controllers\Admin\AdminCareerApplicationController::class, 'index']);
             Route::get('/careers/applications/{id}', [\App\Http\Controllers\Admin\AdminCareerApplicationController::class, 'show']);
+            Route::get('/careers/applications/{id}/documents/{documentId}', [\App\Http\Controllers\Admin\AdminCareerApplicationController::class, 'downloadDocument']);
             Route::patch('/careers/applications/{id}/status', [\App\Http\Controllers\Admin\AdminCareerApplicationController::class, 'updateStatus']);
             Route::patch('/careers/applications/{id}/notes', [\App\Http\Controllers\Admin\AdminCareerApplicationController::class, 'updateNotes']);
             Route::post('/careers/applications/{id}/convert-to-driver', [\App\Http\Controllers\Admin\AdminCareerApplicationController::class, 'convertToDriver']);

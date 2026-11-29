@@ -57,11 +57,24 @@ class RideDispatchController extends Controller
         return ApiResponse::data(['rides' => $rides]);
     }
 
+    private function rideAuditLogs(RideRequest $ride)
+    {
+        return AuditLog::with('actor:id,name,email')
+            ->where('subject_type', class_basename(RideRequest::class))
+            ->where('subject_id', $ride->getKey())
+            ->orderByDesc('created_at')
+            ->orderByDesc('id')
+            ->get();
+    }
+
     public function show(string $id): JsonResponse
     {
         $ride = RideRequest::with('assignedDriver')->findOrFail($id);
 
-        return ApiResponse::data(['ride' => $ride]);
+        return ApiResponse::data([
+            'ride' => $ride,
+            'audit_logs' => $this->rideAuditLogs($ride),
+        ]);
     }
 
     public function update(Request $request, string $id): JsonResponse
@@ -150,7 +163,46 @@ class RideDispatchController extends Controller
                 }
             }
 
+            $trackedFields = [
+                'first_name', 'last_name', 'phone', 'email', 'service_type',
+                'driver_tier', 'ride_date', 'ride_time', 'vehicle',
+                'driver_preference', 'pickup_location', 'dropoff_location',
+                'cancellation_reason', 'dispatch_notes',
+            ];
+            $beforeValues = [];
+            foreach ($trackedFields as $field) {
+                $beforeValues[$field] = $ride->{$field};
+            }
+            $beforeDetails = $ride->details ?? [];
+
             $ride->update($validated);
+
+            $changedFields = [];
+            foreach ($trackedFields as $field) {
+                if (array_key_exists($field, $validated) && $validated[$field] !== $beforeValues[$field]) {
+                    $changedFields[$field] = [
+                        'before' => $beforeValues[$field],
+                        'after' => $validated[$field],
+                    ];
+                }
+            }
+            if (array_key_exists('details', $validated)) {
+                foreach (['ride_amount', 'hours', 'passengers', 'security_guards_count', 'security_guard_tier'] as $dk) {
+                    $oldVal = $beforeDetails[$dk] ?? null;
+                    $newVal = $validated['details'][$dk] ?? null;
+                    if ($oldVal !== $newVal) {
+                        $changedFields["details.{$dk}"] = [
+                            'before' => $oldVal,
+                            'after' => $newVal,
+                        ];
+                    }
+                }
+            }
+            if (! empty($changedFields)) {
+                AuditLog::record('ride.updated', $request->user()?->id, [
+                    'changed_fields' => $changedFields,
+                ], $ride);
+            }
 
             if (isset($validated['status']) && $validated['status'] !== $previousStatus) {
                 CustomerMailer::sendRideStatusChanged($ride, $previousStatus, $validated['status']);

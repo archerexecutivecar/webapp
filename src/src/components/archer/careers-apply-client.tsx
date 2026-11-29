@@ -176,14 +176,7 @@ export function CareersApplyClient() {
         if (tiktokHandle.trim()) fd.append("tiktok_handle", tiktokHandle.trim());
         if (followerCount.trim()) fd.append("follower_count", followerCount.trim());
         if (portfolioUrl.trim()) fd.append("portfolio_url", portfolioUrl.trim());
-        const note = [
-          campaignPitch ? `Pitch: ${campaignPitch}` : "",
-          platforms.length ? `Platforms: ${platforms.join(", ")}` : "",
-          tools.length ? `Tools: ${tools.join(", ")}` : "",
-          availability.length ? `Availability: ${availability.join(", ")}` : "",
-          coverNote,
-        ].filter(Boolean).join("\n");
-        if (note) fd.append("cover_note", note);
+        if (coverNote.trim()) fd.append("cover_note", coverNote.trim());
         fd.append(
           "details",
           JSON.stringify({
@@ -217,23 +210,20 @@ export function CareersApplyClient() {
         if (city.trim()) fd.append("city", city.trim());
         fd.append("selected_tier", cur.tier);
         fd.append("years_experience", String(Number(yearsExp) || 0));
-        const note = [
-          startDate ? `Earliest start: ${startDate}` : "",
-          serviceStatus !== "None" ? `Service: ${serviceStatus} (${branch}, ${serviceYears} yrs)` : "",
-          certs.length ? `Certifications: ${certs.join(", ")}` : "",
-          licenseState ? `License state: ${licenseState}` : "",
-          availability.length ? `Availability: ${availability.join(", ")}` : "",
-          coverNote,
-        ].filter(Boolean).join("\n");
-        if (note) fd.append("cover_note", note);
+        if (coverNote.trim()) fd.append("cover_note", coverNote.trim());
         fd.append(
           "details",
           JSON.stringify({
+            role_type: role === "mle" ? "Military & Law Enforcement Chauffeur" : "Professional Chauffeur",
             earliest_start_date: startDate || null,
-            accounts_grown: accountsGrown || null,
-            platforms,
-            tools,
-            campaign_pitch: campaignPitch || null,
+            service_status: serviceStatus,
+            service_branch: serviceStatus !== "None" ? branch.trim() || null : null,
+            service_years: serviceStatus !== "None" && serviceYears !== "" ? Number(serviceYears) : null,
+            certifications: certs,
+            years_licensed: yearsLicensed !== "" ? Number(yearsLicensed) : null,
+            years_experience: yearsExp !== "" ? Number(yearsExp) : null,
+            moving_violations: movingViolations,
+            license_state: licenseState.trim() || null,
             availability,
             how_heard: howHeard,
           })

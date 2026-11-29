@@ -36,6 +36,10 @@ class CareerApplicationDocument extends Model
 
     public function getUrlAttribute(): string
     {
-        return '';
+        if (! $this->id || ! $this->career_application_id) {
+            return '';
+        }
+
+        return "/api/v1/admin/careers/applications/{$this->career_application_id}/documents/{$this->id}";
     }
 }

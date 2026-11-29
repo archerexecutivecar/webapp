@@ -104,6 +104,29 @@ export interface RideRequest {
   updated_at: string;
 }
 
+interface RideAuditLog {
+  id: number;
+  event: string;
+  actor_id: number | null;
+  actor?: { id: number; name: string; email: string } | null;
+  metadata?: Record<string, any> | null;
+  ip_address?: string | null;
+  created_at: string;
+}
+
+const AUDIT_EVENT_LABELS: Record<string, string> = {
+  'booking_request.created': 'Ride Request Created',
+  'ride.phone_booking_created': 'Phone Booking Created',
+  'ride.status_updated': 'Status Changed',
+  'ride.driver_assigned': 'Driver Assigned',
+  'ride.broadcasted': 'Offer Broadcasted',
+  'ride.updated': 'Ride Details Updated',
+  'ride.offer_accepted': 'Driver Accepted Offer',
+  'ride.driver_status_updated': 'Driver Updated Status',
+  'client_car.agreement_recorded': 'Client Car Agreement Recorded',
+  'ride.agreement_overridden': 'Agreement Override',
+};
+
 export default function RidesPage() {
   const router = useRouter();
   const pathname = usePathname();
@@ -125,6 +148,8 @@ export default function RidesPage() {
 
   // Drawer state
   const [selectedRide, setSelectedRide] = useState<RideRequest | null>(null);
+  const [auditLogs, setAuditLogs] = useState<RideAuditLog[]>([]);
+  const [auditLoading, setAuditLoading] = useState(false);
   const [editStatus, setEditStatus] = useState<string>('pending');
   const [editServiceType, setEditServiceType] = useState('hourly');
   const [editPickupTime, setEditPickupTime] = useState('');
@@ -214,9 +239,23 @@ export default function RidesPage() {
     [router, pathname, searchParams],
   );
 
+  const loadRideAuditLogs = useCallback(async (rideId: string) => {
+    try {
+      setAuditLoading(true);
+      const res = await api<{ ride: RideRequest; audit_logs?: RideAuditLog[] }>(`/admin/rides/${rideId}`, { auth: true });
+      setAuditLogs(res.audit_logs ?? []);
+    } catch {
+      setAuditLogs([]);
+    } finally {
+      setAuditLoading(false);
+    }
+  }, []);
+
   const openDrawer = (ride: RideRequest) => {
     deepLinkOpenedRef.current = ride.id;
     setSelectedRide(ride);
+    setAuditLogs([]);
+    loadRideAuditLogs(ride.id);
     setEditServiceType(ride.service_type || 'hourly');
     setEditPickupTime(`${ride.ride_date} ${ride.ride_time}`);
     setEditVehicle(ride.vehicle || 'Chevrolet Traverse');
@@ -326,6 +365,7 @@ export default function RidesPage() {
       setRides((prev) => prev.map((r) => (r.id === res.ride.id ? res.ride : r)));
       setSelectedRide(res.ride);
       setEditStatus(res.ride.status);
+      loadRideAuditLogs(res.ride.id);
       setSuccess(`Ride ${res.ride.reference} saved successfully.`);
       setTimeout(() => setSuccess(null), 3000);
     } catch (err) {
@@ -348,6 +388,7 @@ export default function RidesPage() {
       setRides((prev) => prev.map((r) => (r.id === res.ride.id ? res.ride : r)));
       setSelectedRide(res.ride);
       setEditStatus(res.ride.status);
+      loadRideAuditLogs(res.ride.id);
       setSuccess(res.message);
       setTimeout(() => setSuccess(null), 3500);
     } catch (err) {
@@ -370,6 +411,7 @@ export default function RidesPage() {
       setRides((prev) => prev.map((r) => (r.id === res.ride.id ? res.ride : r)));
       setSelectedRide(res.ride);
       setEditStatus(res.ride.status);
+      loadRideAuditLogs(res.ride.id);
       setSuccess(res.message);
       setTimeout(() => setSuccess(null), 3000);
     } catch (err) {
@@ -475,6 +517,7 @@ export default function RidesPage() {
       setRides((prev) => prev.map((r) => (r.id === res.ride.id ? res.ride : r)));
       setSelectedRide(res.ride);
       setEditStatus(res.ride.status);
+      loadRideAuditLogs(res.ride.id);
       setCancelPanelOpen(false);
       setSelectedCancelReason('');
       setNewCancelReason('');
@@ -805,14 +848,14 @@ export default function RidesPage() {
         title={
           selectedRide ? (
             <span className="font-mono">
-              {selectedRide.reference} · {selectedRide.first_name} {selectedRide.last_name || ''}
+              {selectedRide.reference} · {[selectedRide.first_name, selectedRide.last_name].filter((v) => v && v !== '-').join(' ')}
             </span>
           ) : (
             'Ride'
           )
         }
         subtitle={selectedRide ? renderStatusBadge(selectedRide.status) : undefined}
-        width={560}
+        width={580}
       >
         {selectedRide ? (
             <div className="space-y-5 text-xs">
@@ -821,7 +864,7 @@ export default function RidesPage() {
                 <div>
                   <label className="text-[10px] font-bold uppercase text-muted-foreground block mb-1">Client Name</label>
                   <div className="font-bold text-foreground">
-                    {selectedRide.first_name} {selectedRide.last_name || ''}
+                    {[selectedRide.first_name, selectedRide.last_name].filter((v) => v && v !== '-').join(' ')}
                   </div>
                   {(selectedRide.customer_id || selectedRide.email) && (
                     <Link
@@ -866,13 +909,14 @@ export default function RidesPage() {
               </div>
 
               {/* Row 2: Vehicle, Tier, Hours, Passengers */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3 bg-muted/20 p-3 rounded-lg border border-border">
-                <div>
+              <div className="grid grid-cols-2 md:grid-cols-6 gap-3 bg-muted/20 p-3 rounded-lg border border-border">
+                <div className="col-span-2 md:col-span-2">
                   <label className="text-[10px] font-bold uppercase text-muted-foreground block mb-1">Vehicle</label>
                   <select
                     value={editVehicle}
                     onChange={(e) => setEditVehicle(e.target.value)}
-                    className="w-full h-7 px-2 rounded border border-border bg-background text-foreground text-xs"
+                    style={{ minHeight: 'auto' }}
+                    className="w-full h-8 px-2 rounded border border-border bg-background text-foreground text-xs"
                   >
                     <option value="Chevrolet Traverse">Chevrolet Traverse</option>
                     <option value="Chevrolet Suburban">Chevrolet Suburban</option>
@@ -883,12 +927,13 @@ export default function RidesPage() {
                     <option value="Client Car Service">Client Car Service</option>
                   </select>
                 </div>
-                <div>
+                <div className="col-span-2 md:col-span-2">
                   <label className="text-[10px] font-bold uppercase text-muted-foreground block mb-1">Tier</label>
                   <select
                     value={editTier}
                     onChange={(e) => setEditTier(e.target.value)}
-                    className="w-full h-7 px-2 rounded border border-border bg-background text-foreground text-xs"
+                    style={{ minHeight: 'auto' }}
+                    className="w-full h-8 px-2 rounded border border-border bg-background text-foreground text-xs"
                   >
                     <option value="1">Tier 1 · Essential</option>
                     <option value="2">Tier 2 · Executive</option>
@@ -896,22 +941,24 @@ export default function RidesPage() {
                     <option value="4">Tier 4 · Armed</option>
                   </select>
                 </div>
-                <div>
+                <div className="col-span-1">
                   <label className="text-[10px] font-bold uppercase text-muted-foreground block mb-1">Hours</label>
                   <input
                     type="number"
                     value={editHours}
                     onChange={(e) => setEditHours(e.target.value)}
-                    className="w-full h-7 px-2 rounded border border-border bg-background text-foreground text-xs"
+                    style={{ minHeight: 'auto' }}
+                    className="w-full h-8 px-2 rounded border border-border bg-background text-foreground text-xs"
                   />
                 </div>
-                <div>
+                <div className="col-span-1">
                   <label className="text-[10px] font-bold uppercase text-muted-foreground block mb-1">Passengers</label>
                   <input
                     type="number"
                     value={editPassengers}
                     onChange={(e) => setEditPassengers(e.target.value)}
-                    className="w-full h-7 px-2 rounded border border-border bg-background text-foreground text-xs"
+                    style={{ minHeight: 'auto' }}
+                    className="w-full h-8 px-2 rounded border border-border bg-background text-foreground text-xs"
                   />
                 </div>
               </div>
@@ -968,14 +1015,15 @@ export default function RidesPage() {
                 </div>
               )}
 
-              {/* Add-on Security Checkbox matching Screenshot 2 & 7 */}
+              {/* Add-on Security Checkbox */}
               <div className="p-3 rounded-lg border border-border bg-card space-y-2.5">
-                <label className="flex items-center gap-2 cursor-pointer font-bold text-foreground">
+                <label className="flex items-center gap-2.5 cursor-pointer font-bold text-foreground">
                   <input
                     type="checkbox"
                     checked={editSecurityAddon}
                     onChange={(e) => setEditSecurityAddon(e.target.checked)}
-                    className="rounded border-border text-primary focus:ring-primary"
+                    style={{ width: 16, height: 16, minHeight: 'auto', flexShrink: 0 }}
+                    className="rounded border-border text-primary focus:ring-primary accent-[#E48243]"
                   />
                   <span>Add-on security for the ride</span>
                 </label>
@@ -1343,21 +1391,66 @@ export default function RidesPage() {
                 );
               })()}
 
-              {/* Status Log Timeline */}
-              <div className="space-y-2 border-t border-border pt-3">
-                <div className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Status Log</div>
-                <div className="space-y-1.5">
-                  <div className="text-[11px] text-muted-foreground flex items-center justify-between">
-                    <span>New request · {selectedRide.request_type || 'Website'}</span>
-                    <span className="text-[10px]">{new Date(selectedRide.created_at).toLocaleDateString()}</span>
+              {/* Activity & Audit Log Timeline */}
+              <div className="space-y-2.5 border-t border-border pt-3">
+                <div className="flex items-center justify-between">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                    Activity &amp; Audit Log ({auditLogs.length})
                   </div>
-                  {selectedRide.assigned_driver && (
-                    <div className="text-[11px] text-muted-foreground flex items-center justify-between">
-                      <span>Driver assigned · {selectedRide.assigned_driver.name}</span>
-                      <span className="text-[10px]">Allocated</span>
-                    </div>
-                  )}
+                  {auditLoading && <span className="text-[10px] text-muted-foreground">Loading...</span>}
                 </div>
+                {auditLogs.length === 0 && !auditLoading ? (
+                  <div className="space-y-1.5">
+                    <div className="text-[11px] text-muted-foreground flex items-center justify-between">
+                      <span>New request · {selectedRide.request_type || 'Website'}</span>
+                      <span className="text-[10px]">{new Date(selectedRide.created_at).toLocaleString()}</span>
+                    </div>
+                    {selectedRide.assigned_driver && (
+                      <div className="text-[11px] text-muted-foreground flex items-center justify-between">
+                        <span>Driver assigned · {selectedRide.assigned_driver.name}</span>
+                        <span className="text-[10px]">Allocated</span>
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
+                    {auditLogs.map((log) => {
+                      const meta = log.metadata || {};
+                      const label = AUDIT_EVENT_LABELS[log.event] || log.event;
+                      let detail = '';
+                      if (meta.before?.status !== undefined && meta.after?.status !== undefined) {
+                        detail = `${meta.before.status} → ${meta.after.status}`;
+                      } else if (meta.changed_fields) {
+                        const keys = Object.keys(meta.changed_fields);
+                        detail = keys.map((k) => {
+                          const ch = meta.changed_fields[k];
+                          return `${k.replace('details.', '').replace(/_/g, ' ')}: ${ch?.before ?? '—'} → ${ch?.after ?? '—'}`;
+                        }).join(' · ');
+                      } else if (meta.after?.assigned_driver_id) {
+                        const d = drivers.find((dr) => String(dr.id) === String(meta.after.assigned_driver_id));
+                        detail = d ? `Assigned to ${d.name}` : `Driver #${meta.after.assigned_driver_id}`;
+                      } else if (meta.recipients_count !== undefined) {
+                        detail = `Sent to ${meta.recipients_count} qualified operators`;
+                      } else if (meta.reference) {
+                        detail = `Ref ${meta.reference}${meta.type ? ` (${meta.type})` : ''}`;
+                      }
+                      return (
+                        <div key={log.id} className="p-2 rounded bg-muted/20 border border-border/60 text-[11px] space-y-0.5">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-semibold text-foreground">{label}</span>
+                            <span className="text-[10px] text-muted-foreground whitespace-nowrap">
+                              {new Date(log.created_at).toLocaleString()}
+                            </span>
+                          </div>
+                          {detail && <div className="text-[10.5px] text-muted-foreground break-words">{detail}</div>}
+                          <div className="text-[10px] text-muted-foreground/80">
+                            By {log.actor?.name || 'System / Public'}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             </div>
         ) : null}

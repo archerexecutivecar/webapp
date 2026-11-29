@@ -90,27 +90,85 @@ export function LocationAutocompleteInput({
     return () => document.removeEventListener('mousedown', onMouseDown);
   }, []);
 
-  const handleInputChange = (val: string) => {
+  const handleInputChange = async (val: string) => {
     setQuery(val);
     onChange(val);
 
-    if (!val.trim() || val.length < 2) {
+    const trimmed = val.trim();
+    if (!trimmed || trimmed.length < 2) {
       setPredictions([]);
       setOpen(false);
       return;
     }
 
-    if (autocompleteServiceRef.current) {
+    const fallbackLocal = () => {
+      const travelLocations = [
+        'Teterboro Airport (TEB), Industrial Ave, Teterboro, NJ',
+        'John F. Kennedy International Airport (JFK), Queens, NY',
+        'Newark Liberty International Airport (EWR), Newark, NJ',
+        'LaGuardia Airport (LGA), Queens, NY',
+        'Westchester County Airport (HPN), White Plains, NY',
+      ];
+      const matches = travelLocations.filter((loc) => loc.toLowerCase().includes(trimmed.toLowerCase()));
+      if (matches.length > 0) {
+        setPredictions(matches.map((m, idx) => ({ description: m, place_id: `local-${idx}` })));
+        setOpen(true);
+      } else {
+        setPredictions([]);
+        setOpen(false);
+      }
+    };
+
+    let places = (window as any)?.google?.maps?.places;
+    if (!places && (window as any)?.google?.maps?.importLibrary) {
+      try {
+        places = await (window as any).google.maps.importLibrary('places');
+      } catch {
+        // ignore
+      }
+    }
+
+    // 1. Prefer Places API (New) AutocompleteSuggestion
+    if (places?.AutocompleteSuggestion?.fetchAutocompleteSuggestions) {
+      try {
+        setLoading(true);
+        const resp = await places.AutocompleteSuggestion.fetchAutocompleteSuggestions({
+          input: trimmed,
+          includedRegionCodes: ['us'],
+        });
+        const items: PlacePrediction[] = (resp?.suggestions ?? [])
+          .map((s: any, idx: number) => ({
+            place_id: s?.placePrediction?.placeId || `place-${idx}`,
+            description: s?.placePrediction?.text?.toString() || '',
+          }))
+          .filter((x: PlacePrediction) => x.description);
+        setLoading(false);
+        if (items.length > 0) {
+          setPredictions(items);
+          setOpen(true);
+          return;
+        }
+        fallbackLocal();
+        return;
+      } catch {
+        setLoading(false);
+        // Fall through to legacy AutocompleteService / local fallback
+      }
+    }
+
+    // 2. Legacy AutocompleteService fallback (only if Places API New is unavailable)
+    const svc = autocompleteServiceRef.current || (places?.AutocompleteService ? new places.AutocompleteService() : null);
+    if (svc) {
       setLoading(true);
-      autocompleteServiceRef.current.getPlacePredictions(
+      svc.getPlacePredictions(
         {
-          input: val,
+          input: trimmed,
           types: ['geocode', 'establishment'],
           componentRestrictions: { country: 'us' },
         },
-        (results: any[], status: string) => {
+        (results: any[] | null, status: string) => {
           setLoading(false);
-          if (status === 'OK' && results) {
+          if (status === 'OK' && results && results.length > 0) {
             setPredictions(
               results.map((r: any) => ({
                 description: r.description,
@@ -119,26 +177,14 @@ export function LocationAutocompleteInput({
             );
             setOpen(true);
           } else {
-            setPredictions([]);
+            fallbackLocal();
           }
         }
       );
-    } else {
-      const travelLocations = [
-        'Teterboro Airport (TEB), Industrial Ave, Teterboro, NJ',
-        'John F. Kennedy International Airport (JFK), Queens, NY',
-        'Newark Liberty International Airport (EWR), Newark, NJ',
-        'LaGuardia Airport (LGA), Queens, NY',
-        'Westchester County Airport (HPN), White Plains, NY',
-      ];
-      const matches = travelLocations.filter((loc) => loc.toLowerCase().includes(val.toLowerCase()));
-      if (matches.length > 0) {
-        setPredictions(matches.map((m, idx) => ({ description: m, place_id: `local-${idx}` })));
-        setOpen(true);
-      } else {
-        setPredictions([]);
-      }
+      return;
     }
+
+    fallbackLocal();
   };
 
   const inputClass = compact
@@ -183,7 +229,9 @@ export function LocationAutocompleteInput({
               setPredictions([]);
               setOpen(false);
             }}
-            className="absolute right-2 p-1 text-muted-foreground hover:text-foreground"
+            style={{ background: 'transparent', border: 'none', padding: 4, minHeight: 'auto', width: 'auto' }}
+            className="absolute right-2 text-muted-foreground hover:text-foreground"
+            aria-label={`Clear ${label}`}
           >
             <X className="h-3.5 w-3.5" />
           </button>

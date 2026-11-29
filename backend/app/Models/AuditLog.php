@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use LogicException;
 
 /** Append-only: rows may be created but never updated or deleted through Eloquent. */
@@ -21,6 +22,11 @@ class AuditLog extends Model
     {
         static::updating(fn () => throw new LogicException('Audit logs are immutable.'));
         static::deleting(fn () => throw new LogicException('Audit logs are immutable.'));
+    }
+
+    public function actor(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'actor_id');
     }
 
     /** Never pass secrets (passwords, tokens) in $metadata. */

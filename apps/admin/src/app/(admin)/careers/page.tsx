@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
-import { api, ApiError } from '@/lib/api';
+import { api, API_BASE, ApiError, tokenStore } from '@/lib/api';
 import { RightDrawer } from '@/components/RightDrawer';
 
 interface CareerDocument {
@@ -56,6 +56,25 @@ interface CareerApplication {
   job?: { id: number; title: string; slug: string; department: string };
   documents?: CareerDocument[];
 }
+
+const DETAIL_LABELS: Record<string, string> = {
+  role_type: 'Role Track',
+  earliest_start_date: 'Earliest Start Date',
+  service_status: 'Military / LE Service',
+  service_branch: 'Branch / Agency',
+  service_years: 'Years of Service',
+  certifications: 'Certifications',
+  years_licensed: 'Years Licensed',
+  years_experience: 'Professional Driving Exp (yrs)',
+  moving_violations: 'Moving Violations (Last 3 yrs)',
+  license_state: 'License State',
+  availability: 'Availability',
+  how_heard: 'How Heard About Archer',
+  platforms: 'Platforms',
+  tools: 'Tools',
+  accounts_grown: 'Accounts Grown',
+  campaign_pitch: 'Campaign Pitch',
+};
 
 const STATUS_COLORS: Record<string, { bg: string; color: string; border: string }> = {
   new: { bg: 'rgba(59, 130, 246, 0.12)', color: '#3b82f6', border: 'rgba(59, 130, 246, 0.3)' },
@@ -255,6 +274,37 @@ export default function AdminCareersPage() {
     }
   };
 
+  const handleDocumentAction = async (endpoint: string, fileName: string, mode: 'view' | 'download') => {
+    try {
+      const token = tokenStore.get();
+      const separator = endpoint.includes('?') ? '&' : '?';
+      const url = `${API_BASE}${endpoint}${mode === 'view' ? `${separator}inline=1` : ''}`;
+      const res = await fetch(url, {
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+      });
+      if (!res.ok) {
+        const json = await res.json().catch(() => null);
+        throw new Error(json?.error?.message || 'Unable to load document.');
+      }
+      const blob = await res.blob();
+      const blobUrl = URL.createObjectURL(blob);
+      if (mode === 'view') {
+        window.open(blobUrl, '_blank', 'noopener,noreferrer');
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 60_000);
+      } else {
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = fileName || 'document';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(blobUrl);
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to open document.');
+    }
+  };
+
   const handleJobStatusChange = async (jobId: number, nextStatus: string) => {
     try {
       await api(`/admin/careers/jobs/${jobId}/status`, {
@@ -335,54 +385,17 @@ export default function AdminCareersPage() {
   return (
     <div style={{ maxWidth: 1200, margin: '0 auto', padding: '24px 20px' }}>
       {/* Top Header */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24 }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16, marginBottom: 24 }}>
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <h1 style={{ margin: 0, fontSize: '1.6rem', fontWeight: 700, color: 'var(--text)' }}>
-              Careers & Recruitment
-            </h1>
-            <Link
-              href="/settings/careers"
-              title="Click to go to dedicated ON/OFF switch"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 6,
-                padding: '4px 10px',
-                borderRadius: 999,
-                fontSize: '0.72rem',
-                fontWeight: 700,
-                textDecoration: 'none',
-                background: featureEnabled ? 'rgba(34, 197, 94, 0.12)' : 'rgba(239, 68, 68, 0.12)',
-                color: featureEnabled ? '#22c55e' : '#ef4444',
-                border: `1px solid ${featureEnabled ? 'rgba(34, 197, 94, 0.3)' : 'rgba(239, 68, 68, 0.3)'}`,
-              }}
-            >
-              <span style={{ width: 8, height: 8, borderRadius: '50%', background: featureEnabled ? '#22c55e' : '#ef4444' }} />
-              {featureEnabled ? 'FEATURE ON' : 'FEATURE OFF'} · Toggle Switch ↗
-            </Link>
-          </div>
+          <h1 style={{ margin: 0, fontSize: '1.6rem', fontWeight: 700, color: 'var(--text)' }}>
+            Careers & Recruitment
+          </h1>
           <p style={{ margin: '4px 0 0', color: 'var(--muted)', fontSize: '0.85rem' }}>
             Manage job postings, applicant credentials, tier qualifications, and hiring pipeline.
           </p>
         </div>
 
         <div style={{ display: 'flex', gap: 10 }}>
-          <Link
-            href="/settings/careers"
-            style={{
-              padding: '8px 14px',
-              borderRadius: 6,
-              background: 'var(--surface-2)',
-              border: '1px solid var(--border)',
-              color: 'var(--text)',
-              fontSize: '0.82rem',
-              fontWeight: 500,
-              textDecoration: 'none',
-            }}
-          >
-            ⚙️ Feature Switch URL
-          </Link>
           <button
             onClick={openNewJobModal}
             style={{
@@ -466,15 +479,16 @@ export default function AdminCareersPage() {
       {activeTab === 'applications' && (
         <div>
           {/* Filter Bar */}
-          <div style={{ display: 'flex', gap: 12, marginBottom: 16, flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: 12, marginBottom: 16, flexWrap: 'wrap', alignItems: 'center' }}>
             <input
               type="text"
               placeholder="Search by name, email, phone, or APP code..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               style={{
-                flex: 1,
-                minWidth: 240,
+                flex: '1 1 280px',
+                width: 'auto',
+                minWidth: 220,
                 background: 'var(--surface-1)',
                 border: '1px solid var(--border)',
                 borderRadius: 6,
@@ -488,6 +502,9 @@ export default function AdminCareersPage() {
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value)}
               style={{
+                width: 'auto',
+                minWidth: 165,
+                flexShrink: 0,
                 background: 'var(--surface-1)',
                 border: '1px solid var(--border)',
                 borderRadius: 6,
@@ -509,6 +526,9 @@ export default function AdminCareersPage() {
               value={filterJobId}
               onChange={(e) => setFilterJobId(e.target.value)}
               style={{
+                width: 'auto',
+                minWidth: 190,
+                flexShrink: 0,
                 background: 'var(--surface-1)',
                 border: '1px solid var(--border)',
                 borderRadius: 6,
@@ -527,7 +547,7 @@ export default function AdminCareersPage() {
           </div>
 
           {/* Applications Table */}
-          <div style={{ background: 'var(--surface-1)', border: '1px solid var(--border)', borderRadius: 8, overflow: 'hidden' }}>
+          <div style={{ background: 'var(--surface-1)', border: '1px solid var(--border)', borderRadius: 8, overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.84rem' }}>
               <thead>
                 <tr style={{ background: 'var(--surface-2)', borderBottom: '1px solid var(--border)' }}>
@@ -586,7 +606,7 @@ export default function AdminCareersPage() {
                               color: 'var(--text)',
                             }}
                           >
-                            📎 {app.documents?.length || 0} files
+                            📎 {app.documents?.length || 0} {(app.documents?.length || 0) === 1 ? 'file' : 'files'}
                           </span>
                         </td>
                         <td style={{ padding: '12px 14px' }}>
@@ -681,7 +701,25 @@ export default function AdminCareersPage() {
                               </a>
                             </div>
                           )}
-                          {app.resume_name && <div style={{ color: 'var(--muted)' }}>📄 {app.resume_name}</div>}
+                          {app.resume_name && (
+                            <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 4 }}>
+                              <span style={{ color: 'var(--muted)' }}>📄 {app.resume_name}</span>
+                              <button
+                                type="button"
+                                onClick={() => handleDocumentAction(`/admin/influencer-applications/${app.id}/resume`, app.resume_name || 'resume.pdf', 'view')}
+                                style={{ fontSize: '0.72rem', padding: '2px 7px', borderRadius: 4, background: 'var(--surface-1)', border: '1px solid var(--border)', color: '#c59b27', cursor: 'pointer', fontWeight: 600 }}
+                              >
+                                View
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleDocumentAction(`/admin/influencer-applications/${app.id}/resume`, app.resume_name || 'resume.pdf', 'download')}
+                                style={{ fontSize: '0.72rem', padding: '2px 7px', borderRadius: 4, background: 'var(--surface-1)', border: '1px solid var(--border)', color: '#c59b27', cursor: 'pointer', fontWeight: 600 }}
+                              >
+                                Download
+                              </button>
+                            </div>
+                          )}
                         </td>
                         <td style={{ padding: '14px 16px' }}>
                           <select
@@ -947,6 +985,18 @@ export default function AdminCareersPage() {
                   {selectedApp.license_number || 'N/A'}
                 </div>
               </div>
+              <div style={{ padding: 12, background: 'var(--surface-2)', borderRadius: 6 }}>
+                <span style={{ fontSize: '0.7rem', color: 'var(--muted)', textTransform: 'uppercase' }}>City / Location</span>
+                <div style={{ fontSize: '0.85rem', color: 'var(--text)', marginTop: 2 }}>
+                  {selectedApp.city || 'N/A'}
+                </div>
+              </div>
+              <div style={{ padding: 12, background: 'var(--surface-2)', borderRadius: 6 }}>
+                <span style={{ fontSize: '0.7rem', color: 'var(--muted)', textTransform: 'uppercase' }}>Years Experience</span>
+                <div style={{ fontSize: '0.85rem', color: 'var(--text)', marginTop: 2 }}>
+                  {selectedApp.years_experience !== null && selectedApp.years_experience !== undefined ? `${selectedApp.years_experience} yrs` : 'N/A'}
+                </div>
+              </div>
             </div>
 
             {selectedApp.details && Object.keys(selectedApp.details).length > 0 && (
@@ -960,7 +1010,7 @@ export default function AdminCareersPage() {
                     .map(([k, v]) => (
                       <div key={k} style={{ padding: 10, background: 'var(--surface-2)', borderRadius: 6 }}>
                         <span style={{ fontSize: '0.68rem', color: 'var(--muted)', textTransform: 'uppercase' }}>
-                          {k.replace(/_/g, ' ')}
+                          {DETAIL_LABELS[k] || k.replace(/_/g, ' ')}
                         </span>
                         <div style={{ fontSize: '0.82rem', color: 'var(--text)', marginTop: 2 }}>
                           {Array.isArray(v) ? v.join(', ') : typeof v === 'boolean' ? (v ? 'Yes' : 'No') : String(v)}
@@ -1010,23 +1060,40 @@ export default function AdminCareersPage() {
                           {doc.file_name} · {doc.file_size ? `${Math.round(doc.file_size / 1024)} KB` : ''}
                         </div>
                       </div>
-                      <a
-                        href={doc.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        style={{
-                          fontSize: '0.75rem',
-                          padding: '4px 10px',
-                          borderRadius: 4,
-                          background: 'var(--surface-1)',
-                          border: '1px solid var(--border)',
-                          color: '#c59b27',
-                          textDecoration: 'none',
-                          fontWeight: 600,
-                        }}
-                      >
-                        Download / View ↗
-                      </a>
+                      <div style={{ display: 'flex', gap: 8 }}>
+                        <button
+                          type="button"
+                          onClick={() => handleDocumentAction(`/admin/careers/applications/${selectedApp.id}/documents/${doc.id}`, doc.file_name, 'view')}
+                          style={{
+                            fontSize: '0.75rem',
+                            padding: '4px 10px',
+                            borderRadius: 4,
+                            background: 'var(--surface-1)',
+                            border: '1px solid var(--border)',
+                            color: '#c59b27',
+                            cursor: 'pointer',
+                            fontWeight: 600,
+                          }}
+                        >
+                          View ↗
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleDocumentAction(`/admin/careers/applications/${selectedApp.id}/documents/${doc.id}`, doc.file_name, 'download')}
+                          style={{
+                            fontSize: '0.75rem',
+                            padding: '4px 10px',
+                            borderRadius: 4,
+                            background: 'var(--surface-1)',
+                            border: '1px solid var(--border)',
+                            color: '#c59b27',
+                            cursor: 'pointer',
+                            fontWeight: 600,
+                          }}
+                        >
+                          Download ↓
+                        </button>
+                      </div>
                     </div>
                   ))}
                 </div>

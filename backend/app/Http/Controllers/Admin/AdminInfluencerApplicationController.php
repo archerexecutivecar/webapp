@@ -74,16 +74,19 @@ class AdminInfluencerApplicationController extends Controller
         ]);
     }
 
-    public function downloadResume(int $id): StreamedResponse|JsonResponse
+    public function downloadResume(Request $request, int $id): StreamedResponse|JsonResponse
     {
         $application = InfluencerApplication::findOrFail($id);
         if (! $application->resume_path || ! Storage::disk('local')->exists($application->resume_path)) {
             return ApiResponse::error('resume_not_found', 'No resume uploaded for this application.', 404);
         }
 
-        return Storage::disk('local')->download(
-            $application->resume_path,
-            $application->resume_name ?: 'resume.pdf'
-        );
+        $name = $application->resume_name ?: 'resume.pdf';
+
+        if ($request->boolean('inline')) {
+            return Storage::disk('local')->response($application->resume_path, $name);
+        }
+
+        return Storage::disk('local')->download($application->resume_path, $name);
     }
 }

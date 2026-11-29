@@ -207,4 +207,65 @@ class CareersFeatureTest extends TestCase
             'status' => 'hired',
         ]);
     }
+
+    public function test_admin_can_view_and_download_career_application_documents_and_structured_details(): void
+    {
+        [$user, $headers] = $this->actingAsRole('super_admin');
+
+        $job = CareerJob::create([
+            'title' => 'Executive Chauffeur',
+            'slug' => 'executive-chauffeur-doc-test',
+            'department' => 'Chauffeur Operations',
+            'location' => 'New Jersey',
+            'employment_type' => 'Full-Time',
+            'description' => 'Executive transport.',
+            'status' => 'published',
+        ]);
+
+        $resumeFile = UploadedFile::fake()->create('candidate_resume.pdf', 120, 'application/pdf');
+        $details = [
+            'role_type' => 'Military & Law Enforcement Chauffeur',
+            'earliest_start_date' => '2026-12-01',
+            'service_status' => 'Current / Reserve',
+            'service_branch' => 'US Army',
+            'service_years' => 3,
+            'certifications' => ["Valid Driver's License", 'NJ SORA'],
+            'license_state' => 'NJ',
+            'availability' => ['Weekdays', 'Weekends'],
+        ];
+
+        $res = $this->postJson("/api/v1/careers/jobs/{$job->id}/apply", [
+            'full_name' => 'Alex Mercer',
+            'email' => 'alex.mercer@example.com',
+            'phone' => '+15551112222',
+            'city' => 'Newark, NJ',
+            'selected_tier' => 'Tier 1 · Essential',
+            'years_experience' => 4,
+            'cover_note' => 'Looking forward to joining Archer.',
+            'details' => json_encode($details),
+            'resume' => $resumeFile,
+        ]);
+        $res->assertCreated();
+
+        $app = CareerApplication::with('documents')->where('email', 'alex.mercer@example.com')->firstOrFail();
+        $this->assertEquals('Looking forward to joining Archer.', $app->cover_note);
+        $this->assertEquals('US Army', $app->details['service_branch'] ?? null);
+        $this->assertCount(1, $app->documents);
+
+        $doc = $app->documents->first();
+        $this->assertEquals("/api/v1/admin/careers/applications/{$app->id}/documents/{$doc->id}", $doc->url);
+
+        // Unauthenticated request is rejected
+        $this->getJson($doc->url)->assertUnauthorized();
+
+        // Admin download (attachment)
+        $downloadRes = $this->withHeaders($headers)->get($doc->url);
+        $downloadRes->assertOk();
+        $this->assertStringContainsString('attachment', (string) $downloadRes->headers->get('content-disposition'));
+
+        // Admin inline view
+        $viewRes = $this->withHeaders($headers)->get("{$doc->url}?inline=1");
+        $viewRes->assertOk();
+        $this->assertStringContainsString('inline', (string) $viewRes->headers->get('content-disposition'));
+    }
 }

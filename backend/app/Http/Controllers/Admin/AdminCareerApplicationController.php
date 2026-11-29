@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
 use App\Models\CareerApplication;
+use App\Models\CareerApplicationDocument;
 use App\Models\Driver;
 use App\Models\DriverTier;
 use App\Models\SiteTier;
@@ -13,6 +14,8 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Storage;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class AdminCareerApplicationController extends Controller
 {
@@ -174,5 +177,24 @@ class AdminCareerApplicationController extends Controller
                 'message' => "Candidate {$application->full_name} successfully converted to Driver profile (ID: {$driver->id}).",
             ]);
         });
+    }
+
+    public function downloadDocument(Request $request, int $id, int $documentId): StreamedResponse|JsonResponse
+    {
+        $doc = CareerApplicationDocument::where('career_application_id', $id)
+            ->where('id', $documentId)
+            ->firstOrFail();
+
+        if (! $doc->file_path || ! Storage::disk('local')->exists($doc->file_path)) {
+            return ApiResponse::error('document_not_found', 'Document file not found in storage.', 404);
+        }
+
+        $headers = $doc->mime_type ? ['Content-Type' => $doc->mime_type] : [];
+
+        if ($request->boolean('inline')) {
+            return Storage::disk('local')->response($doc->file_path, $doc->file_name ?: 'document', $headers);
+        }
+
+        return Storage::disk('local')->download($doc->file_path, $doc->file_name ?: 'document', $headers);
     }
 }
