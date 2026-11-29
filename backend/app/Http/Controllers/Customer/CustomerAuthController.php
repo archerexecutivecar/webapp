@@ -56,10 +56,18 @@ class CustomerAuthController extends Controller
             'expires_at' => now()->addMinutes(LoginCode::TTL_MINUTES),
         ]);
 
-        Mail::raw(
-            "Your Archer sign-in code is {$code}.\n\nIt expires in ".LoginCode::TTL_MINUTES." minutes. If you didn't ask for it, you can ignore this email.",
-            fn ($m) => $m->to($email)->subject('Your Archer sign-in code')
-        );
+        $tpl = \App\Models\EmailTemplate::render('customer_sign_in_code', [
+            'code' => $code,
+            'ttl_minutes' => (string) LoginCode::TTL_MINUTES,
+            'email' => $email,
+        ]);
+
+        if ($tpl['is_active']) {
+            Mail::raw(
+                $tpl['body'],
+                fn ($m) => $m->to($email)->subject($tpl['subject'])
+            );
+        }
         AuditLog::record('customer.code_requested', $user->getKey());
 
         return ApiResponse::data([

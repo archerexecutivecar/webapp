@@ -11,6 +11,7 @@ interface PlatformSettings {
   cancellation_window_hours: number;
   customer_notice_channel: string;
   email_notifications_enabled?: boolean;
+  auth_emails_enabled?: boolean;
   phone_notifications_enabled?: boolean;
   driver_btn_step1: string;
   driver_btn_step2: string;
@@ -25,6 +26,7 @@ export default function SettingsPage() {
     cancellation_window_hours: 24,
     customer_notice_channel: 'SMS + email',
     email_notifications_enabled: false,
+    auth_emails_enabled: true,
     phone_notifications_enabled: true,
     driver_btn_step1: 'On my way',
     driver_btn_step2: 'At your doorstep',
@@ -271,6 +273,23 @@ export default function SettingsPage() {
 
             <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, cursor: 'pointer', fontSize: '0.82rem' }}>
               <span>
+                <strong style={{ display: 'block', color: 'var(--text)' }}>Auth &amp; Password Reset Emails</strong>
+                <span style={{ fontSize: '0.73rem', color: settings.auth_emails_enabled !== false ? '#16a34a' : '#d97706' }}>
+                  {settings.auth_emails_enabled !== false
+                    ? 'Enabled — sign-in codes & password resets active'
+                    : 'Suppressed — sign-in codes & password reset emails blocked'}
+                </span>
+              </span>
+              <input
+                type="checkbox"
+                checked={settings.auth_emails_enabled !== false}
+                onChange={(e) => handleSave({ auth_emails_enabled: e.target.checked })}
+                style={{ width: 18, height: 18, accentColor: '#E87722' }}
+              />
+            </label>
+
+            <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, cursor: 'pointer', fontSize: '0.82rem' }}>
+              <span>
                 <strong style={{ display: 'block', color: 'var(--text)' }}>Phone / SMS Notifications</strong>
                 <span style={{ fontSize: '0.73rem', color: 'var(--muted)' }}>
                   Alternative channel when email is disabled
@@ -283,6 +302,23 @@ export default function SettingsPage() {
                 style={{ width: 18, height: 18, accentColor: '#E87722' }}
               />
             </label>
+
+            <div style={{ paddingTop: 6 }}>
+              <Link
+                href="/settings/emails"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 6,
+                  fontSize: '0.8rem',
+                  fontWeight: 600,
+                  color: 'var(--accent)',
+                  textDecoration: 'none',
+                }}
+              >
+                Customize Outgoing Email Templates &amp; Placeholders →
+              </Link>
+            </div>
           </div>
         </div>
 

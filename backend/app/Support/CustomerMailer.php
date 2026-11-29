@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Models\EmailTemplate;
 use App\Models\RideRequest;
 use App\Models\User;
 use Illuminate\Support\Facades\Log;
@@ -29,21 +30,18 @@ class CustomerMailer
             $name = $user->name ?: 'Valued Customer';
             $loginUrl = self::portalUrl('login');
 
-            $body = "Hello {$name},\n\n"
-                . "Welcome to Archer Executive Transportation. Your customer account is now active.\n\n"
-                . "With your Archer account, you can access our private client portal anytime to:\n"
-                . "  • View upcoming reservations and itinerary details\n"
-                . "  • Track your assigned chauffeur and vehicle live\n"
-                . "  • Access past ride history and receipts\n\n"
-                . "Sign in to your portal here:\n"
-                . "{$loginUrl}\n\n"
-                . "Our dispatch team is available 24/7 if you need any assistance: (848) 231-9997 or dispatch@archerexecutivecar.com.\n\n"
-                . "Thank you for choosing Archer Executive Transportation.\n\n"
-                . "Warm regards,\n"
-                . "The Archer Executive Team";
+            $tpl = EmailTemplate::render('customer_welcome', [
+                'customer_name' => $name,
+                'login_url' => $loginUrl,
+                'dispatch_phone' => '(848) 231-9997',
+                'dispatch_email' => 'dispatch@archerexecutivecar.com',
+            ]);
+            if (! $tpl['is_active']) {
+                return;
+            }
 
-            Mail::raw($body, function ($m) use ($user) {
-                $m->to($user->email, $user->name)->subject('Welcome to Archer Executive Transportation');
+            Mail::raw($tpl['body'], function ($m) use ($user, $tpl) {
+                $m->to($user->email, $user->name)->subject($tpl['subject']);
             });
         } catch (\Throwable $e) {
             Log::warning('Failed sending welcome email to customer: ' . $e->getMessage(), ['user_id' => $user->id]);
@@ -70,24 +68,26 @@ class CustomerMailer
             $service = $ride->service_type ? ucfirst(str_replace('_', ' ', $ride->service_type)) : 'Executive Chauffeur';
             $vehicle = $ride->vehicle ?: 'Executive Fleet';
 
-            $body = "Hello {$name},\n\n"
-                . "Thank you for booking with Archer Executive Transportation. Your reservation has been registered with dispatch.\n\n"
-                . "Reservation Details:\n"
-                . "  • Confirmation Reference: {$ride->reference}\n"
-                . "  • Service: {$service}\n"
-                . "  • Date & Time: {$date}{$time}\n"
-                . "  • Pickup Location: {$pickup}\n"
-                . "  • Destination: {$dropoff}\n"
-                . "  • Vehicle: {$vehicle}\n\n"
-                . "Manage & Track Your Ride:\n"
-                . "You can view your itinerary, chauffeur assignment, and live status at:\n"
-                . "{$portalUrl}\n\n"
-                . "Need to adjust your reservation? Our dispatch desk is at your service 24/7 at (848) 231-9997 or dispatch@archerexecutivecar.com.\n\n"
-                . "Best regards,\n"
-                . "Archer Executive Transportation Dispatch";
+            $bodyVars = [
+                'customer_name' => $name,
+                'reference' => $ride->reference,
+                'service' => $service,
+                'date_time' => "{$date}{$time}",
+                'pickup' => $pickup,
+                'dropoff' => $dropoff,
+                'vehicle' => $vehicle,
+                'portal_url' => $portalUrl,
+                'dispatch_phone' => '(848) 231-9997',
+                'dispatch_email' => 'dispatch@archerexecutivecar.com',
+            ];
 
-            Mail::raw($body, function ($m) use ($ride, $name) {
-                $m->to($ride->email, $name)->subject("Booking Confirmed: {$ride->reference} - Archer Executive Transportation");
+            $tpl = EmailTemplate::render('booking_confirmation', $bodyVars);
+            if (! $tpl['is_active']) {
+                return;
+            }
+
+            Mail::raw($tpl['body'], function ($m) use ($ride, $name, $tpl) {
+                $m->to($ride->email, $name)->subject($tpl['subject']);
             });
         } catch (\Throwable $e) {
             Log::warning('Failed sending booking confirmation email: ' . $e->getMessage(), ['ride_id' => $ride->id]);
@@ -116,11 +116,10 @@ class CustomerMailer
             $label = $statusLabels[$newStatus] ?? ucfirst(str_replace('_', ' ', $newStatus));
             $portalUrl = self::portalUrl('rides/' . $ride->id);
 
-            $driverInfo = '';
-            if ($ride->assignedDriver && in_array($newStatus, ['dispatched', 'in_progress'], true)) {
-                $driverName = $ride->assignedDriver->name;
-                $driverInfo = "\nAssigned Chauffeur:\n  • Name: {$driverName}\n";
-            }
+            $driverName = $ride->assignedDriver?->name ?? '';
+            $driverBlock = ($driverName !== '' && in_array($newStatus, ['dispatched', 'in_progress'], true))
+                ? "\nAssigned Chauffeur:\n  • Name: {$driverName}\n"
+                : '';
 
             $date = $ride->ride_date ?: 'Scheduled date';
             $time = $ride->ride_time ? " at {$ride->ride_time}" : '';
@@ -130,22 +129,28 @@ class CustomerMailer
                 ? "Cancellation Reason: {$ride->cancellation_reason}\n"
                 : '';
 
-            $body = "Hello {$name},\n\n"
-                . "Your Archer Executive reservation ({$ride->reference}) has an update.\n\n"
-                . "Current Status: {$label}\n"
-                . $cancelLine
-                . "Date & Time: {$date}{$time}\n"
-                . "Pickup: {$pickup}\n"
-                . "Destination: {$dropoff}\n"
-                . $driverInfo . "\n"
-                . "View live tracking and updates in your Archer portal:\n"
-                . "{$portalUrl}\n\n"
-                . "If you need immediate assistance, call dispatch at (848) 231-9997.\n\n"
-                . "Best regards,\n"
-                . "Archer Executive Transportation";
+            $tpl = EmailTemplate::render('ride_status_changed', [
+                'customer_name' => $name,
+                'reference' => $ride->reference,
+                'status_label' => $label,
+                'old_status' => $oldStatus,
+                'new_status' => $newStatus,
+                'cancellation_reason' => (string) ($ride->cancellation_reason ?? ''),
+                'cancellation_line' => $cancelLine,
+                'date_time' => "{$date}{$time}",
+                'pickup' => $pickup,
+                'dropoff' => $dropoff,
+                'driver_name' => $driverName,
+                'driver_block' => $driverBlock,
+                'portal_url' => $portalUrl,
+                'dispatch_phone' => '(848) 231-9997',
+            ]);
+            if (! $tpl['is_active']) {
+                return;
+            }
 
-            Mail::raw($body, function ($m) use ($ride, $name, $label) {
-                $m->to($ride->email, $name)->subject("Ride Update ({$ride->reference}): {$label} - Archer Executive");
+            Mail::raw($tpl['body'], function ($m) use ($ride, $name, $tpl) {
+                $m->to($ride->email, $name)->subject($tpl['subject']);
             });
         } catch (\Throwable $e) {
             Log::warning('Failed sending status change email: ' . $e->getMessage(), ['ride_id' => $ride->id, 'new_status' => $newStatus]);

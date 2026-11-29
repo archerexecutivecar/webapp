@@ -211,6 +211,9 @@ Route::prefix('v1')->group(function (): void {
             Route::get('/platform-settings', [\App\Http\Controllers\Admin\PlatformSettingsController::class, 'show']);
             Route::put('/platform-settings', [\App\Http\Controllers\Admin\PlatformSettingsController::class, 'update']);
             Route::post('/platform-settings/reset', [\App\Http\Controllers\Admin\PlatformSettingsController::class, 'reset']);
+            Route::get('/email-templates', [\App\Http\Controllers\Admin\EmailTemplateController::class, 'index']);
+            Route::put('/email-templates/{key}', [\App\Http\Controllers\Admin\EmailTemplateController::class, 'update']);
+            Route::post('/email-templates/{key}/reset', [\App\Http\Controllers\Admin\EmailTemplateController::class, 'reset']);
             Route::get('/integrations', [\App\Http\Controllers\Admin\IntegrationSettingsController::class, 'show']);
             Route::put('/integrations', [\App\Http\Controllers\Admin\IntegrationSettingsController::class, 'update']);
             Route::get('/brand-settings', [\App\Http\Controllers\Admin\BrandSettingsController::class, 'show']);

@@ -131,4 +131,26 @@ class CustomerNotificationEmailsTest extends TestCase
         $this->assertCount(1, $messages);
         $this->assertStringContainsString('Ride Update (ARC-TEST99): Chauffeur Dispatched', $messages[0]->getOriginalMessage()->getSubject());
     }
+
+    public function test_auth_emails_toggle_controls_sign_in_and_reset_emails_independently(): void
+    {
+        // Outgoing notifications OFF, Auth emails ON (default) -> auth emails still send
+        PlatformSetting::current()->update([
+            'email_notifications_enabled' => false,
+            'auth_emails_enabled' => true,
+        ]);
+
+        \Illuminate\Support\Facades\Mail::raw('Your code is 123456', fn ($m) => $m->to('test@example.com')->subject('Your Archer sign-in code'));
+        \Illuminate\Support\Facades\Mail::raw('General update', fn ($m) => $m->to('test@example.com')->subject('Booking Confirmed: ARC-1234'));
+
+        $this->assertCount(1, $this->sentMessages());
+        $this->assertSame('Your Archer sign-in code', $this->sentMessages()[0]->getOriginalMessage()->getSubject());
+
+        // Auth emails OFF -> auth/reset emails are also suppressed
+        PlatformSetting::current()->update(['auth_emails_enabled' => false]);
+        \Illuminate\Support\Facades\Mail::raw('Your code is 654321', fn ($m) => $m->to('test@example.com')->subject('Your Archer sign-in code'));
+        \Illuminate\Support\Facades\Mail::raw('Reset link', fn ($m) => $m->to('test@example.com')->subject('Reset Password Notification'));
+
+        $this->assertCount(1, $this->sentMessages());
+    }
 }

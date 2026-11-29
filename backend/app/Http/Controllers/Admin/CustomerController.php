@@ -131,16 +131,18 @@ class CustomerController extends Controller
 
         AuditLog::record('customer.credentials_reset', $request->user()->getKey(), ['customer_id' => $user->id], $user);
 
-        Mail::raw(
-            "Hello {$user->name},
+        $tpl = \App\Models\EmailTemplate::render('customer_credentials_reset', [
+            'customer_name' => $user->name ?: 'Valued Customer',
+            'email' => $user->email,
+            'dispatch_phone' => '(848) 231-9997',
+        ]);
 
-Archer has reset your sign-in details at your request. Any previous password has been removed and you have been signed out of all devices.
-
-To sign in, open the Archer customer portal, enter your email address and use the one-time code we email you. You can then set a new password from your account.
-
-If you did not ask for this, please call Archer dispatch.",
-            fn ($m) => $m->to($user->email)->subject('Your Archer sign-in has been reset')
-        );
+        if ($tpl['is_active']) {
+            Mail::raw(
+                $tpl['body'],
+                fn ($m) => $m->to($user->email)->subject($tpl['subject'])
+            );
+        }
 
         return ApiResponse::data(['message' => 'Credentials reset. The customer was emailed and can sign in with an emailed code.', 'has_password' => false]);
     }

@@ -17,6 +17,7 @@ class PlatformSetting extends Model
         'cancellation_window_hours',
         'customer_notice_channel',
         'email_notifications_enabled',
+        'auth_emails_enabled',
         'phone_notifications_enabled',
         'driver_btn_step1',
         'driver_btn_step2',
@@ -27,6 +28,7 @@ class PlatformSetting extends Model
     protected $casts = [
         'careers_enabled' => 'boolean',
         'email_notifications_enabled' => 'boolean',
+        'auth_emails_enabled' => 'boolean',
         'phone_notifications_enabled' => 'boolean',
     ];
 
@@ -39,6 +41,7 @@ class PlatformSetting extends Model
             'cancellation_window_hours' => 24,
             'customer_notice_channel' => 'SMS + email',
             'email_notifications_enabled' => false,
+            'auth_emails_enabled' => true,
             'phone_notifications_enabled' => true,
             'driver_btn_step1' => 'On my way',
             'driver_btn_step2' => 'At your doorstep',
@@ -65,6 +68,23 @@ class PlatformSetting extends Model
             return (bool) (static::current()->email_notifications_enabled ?? false);
         } catch (\Throwable) {
             return false;
+        }
+    }
+
+    public static function authEmailsEnabled(): bool
+    {
+        if (config('mail.suppress_all', false)) {
+            return false;
+        }
+
+        try {
+            if (! Schema::hasTable('platform_settings') || ! Schema::hasColumn('platform_settings', 'auth_emails_enabled')) {
+                return true;
+            }
+
+            return (bool) (static::current()->auth_emails_enabled ?? true);
+        } catch (\Throwable) {
+            return true;
         }
     }
 

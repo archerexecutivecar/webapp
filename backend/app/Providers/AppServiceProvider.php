@@ -28,18 +28,23 @@ class AppServiceProvider extends ServiceProvider
         // MAIL_MAILER=brevo sends through Brevo's HTTP API using BREVO_API_KEY.
         Mail::extend('brevo', fn (array $config) => new BrevoTransport((string) ($config['key'] ?? '')));
 
-        // Global kill-switch: suppress all outgoing email notifications while disabled in Platform Settings.
+        // Global kill-switch: enforce Outgoing Email Notifications and Auth & Password Reset Email toggles.
         Event::listen(MessageSending::class, function (MessageSending $event) {
             $subject = (string) $event->message->getSubject();
+            $lower = strtolower($subject);
+            $isAuthEmail = str_contains($lower, 'sign-in')
+                || str_contains($lower, 'reset password')
+                || str_contains($lower, 'password reset');
 
-            // Authentication & security verification codes must never be blocked by notification kill-switch
-            if (
-                str_contains($subject, 'sign-in code') ||
-                str_contains($subject, 'Reset Password') ||
-                str_contains(strtolower($subject), 'code') ||
-                config('mail.default') === 'brevo' ||
-                $subject === 's'
-            ) {
+            if ($isAuthEmail) {
+                if (! PlatformSetting::authEmailsEnabled()) {
+                    Log::info('Outbound auth/password-reset email suppressed (auth_emails_enabled = false).', [
+                        'subject' => $subject,
+                    ]);
+
+                    return false;
+                }
+
                 return true;
             }
 
