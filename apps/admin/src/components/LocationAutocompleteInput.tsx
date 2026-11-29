@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { MapPin, Navigation, X } from 'lucide-react';
-import { resolveGoogleMapsBrowserKey } from '@/lib/google-maps-key';
+import { resolveGoogleMapsConfig } from '@/lib/google-maps-key';
 
 interface PlacePrediction {
   description: string;
@@ -38,6 +38,7 @@ export function LocationAutocompleteInput({
   const autocompleteServiceRef = useRef<any>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const mapsReadyRef = useRef(false);
+  const countryCodesRef = useRef<string[]>(['us']);
 
   useEffect(() => {
     setQuery(value);
@@ -55,8 +56,11 @@ export function LocationAutocompleteInput({
         return;
       }
 
-      const apiKey = await resolveGoogleMapsBrowserKey();
-      if (!apiKey || cancelled) return;
+      const cfg = await resolveGoogleMapsConfig();
+      if (cancelled) return;
+      countryCodesRef.current = cfg.countryCodes;
+      const apiKey = cfg.browserKey;
+      if (!apiKey) return;
 
       if (!document.getElementById('google-maps-script')) {
         const script = document.createElement('script');
@@ -132,16 +136,30 @@ export function LocationAutocompleteInput({
     if (places?.AutocompleteSuggestion?.fetchAutocompleteSuggestions) {
       try {
         setLoading(true);
-        const resp = await places.AutocompleteSuggestion.fetchAutocompleteSuggestions({
-          input: trimmed,
-          includedRegionCodes: ['us'],
-        });
-        const items: PlacePrediction[] = (resp?.suggestions ?? [])
-          .map((s: any, idx: number) => ({
-            place_id: s?.placePrediction?.placeId || `place-${idx}`,
-            description: s?.placePrediction?.text?.toString() || '',
-          }))
-          .filter((x: PlacePrediction) => x.description);
+        const mapSuggestions = (resp: any): PlacePrediction[] =>
+          (resp?.suggestions ?? [])
+            .map((s: any, idx: number) => ({
+              place_id: s?.placePrediction?.placeId || `place-${idx}`,
+              description: s?.placePrediction?.text?.toString() || s?.placePrediction?.text?.text || '',
+            }))
+            .filter((x: PlacePrediction) => x.description);
+
+        let items = mapSuggestions(
+          await places.AutocompleteSuggestion.fetchAutocompleteSuggestions({
+            input: trimmed,
+            includedRegionCodes: countryCodesRef.current,
+          })
+        );
+
+        // If region-restricted search returned no results, retry globally for admin dispatchers
+        if (items.length === 0 && countryCodesRef.current.length > 0) {
+          items = mapSuggestions(
+            await places.AutocompleteSuggestion.fetchAutocompleteSuggestions({
+              input: trimmed,
+            })
+          );
+        }
+
         setLoading(false);
         if (items.length > 0) {
           setPredictions(items);
