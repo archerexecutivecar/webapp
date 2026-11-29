@@ -212,21 +212,21 @@ export default function AdminSocialClubPage() {
         <button
           type="button"
           onClick={() => setTab('posts')}
-          className={`px-4 py-2 text-xs font-semibold border-b-2 ${tab === 'posts' ? 'border-amber-500 text-foreground' : 'border-transparent text-muted-foreground'}`}
+          className={`px-4 py-2 text-xs font-semibold bg-transparent hover:bg-muted/40 rounded-none border-0 border-b-2 ${tab === 'posts' ? 'border-amber-500 text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'}`}
         >
           Posts &amp; Events ({posts.length})
         </button>
         <button
           type="button"
           onClick={() => setTab('members')}
-          className={`px-4 py-2 text-xs font-semibold border-b-2 ${tab === 'members' ? 'border-amber-500 text-foreground' : 'border-transparent text-muted-foreground'}`}
+          className={`px-4 py-2 text-xs font-semibold bg-transparent hover:bg-muted/40 rounded-none border-0 border-b-2 ${tab === 'members' ? 'border-amber-500 text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'}`}
         >
           Club Members ({membersCount})
         </button>
         <button
           type="button"
           onClick={() => setTab('settings')}
-          className={`px-4 py-2 text-xs font-semibold border-b-2 ${tab === 'settings' ? 'border-amber-500 text-foreground' : 'border-transparent text-muted-foreground'}`}
+          className={`px-4 py-2 text-xs font-semibold bg-transparent hover:bg-muted/40 rounded-none border-0 border-b-2 ${tab === 'settings' ? 'border-amber-500 text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'}`}
         >
           Page Settings
         </button>
@@ -249,8 +249,8 @@ export default function AdminSocialClubPage() {
                   <h3 className="text-sm font-bold text-foreground mt-1">{p.title}</h3>
                 </div>
                 <div className="flex gap-2">
-                  <button type="button" onClick={() => openEdit(p)} className="px-2.5 py-1 rounded border border-border text-[11px] hover:bg-muted">Edit</button>
-                  <button type="button" onClick={() => handleDelete(p.id)} className="px-2.5 py-1 rounded border border-red-500/40 text-red-500 text-[11px] hover:bg-red-500/10">Delete</button>
+                  <button type="button" onClick={() => openEdit(p)} className="px-2.5 py-1 rounded bg-transparent border border-border text-foreground text-[11px] hover:bg-muted">Edit</button>
+                  <button type="button" onClick={() => handleDelete(p.id)} className="px-2.5 py-1 rounded bg-transparent border border-red-500/40 text-red-500 text-[11px] hover:bg-red-500/10">Delete</button>
                 </div>
               </div>
               <p className="text-xs text-muted-foreground line-clamp-3">{p.body}</p>
@@ -271,7 +271,7 @@ export default function AdminSocialClubPage() {
                       <button
                         type="button"
                         onClick={() => handleModerateComment(c.id, c.status === 'approved' ? 'hidden' : 'approved')}
-                        className="shrink-0 px-2 py-0.5 rounded border border-border text-[10px]"
+                        className="shrink-0 px-2 py-0.5 rounded bg-transparent border border-border text-foreground hover:bg-muted text-[10px]"
                       >
                         {c.status === 'approved' ? 'Hide' : 'Approve'}
                       </button>

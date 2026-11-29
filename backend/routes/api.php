@@ -236,6 +236,7 @@ Route::prefix('v1')->group(function (): void {
             Route::patch('/careers/applications/{id}/status', [\App\Http\Controllers\Admin\AdminCareerApplicationController::class, 'updateStatus']);
             Route::patch('/careers/applications/{id}/notes', [\App\Http\Controllers\Admin\AdminCareerApplicationController::class, 'updateNotes']);
             Route::post('/careers/applications/{id}/convert-to-driver', [\App\Http\Controllers\Admin\AdminCareerApplicationController::class, 'convertToDriver']);
+            Route::delete('/careers/applications/{id}', [\App\Http\Controllers\Admin\AdminCareerApplicationController::class, 'destroy']);
 
             // Separate Influencer Marketing Applications Management
             Route::get('/influencer-applications', [\App\Http\Controllers\Admin\AdminInfluencerApplicationController::class, 'index']);

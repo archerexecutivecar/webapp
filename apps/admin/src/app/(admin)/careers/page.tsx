@@ -274,6 +274,26 @@ export default function AdminCareersPage() {
     }
   };
 
+  const handleDeleteApplication = async (app: CareerApplication) => {
+    if (!confirm(`Delete application ${app.reference_code} for ${app.full_name}? This cannot be undone.`)) return;
+    try {
+      setStatusUpdating(true);
+      setError(null);
+      await api(`/admin/careers/applications/${app.id}`, {
+        method: 'DELETE',
+        auth: true,
+      });
+      setApplications((prev) => prev.filter((a) => a.id !== app.id));
+      setSelectedApp(null);
+      setSuccess(`Application ${app.reference_code} deleted.`);
+      setTimeout(() => setSuccess(null), 3000);
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : 'Failed to delete application.');
+    } finally {
+      setStatusUpdating(false);
+    }
+  };
+
   const handleDocumentAction = async (endpoint: string, fileName: string, mode: 'view' | 'download') => {
     try {
       const token = tokenStore.get();
@@ -1125,26 +1145,45 @@ export default function AdminCareersPage() {
                   marginBottom: 8,
                 }}
               />
-              <button
-                type="button"
-                disabled={notesUpdating}
-                onClick={() => {
-                  const el = document.getElementById('app-internal-notes') as HTMLTextAreaElement;
-                  if (el) handleSaveNotes(selectedApp.id, el.value);
-                }}
-                style={{
-                  background: 'var(--surface-2)',
-                  border: '1px solid var(--border)',
-                  color: 'var(--text)',
-                  padding: '6px 14px',
-                  borderRadius: 4,
-                  fontSize: '0.76rem',
-                  cursor: 'pointer',
-                  fontWeight: 600,
-                }}
-              >
-                {notesUpdating ? 'Saving...' : 'Save Notes'}
-              </button>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
+                <button
+                  type="button"
+                  disabled={notesUpdating}
+                  onClick={() => {
+                    const el = document.getElementById('app-internal-notes') as HTMLTextAreaElement;
+                    if (el) handleSaveNotes(selectedApp.id, el.value);
+                  }}
+                  style={{
+                    background: 'var(--surface-2)',
+                    border: '1px solid var(--border)',
+                    color: 'var(--text)',
+                    padding: '6px 14px',
+                    borderRadius: 4,
+                    fontSize: '0.76rem',
+                    cursor: 'pointer',
+                    fontWeight: 600,
+                  }}
+                >
+                  {notesUpdating ? 'Saving...' : 'Save Notes'}
+                </button>
+                <button
+                  type="button"
+                  disabled={statusUpdating}
+                  onClick={() => handleDeleteApplication(selectedApp)}
+                  style={{
+                    background: 'rgba(239, 68, 68, 0.12)',
+                    border: '1px solid rgba(239, 68, 68, 0.35)',
+                    color: '#ef4444',
+                    padding: '6px 14px',
+                    borderRadius: 4,
+                    fontSize: '0.76rem',
+                    cursor: 'pointer',
+                    fontWeight: 600,
+                  }}
+                >
+                  Delete Application
+                </button>
+              </div>
             </div>
           </div>
         )}

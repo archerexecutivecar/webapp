@@ -85,16 +85,24 @@ export function Text({ label, ...p }: { label: string } & React.InputHTMLAttribu
   return <Field label={label}><input name={slug(label)} {...p} className={inputCls} /></Field>;
 }
 
-type PlacesConfig = { apiKey: string; countries: string[] };
+type ServiceAreaConfig = {
+  center_lat: number | null;
+  center_lng: number | null;
+  radius_km: number | null;
+  strict_bounds: boolean;
+} | null;
+
+type PlacesConfig = { apiKey: string; countries: string[]; serviceArea: ServiceAreaConfig };
 let placesBootPromise: Promise<PlacesConfig> | null = null;
 
 function loadGooglePlaces(): Promise<PlacesConfig> {
-  if (typeof window === "undefined") return Promise.resolve({ apiKey: "", countries: ["us"] });
+  if (typeof window === "undefined") return Promise.resolve({ apiKey: "", countries: ["us"], serviceArea: null });
   if (placesBootPromise) return placesBootPromise;
 
   placesBootPromise = (async () => {
     let apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || "";
     let countries = ["us"];
+    let serviceArea: ServiceAreaConfig = null;
     try {
       const res = await fetch(`${API_BASE}/integrations/public`, { headers: { Accept: "application/json" } });
       const json = await res.json().catch(() => null);
@@ -102,13 +110,16 @@ function loadGooglePlaces(): Promise<PlacesConfig> {
       if (Array.isArray(json?.data?.google_maps_country_codes) && json.data.google_maps_country_codes.length > 0) {
         countries = json.data.google_maps_country_codes.map((c: unknown) => String(c).toLowerCase());
       }
+      if (json?.data?.google_maps_service_area) {
+        serviceArea = json.data.google_maps_service_area;
+      }
     } catch {
       // fall back to env
     }
 
-    if (!apiKey) return { apiKey: "", countries };
+    if (!apiKey) return { apiKey: "", countries, serviceArea };
     const g = (window as unknown as { google?: { maps?: { places?: unknown } } }).google;
-    if (g?.maps?.places) return { apiKey, countries };
+    if (g?.maps?.places) return { apiKey, countries, serviceArea };
 
     await new Promise<void>((resolve) => {
       const existing = document.getElementById("google-maps-script") as HTMLScriptElement | null;
@@ -128,7 +139,7 @@ function loadGooglePlaces(): Promise<PlacesConfig> {
       document.head.appendChild(script);
     });
 
-    return { apiKey, countries };
+    return { apiKey, countries, serviceArea };
   })();
 
   return placesBootPromise;
@@ -163,11 +174,13 @@ export function AddressText({
   const [predictions, setPredictions] = useState<{ id: string; description: string }[]>([]);
   const [open, setOpen] = useState(false);
   const countriesRef = useRef<string[]>(["us"]);
+  const serviceAreaRef = useRef<ServiceAreaConfig>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     void loadGooglePlaces().then((cfg) => {
       countriesRef.current = cfg.countries;
+      serviceAreaRef.current = cfg.serviceArea;
     });
   }, []);
 
@@ -200,10 +213,25 @@ export function AddressText({
     // 1. Try Places API (New) AutocompleteSuggestion if available
     if (places?.AutocompleteSuggestion?.fetchAutocompleteSuggestions) {
       try {
-        const resp = await places.AutocompleteSuggestion.fetchAutocompleteSuggestions({
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const req: any = {
           input: trimmed,
           includedRegionCodes: countriesRef.current,
-        });
+        };
+        const sa = serviceAreaRef.current;
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const gMaps = (window as any)?.google?.maps;
+        if (sa?.center_lat && sa?.center_lng && sa?.radius_km && gMaps?.Circle) {
+          const bounds = new gMaps.Circle({
+            center: { lat: sa.center_lat, lng: sa.center_lng },
+            radius: sa.radius_km * 1000,
+          }).getBounds();
+          if (bounds) {
+            if (sa.strict_bounds) req.locationRestriction = bounds;
+            else req.locationBias = bounds;
+          }
+        }
+        const resp = await places.AutocompleteSuggestion.fetchAutocompleteSuggestions(req);
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const items = (resp?.suggestions ?? []).map((s: any, idx: number) => ({
           id: s?.placePrediction?.placeId || String(idx),

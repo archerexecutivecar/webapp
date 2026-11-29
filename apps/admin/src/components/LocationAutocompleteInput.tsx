@@ -144,29 +144,21 @@ export function LocationAutocompleteInput({
             }))
             .filter((x: PlacePrediction) => x.description);
 
-        let items = mapSuggestions(
+        const items = mapSuggestions(
           await places.AutocompleteSuggestion.fetchAutocompleteSuggestions({
             input: trimmed,
             includedRegionCodes: countryCodesRef.current,
           })
         );
 
-        // If region-restricted search returned no results, retry globally for admin dispatchers
-        if (items.length === 0 && countryCodesRef.current.length > 0) {
-          items = mapSuggestions(
-            await places.AutocompleteSuggestion.fetchAutocompleteSuggestions({
-              input: trimmed,
-            })
-          );
-        }
-
         setLoading(false);
         if (items.length > 0) {
           setPredictions(items);
           setOpen(true);
-          return;
+        } else {
+          setPredictions([]);
+          setOpen(false);
         }
-        fallbackLocal();
         return;
       } catch {
         setLoading(false);

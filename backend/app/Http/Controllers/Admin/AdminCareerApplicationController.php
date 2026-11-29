@@ -197,4 +197,35 @@ class AdminCareerApplicationController extends Controller
 
         return Storage::disk('local')->download($doc->file_path, $doc->file_name ?: 'document', $headers);
     }
+
+    public function destroy(Request $request, int $id): JsonResponse
+    {
+        $application = CareerApplication::with('documents')->findOrFail($id);
+
+        foreach ($application->documents as $doc) {
+            if ($doc->file_path && Storage::disk('local')->exists($doc->file_path)) {
+                Storage::disk('local')->delete($doc->file_path);
+            }
+        }
+
+        $meta = [
+            'application_id' => $application->id,
+            'reference_code' => $application->reference_code,
+            'full_name' => $application->full_name,
+            'email' => $application->email,
+        ];
+
+        $application->documents()->delete();
+        $application->delete();
+
+        AuditLog::record(
+            'careers.application_deleted',
+            $request->user()?->id,
+            $meta
+        );
+
+        return ApiResponse::data([
+            'message' => 'Application deleted.',
+        ]);
+    }
 }

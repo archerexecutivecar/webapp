@@ -108,20 +108,79 @@ export function LocationAutocompleteInput({
     return () => document.removeEventListener('mousedown', onMouseDown);
   }, []);
 
-  const handleInputChange = (val: string) => {
+  const handleInputChange = async (val: string) => {
     setQuery(val);
     onChange(val, null);
     setActiveIndex(-1);
 
-    if (!val.trim() || val.length < 2) {
+    const trimmed = val.trim();
+    if (!trimmed || trimmed.length < 2) {
       setPredictions([]);
       setOpen(false);
       return;
     }
 
+    let bounds: any = null;
+    if (config?.serviceArea?.center_lat && config?.serviceArea?.center_lng && config?.serviceArea?.radius_km) {
+      try {
+        const googleMaps = (window as any).google?.maps;
+        if (googleMaps) {
+          const center = new googleMaps.LatLng(config.serviceArea.center_lat, config.serviceArea.center_lng);
+          const circle = new googleMaps.Circle({ center, radius: config.serviceArea.radius_km * 1000 });
+          bounds = circle.getBounds();
+        }
+      } catch {
+        // Fallback if geometry fails
+      }
+    }
+
+    let places = (window as any).google?.maps?.places;
+    if (!places && (window as any).google?.maps?.importLibrary) {
+      try {
+        places = await (window as any).google.maps.importLibrary('places');
+      } catch {
+        // ignore
+      }
+    }
+
+    // 1. Prefer Places API (New) AutocompleteSuggestion
+    if (places?.AutocompleteSuggestion?.fetchAutocompleteSuggestions) {
+      try {
+        const newReq: any = { input: trimmed };
+        if (config?.countryCodes && config.countryCodes.length > 0) {
+          newReq.includedRegionCodes = config.countryCodes;
+        }
+        if (bounds) {
+          if (config?.serviceArea?.strict_bounds) {
+            newReq.locationRestriction = bounds;
+          } else {
+            newReq.locationBias = bounds;
+          }
+        }
+        const resp = await places.AutocompleteSuggestion.fetchAutocompleteSuggestions(newReq);
+        const items: PlacePrediction[] = (resp?.suggestions ?? [])
+          .map((s: any, idx: number) => ({
+            place_id: s?.placePrediction?.placeId || `place-${idx}`,
+            description: s?.placePrediction?.text?.toString() || s?.placePrediction?.text?.text || '',
+          }))
+          .filter((x: PlacePrediction) => x.description);
+        if (items.length > 0) {
+          setPredictions(items);
+          setOpen(true);
+        } else {
+          setPredictions([]);
+          setOpen(false);
+        }
+        return;
+      } catch {
+        // Fall through to legacy AutocompleteService
+      }
+    }
+
+    // 2. Legacy AutocompleteService fallback
     if (autocompleteServiceRef.current) {
       const req: any = {
-        input: val,
+        input: trimmed,
         types: ['geocode', 'establishment'],
       };
 
@@ -129,23 +188,11 @@ export function LocationAutocompleteInput({
         req.componentRestrictions = { country: config.countryCodes };
       }
 
-      if (config?.serviceArea?.center_lat && config?.serviceArea?.center_lng && config?.serviceArea?.radius_km) {
-        try {
-          const googleMaps = (window as any).google?.maps;
-          if (googleMaps) {
-            const center = new googleMaps.LatLng(config.serviceArea.center_lat, config.serviceArea.center_lng);
-            const circle = new googleMaps.Circle({ center, radius: config.serviceArea.radius_km * 1000 });
-            const bounds = circle.getBounds();
-            if (bounds) {
-              if (config.serviceArea.strict_bounds) {
-                req.locationRestriction = bounds;
-              } else {
-                req.locationBias = bounds;
-              }
-            }
-          }
-        } catch {
-          // Fallback if geometry fails
+      if (bounds) {
+        if (config?.serviceArea?.strict_bounds) {
+          req.locationRestriction = bounds;
+        } else {
+          req.locationBias = bounds;
         }
       }
 
@@ -162,12 +209,30 @@ export function LocationAutocompleteInput({
     }
   };
 
-  const selectPrediction = (p: PlacePrediction) => {
+  const selectPrediction = async (p: PlacePrediction) => {
     setQuery(p.description);
     setOpen(false);
     setPredictions([]);
 
-    if (placesServiceRef.current && (window as any).google?.maps?.places) {
+    const places = (window as any).google?.maps?.places;
+    if (places?.Place && p.place_id && !p.place_id.startsWith('place-')) {
+      try {
+        const place = new places.Place({ id: p.place_id });
+        await place.fetchFields({ fields: ['formattedAddress', 'location'] });
+        if (place.location) {
+          const lat = typeof place.location.lat === 'function' ? place.location.lat() : place.location.lat;
+          const lng = typeof place.location.lng === 'function' ? place.location.lng() : place.location.lng;
+          const chosen = place.formattedAddress || p.description;
+          setQuery(chosen);
+          onChange(chosen, { lat, lng });
+          return;
+        }
+      } catch {
+        // Fall through to legacy PlacesService
+      }
+    }
+
+    if (placesServiceRef.current && places) {
       placesServiceRef.current.getDetails(
         {
           placeId: p.place_id,

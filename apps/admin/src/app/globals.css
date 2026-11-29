@@ -163,6 +163,7 @@ input:focus, select:focus, textarea:focus {
 input[aria-invalid='true'] { border-color: var(--danger); }
 
 /* ---------- Buttons (Hospitable Clean Scale & Archer Theme) ---------- */
+@layer base {
 button {
   min-height: 32px;
   height: 32px;
@@ -186,6 +187,7 @@ button:hover:not(:disabled) {
   border-color: var(--accent-hover);
 }
 button:disabled { opacity: 0.6; cursor: not-allowed; }
+}
 
 button.ghost, .btn-ghost {
   background: transparent !important;

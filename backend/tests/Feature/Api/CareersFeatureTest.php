@@ -267,5 +267,12 @@ class CareersFeatureTest extends TestCase
         $viewRes = $this->withHeaders($headers)->get("{$doc->url}?inline=1");
         $viewRes->assertOk();
         $this->assertStringContainsString('inline', (string) $viewRes->headers->get('content-disposition'));
+
+        // Admin delete application
+        $deleteRes = $this->withHeaders($headers)->deleteJson("/api/v1/admin/careers/applications/{$app->id}");
+        $deleteRes->assertOk();
+        $this->assertDatabaseMissing('career_applications', ['id' => $app->id]);
+        $this->assertDatabaseMissing('career_application_documents', ['id' => $doc->id]);
+        $this->assertDatabaseHas('audit_logs', ['event' => 'careers.application_deleted']);
     }
 }
