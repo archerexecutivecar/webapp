@@ -14,7 +14,7 @@ Production platform for Archer Executive Services: public website, customer port
 | Driver portal (PWA) | `apps/driver/` | Next.js | 3003 | Local until a host is assigned |
 | API / domain core | `backend/` | Laravel (PHP) + MySQL | 8000 | api.archerexecutivecar.com |
 
-Mobile apps (iOS / Android) are **coming soon**. Store links and the "coming soon" flag are controlled from Admin → Page Content → `settings`.
+Flutter customer and driver apps are in `mobile/` (see `mobile/README.md`). Store links and the "coming soon" flag are controlled from Admin → Page Content → `settings`.
 
 ## What is built
 
@@ -46,15 +46,15 @@ apps/admin/          Admin & dispatch (Next.js)
 apps/client/         Customer portal PWA (Next.js)
 apps/driver/         Driver portal PWA (Next.js)
 backend/             Laravel API (app/, routes/api.php, database/, tests/)
-docs/                Architecture, business rules, RBAC, pricing, QA, decisions
+docs/                Handover pack, QA notes, SQL scripts
 docs/database/       SQL scripts (site-content.sql for phpMyAdmin)
-tools/               Deploy workflow templates
+tools/               Packaging and placeholder-check scripts
 deploy/              Packaged builds used for manual deployment
 ```
 
 ## Local development
 
-Requirements: PHP 8.3+, Composer, Node 20+, MySQL (WAMP is fine).
+Requirements: PHP 8.2+, Composer, Node 20+, MySQL (WAMP is fine).
 
 ```bash
 # API
@@ -125,13 +125,13 @@ cd backend && php artisan test
 
 Covers booking, customer accounts and sign-in, RBAC, admin customers (including credential reset), site content and rates, testimonials, audit logging, Brevo mail and the demo seeder.
 
-Known issue: 4 `NavigationTest` cases fail because they expect navigation entries (payments, media, SEO) that `config/navigation.php` does not define. These predate the website-content work.
+Current results and open issues are in [`docs/handover/`](docs/handover/README.md).
 
-Next.js type check: `npx tsc --noEmit` inside each app (the website has older unrelated errors in `header.tsx` and `services-menu.tsx`).
+Next.js type check: `npx tsc --noEmit` inside each app.
 
 ## Deployment
 
-Workflow templates are in `tools/` (`deploy-api.yml`, `deploy-admin.yml`, `deploy-client.yml`, `deploy-frontend.yml`). See [`docs/DEPLOY_FILE_MANAGER.md`](docs/DEPLOY_FILE_MANAGER.md) for the manual file-manager route.
+Deployment workflows are in `.github/workflows/`; a push to `main` deploys the changed app. See [`docs/handover/02-deployment-runbook.md`](docs/handover/02-deployment-runbook.md).
 
 Release order: back up the database → run migrations → seed (`DatabaseSeeder`, `SiteContentSeeder`) → deploy API → Admin → Portal → Website → run `php artisan config:cache`. Confirm mail sends before opening to customers.
 
@@ -140,12 +140,12 @@ Release order: back up the database → run migrations → seed (`DatabaseSeeder
 - Replace every `[ARCHER TO CONFIRM]` note and fleet-photo placeholder with approved content.
 - Confirm the seeded rates against the approved rules package (Tier 4 mid-size vs full-size hourly looks inverted).
 - Add the real cancellation terms; have counsel review the legal pages.
-- Confirm Square production credentials and webhook verification.
+- Confirm Stripe production credentials and webhook verification.
 - Set `MAIL_MAILER=brevo` with a verified sender, and `APP_ENV=production`.
 - Remove any sample testimonials left in a previously seeded database.
 
 ## Documentation index
 
-`AGENTS.md` · `docs/ARCHITECTURE.md` · `docs/BUSINESS_RULES.md` · `docs/RBAC.md` · `docs/RIDE_STATE_MACHINE.md` · `docs/PRICING_RULES.md` · `docs/PAYROLL_RULES.md` · `docs/BRAND_SYSTEM.md` · `docs/INTEGRATIONS.md` · `docs/QA_STRATEGY.md` · `docs/DECISIONS.md` · `docs/DELIVERY_MAP.md` · `docs/API_FOUNDATION.md` · `docs/AUTH_RBAC_API.md`
+[`AGENTS.md`](AGENTS.md) · [`docs/handover/`](docs/handover/README.md) · `docs/qa/` · `docs/database/`
 
 Exact pricing, payment and payroll formulas come from the approved Archer rules/test package. When a source is missing or conflicting, stop and escalate.

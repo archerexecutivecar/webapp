@@ -33,7 +33,7 @@ Route::prefix('v1')->group(function (): void {
     // Public CMS & Service Type Endpoints
     Route::get('/booking-options', [PublicContentController::class, 'bookingOptions']);
     Route::post('/quotes', [\App\Http\Controllers\QuoteController::class, 'store'])->middleware('throttle:60,1');
-    Route::post('/ride-requests', [PublicContentController::class, 'submitRideRequest']);
+    Route::post('/ride-requests', [PublicContentController::class, 'submitRideRequest'])->middleware('throttle:public-submissions');
     Route::post('/booking-requests', [PublicBookingController::class, 'store'])->middleware('throttle:public-submissions');
     Route::post('/assistant-profiles', [PublicBookingController::class, 'storeAssistantProfile'])->middleware('throttle:public-submissions');
     Route::get('/pages/{slug}', [PublicContentController::class, 'page']);

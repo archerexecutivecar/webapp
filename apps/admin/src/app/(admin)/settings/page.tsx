@@ -77,28 +77,6 @@ export default function SettingsPage() {
     }
   };
 
-  const handleResetSampleData = async () => {
-    if (!confirm('Reset all sample configuration data to original prototype defaults?')) return;
-    try {
-      setSaving(true);
-      setError(null);
-      const res = await api<any>('/admin/platform-settings/reset', {
-        method: 'POST',
-        auth: true,
-      });
-      const s = res?.settings || res?.data?.settings;
-      if (s) {
-        setSettings(s);
-      }
-      setSuccessMsg('Sample configuration data reset to defaults.');
-      setTimeout(() => setSuccessMsg(null), 3500);
-    } catch (e) {
-      setError(e instanceof ApiError ? e.message : 'Failed to reset settings.');
-    } finally {
-      setSaving(false);
-    }
-  };
-
   return (
     <div style={{ maxWidth: 1400, margin: '0 auto', paddingBottom: 60 }}>
       {/* Header matching Screenshot 11 */}
@@ -399,38 +377,6 @@ export default function SettingsPage() {
           </div>
         </div>
 
-        {/* Panel 4: PROTOTYPE */}
-        <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 8, padding: 20, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-          <div>
-            <div style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.06em', color: 'var(--muted)', textTransform: 'uppercase', marginBottom: 14 }}>
-              Prototype
-            </div>
-            <p style={{ margin: '0 0 20px 0', fontSize: '0.82rem', color: 'var(--muted)', lineHeight: 1.5 }}>
-              All data is sample data saved in this browser only.
-            </p>
-          </div>
-
-          <div>
-            <button
-              onClick={handleResetSampleData}
-              disabled={saving}
-              style={{
-                width: '100%',
-                padding: '10px 14px',
-                fontSize: '0.82rem',
-                fontWeight: 600,
-                background: 'transparent',
-                color: '#ef4444',
-                border: '1px solid #ef4444',
-                borderRadius: 6,
-                cursor: 'pointer',
-                transition: 'background 0.2s',
-              }}
-            >
-              Reset sample data
-            </button>
-          </div>
-        </div>
       </div>
     </div>
   );

@@ -24,8 +24,10 @@ cpSync(join(root, ".next", "static"), join(app, ".next", "static"), { recursive:
 cpSync(join(root, ".next", "static"), join(out, ".next", "static"), { recursive: true });
 cpSync(join(root, "public"), join(app, "public"), { recursive: true });
 
-// Review builds must never be indexed
-writeFileSync(join(app, "public", "robots.txt"), "User-agent: *\nDisallow: /\n");
+// Review builds must never be indexed. Only SITE_INDEXABLE=true (production) keeps public/robots.txt.
+if (process.env.SITE_INDEXABLE !== "true") {
+  writeFileSync(join(app, "public", "robots.txt"), "User-agent: *\nDisallow: /\n");
+}
 
 // Never ship local data or secrets
 for (const p of ["db", ".env", ".env.local"]) rmSync(join(app, p), { recursive: true, force: true });

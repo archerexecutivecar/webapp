@@ -53,6 +53,34 @@ jobs:
           yes | flutter doctor --android-licenses || true
           flutter doctor -v
 
+      # Writes key.properties from repository secrets. Without them, builds use the debug key
+      # (fine for internal testing, rejected by Google Play), so app bundles are refused.
+      - name: Configure Android Release Signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          BUILD_TYPE: ${{ inputs.build_type }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            if [ "$BUILD_TYPE" = "appbundle" ]; then
+              echo "::error::App bundles need the Android signing secrets."
+              exit 1
+            fi
+            echo "::warning::No signing secrets. APKs will be signed with the debug key."
+            exit 0
+          fi
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.jks"
+          for app in customer_app driver_app; do
+            {
+              echo "storeFile=$RUNNER_TEMP/release.jks"
+              echo "storePassword=$KEYSTORE_PASSWORD"
+              echo "keyAlias=$KEY_ALIAS"
+              echo "keyPassword=$KEY_PASSWORD"
+            } > "mobile/apps/$app/android/key.properties"
+          done
+
       - name: Test archer_core
         run: |
           cd mobile/packages/archer_core

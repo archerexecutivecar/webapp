@@ -3,7 +3,7 @@
 import { collectForm, clean, str, useSubmit } from "@/lib/booking-api";
 import { FormErrors, Panel } from "@/components/archer/v2/forms/form-kit";
 import { useEffect, useState } from "react";
-import { Agree, btnGhost, btnPrimary, Chips, Crumbs, Done, doneP, EstimateAside, FleetPicker, Fieldset, FormShell, Grid, Ref, StepLabels, Text, TierPicker, Title, TwoCol } from "@/components/archer/v2/forms/form-kit";
+import { AddressText, Agree, btnGhost, btnPrimary, Chips, Crumbs, Done, doneP, EstimateAside, FleetPicker, Fieldset, FormShell, Grid, Ref, StepLabels, Text, TierPicker, Title, TwoCol } from "@/components/archer/v2/forms/form-kit";
 import { CLS_NAME, FEE, money, useRates, type Cls, type Size } from "@/components/archer/v2/forms/pricing";
 import { HEAD } from "@/components/archer/v2/tokens";
 
@@ -97,7 +97,7 @@ export function AirportForm() {
                 <Text label="Terminal or FBO" placeholder="e.g. Terminal C, or Signature" />
                 <Text label="Date" type="date" />
                 <Text label={arrival ? "Scheduled landing time" : "Flight departure time"} type="time" />
-                <Text label={arrival ? "Drop-off address" : "Pickup address"} placeholder="Home, office or hotel address" />
+                <AddressText label={arrival ? "Drop-off address" : "Pickup address"} placeholder="Home, office or hotel address" />
                 <Text label="Passengers" type="number" min={1} defaultValue={1} />
                 <Text label="Checked bags" type="number" min={0} defaultValue={1} />
                 <Text label="Carry-ons" type="number" min={0} defaultValue={1} />

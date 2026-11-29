@@ -1,6 +1,9 @@
+import 'dart:async';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:archer_core/archer_core.dart';
 
 void main() {
@@ -214,14 +217,81 @@ class CustomerLoginScreen extends StatefulWidget {
   State<CustomerLoginScreen> createState() => _CustomerLoginScreenState();
 }
 
+enum _CustomerAuthMode { password, otp, register }
+
 class _CustomerLoginScreenState extends State<CustomerLoginScreen> {
+  final _nameController = TextEditingController();
   final _emailController = TextEditingController();
+  final _phoneController = TextEditingController();
   final _codeController = TextEditingController();
   final _passwordController = TextEditingController();
-  bool _usePassword = true;
+  final _confirmPasswordController = TextEditingController();
+  _CustomerAuthMode _authMode = _CustomerAuthMode.password;
   bool _codeSent = false;
   bool _submitting = false;
   String? _errorMessage;
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _emailController.dispose();
+    _phoneController.dispose();
+    _codeController.dispose();
+    _passwordController.dispose();
+    _confirmPasswordController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _handleRegister() async {
+    final name = _nameController.text.trim();
+    final email = _emailController.text.trim();
+    final phone = _phoneController.text.trim();
+    final password = _passwordController.text;
+    final confirm = _confirmPasswordController.text;
+
+    if (name.isEmpty || email.isEmpty || !email.contains('@')) {
+      setState(() => _errorMessage = 'Please enter your full name and a valid email address.');
+      return;
+    }
+    if (password.length < 10 || !RegExp(r'[A-Za-z]').hasMatch(password) || !RegExp(r'[0-9]').hasMatch(password)) {
+      setState(() => _errorMessage = 'Password must be at least 10 characters and include letters and numbers.');
+      return;
+    }
+    if (password != confirm) {
+      setState(() => _errorMessage = 'Passwords do not match.');
+      return;
+    }
+
+    setState(() {
+      _submitting = true;
+      _errorMessage = null;
+    });
+
+    try {
+      final res = await widget.api.post<Map<String, dynamic>>(
+        '/customer/auth/register',
+        data: {
+          'name': name,
+          'email': email,
+          if (phone.isNotEmpty) 'phone': phone,
+          'password': password,
+          'password_confirmation': confirm,
+        },
+      );
+      final token = res['token']?.toString();
+      if (token == null) {
+        throw ApiError(status: 401, code: 'AUTH_FAILED', message: 'No session token received.');
+      }
+      await TokenStore.customer.set(token);
+      widget.onLoginSuccess();
+    } on ApiError catch (e) {
+      setState(() => _errorMessage = e.message);
+    } catch (_) {
+      setState(() => _errorMessage = 'Account registration failed. Please try again.');
+    } finally {
+      if (mounted) setState(() => _submitting = false);
+    }
+  }
 
   Future<void> _handlePasswordLogin() async {
     final email = _emailController.text.trim();
@@ -364,6 +434,27 @@ class _CustomerLoginScreenState extends State<CustomerLoginScreen> {
                     ),
                     const SizedBox(height: 20),
                   ],
+                  if (_authMode == _CustomerAuthMode.register) ...[
+                    Container(
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF0F121A),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: const Color(0x22C8A96A)),
+                      ),
+                      child: TextField(
+                        controller: _nameController,
+                        style: const TextStyle(color: Colors.white, fontSize: 14),
+                        decoration: const InputDecoration(
+                          labelText: 'Full Name',
+                          labelStyle: TextStyle(color: Color(0xFF9CA3AF), fontSize: 13),
+                          prefixIcon: Icon(Icons.person_outline_rounded, color: Color(0xFFC8A96A), size: 20),
+                          border: InputBorder.none,
+                          contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                  ],
                   // Email Field
                   Container(
                     decoration: BoxDecoration(
@@ -373,7 +464,7 @@ class _CustomerLoginScreenState extends State<CustomerLoginScreen> {
                     ),
                     child: TextField(
                       controller: _emailController,
-                      enabled: !_codeSent,
+                      enabled: !(_authMode == _CustomerAuthMode.otp && _codeSent),
                       keyboardType: TextInputType.emailAddress,
                       style: const TextStyle(color: Colors.white, fontSize: 14),
                       decoration: const InputDecoration(
@@ -386,7 +477,29 @@ class _CustomerLoginScreenState extends State<CustomerLoginScreen> {
                     ),
                   ),
                   const SizedBox(height: 14),
-                  if (_usePassword) ...[
+                  if (_authMode == _CustomerAuthMode.register) ...[
+                    Container(
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF0F121A),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: const Color(0x22C8A96A)),
+                      ),
+                      child: TextField(
+                        controller: _phoneController,
+                        keyboardType: TextInputType.phone,
+                        style: const TextStyle(color: Colors.white, fontSize: 14),
+                        decoration: const InputDecoration(
+                          labelText: 'Mobile Phone (Optional)',
+                          labelStyle: TextStyle(color: Color(0xFF9CA3AF), fontSize: 13),
+                          prefixIcon: Icon(Icons.phone_outlined, color: Color(0xFFC8A96A), size: 20),
+                          border: InputBorder.none,
+                          contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                  ],
+                  if (_authMode == _CustomerAuthMode.password || _authMode == _CustomerAuthMode.register) ...[
                     Container(
                       decoration: BoxDecoration(
                         color: const Color(0xFF0F121A),
@@ -406,6 +519,28 @@ class _CustomerLoginScreenState extends State<CustomerLoginScreen> {
                         ),
                       ),
                     ),
+                    if (_authMode == _CustomerAuthMode.register) ...[
+                      const SizedBox(height: 14),
+                      Container(
+                        decoration: BoxDecoration(
+                          color: const Color(0xFF0F121A),
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(color: const Color(0x22C8A96A)),
+                        ),
+                        child: TextField(
+                          controller: _confirmPasswordController,
+                          obscureText: true,
+                          style: const TextStyle(color: Colors.white, fontSize: 14),
+                          decoration: const InputDecoration(
+                            labelText: 'Confirm Password',
+                            labelStyle: TextStyle(color: Color(0xFF9CA3AF), fontSize: 13),
+                            prefixIcon: Icon(Icons.lock_reset_rounded, color: Color(0xFFC8A96A), size: 20),
+                            border: InputBorder.none,
+                            contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                          ),
+                        ),
+                      ),
+                    ],
                   ] else if (_codeSent) ...[
                     Container(
                       decoration: BoxDecoration(
@@ -453,9 +588,11 @@ class _CustomerLoginScreenState extends State<CustomerLoginScreen> {
                       ),
                       onPressed: _submitting
                           ? null
-                          : (_usePassword
-                              ? _handlePasswordLogin
-                              : (_codeSent ? _verifyCode : _requestCode)),
+                          : (_authMode == _CustomerAuthMode.register
+                              ? _handleRegister
+                              : (_authMode == _CustomerAuthMode.password
+                                  ? _handlePasswordLogin
+                                  : (_codeSent ? _verifyCode : _requestCode))),
                       child: _submitting
                           ? const SizedBox(
                               height: 20,
@@ -463,9 +600,11 @@ class _CustomerLoginScreenState extends State<CustomerLoginScreen> {
                               child: CircularProgressIndicator(strokeWidth: 2, color: Colors.black),
                             )
                           : Text(
-                              _usePassword
-                                  ? 'ENTER PRIVATE PORTAL'
-                                  : (_codeSent ? 'VERIFY & ACCESS' : 'REQUEST ACCESS CODE'),
+                              _authMode == _CustomerAuthMode.register
+                                  ? 'CREATE EXECUTIVE ACCOUNT'
+                                  : (_authMode == _CustomerAuthMode.password
+                                      ? 'ENTER PRIVATE PORTAL'
+                                      : (_codeSent ? 'VERIFY & ACCESS' : 'REQUEST ACCESS CODE')),
                               style: const TextStyle(
                                 color: Colors.black,
                                 fontWeight: FontWeight.w700,
@@ -480,15 +619,17 @@ class _CustomerLoginScreenState extends State<CustomerLoginScreen> {
                     child: TextButton(
                       onPressed: () {
                         setState(() {
-                          _usePassword = !_usePassword;
+                          _authMode = _authMode == _CustomerAuthMode.password
+                              ? _CustomerAuthMode.otp
+                              : _CustomerAuthMode.password;
                           _codeSent = false;
                           _errorMessage = null;
                         });
                       },
                       child: Text(
-                        _usePassword
+                        _authMode == _CustomerAuthMode.password
                             ? 'Switch to one-time email passcode'
-                            : 'Switch to confidential password',
+                            : 'Sign in with password',
                         style: const TextStyle(
                           color: Color(0xFFC8A96A),
                           fontSize: 12,
@@ -497,7 +638,29 @@ class _CustomerLoginScreenState extends State<CustomerLoginScreen> {
                       ),
                     ),
                   ),
-                  if (_codeSent && !_usePassword) ...[
+                  Center(
+                    child: TextButton(
+                      onPressed: () {
+                        setState(() {
+                          _authMode = _authMode == _CustomerAuthMode.register
+                              ? _CustomerAuthMode.password
+                              : _CustomerAuthMode.register;
+                          _codeSent = false;
+                          _errorMessage = null;
+                        });
+                      },
+                      child: Text(
+                        _authMode == _CustomerAuthMode.register
+                            ? 'Already have an account? Sign in'
+                            : 'New client? Create an executive account',
+                        style: const TextStyle(
+                          color: Color(0xFF9CA3AF),
+                          fontSize: 11.5,
+                        ),
+                      ),
+                    ),
+                  ),
+                  if (_codeSent && _authMode == _CustomerAuthMode.otp) ...[
                     Center(
                       child: TextButton(
                         onPressed: () => setState(() => _codeSent = false),
@@ -574,6 +737,17 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
   String? _bookingReference;
   String? _bookingMessage;
 
+  // Dynamic catalog loaded from Laravel (/booking-options, /site, /fleet-availability)
+  List<BookingServiceOption> _serviceOptions = [];
+  List<BookingTierOption> _driverTiers = [];
+  List<BookingTierOption> _securityAddons = [];
+  List<FleetVehicleOption> _fleetVehicles = [];
+  List<Map<String, dynamic>> _rateCards = [];
+  Map<String, FleetAvailabilityOption> _availabilityMap = {};
+  String _conciergePhone = '+1 (848) 231-9997';
+  String _googleMapsKey = '';
+  List<String> _googleMapsCountries = const ['us'];
+
   // Active Mission Island UX State (Auto-hide on scroll & Expand/Collapse)
   bool _isTelemetryVisible = true;
   bool _isTelemetryCollapsed = false;
@@ -612,12 +786,108 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
         }
       } catch (_) {}
 
+      // Load dynamic catalog (services, tiers, fleet, rates, concierge settings, availability)
+      final catalogResults = await Future.wait([
+        widget.api.get<dynamic>('/booking-options').catchError((_) => null),
+        widget.api.get<dynamic>('/site').catchError((_) => null),
+        widget.api.get<dynamic>('/fleet-availability', queryParameters: {
+          'date': '${_pickupDateTime.year}-${_pickupDateTime.month.toString().padLeft(2, '0')}-${_pickupDateTime.day.toString().padLeft(2, '0')}',
+          'time': '${_pickupDateTime.hour.toString().padLeft(2, '0')}:${_pickupDateTime.minute.toString().padLeft(2, '0')}',
+          'hours': _selectedHours,
+        }).catchError((_) => null),
+        widget.api.get<dynamic>('/integrations/public').catchError((_) => null),
+      ]);
+
+      final bookingOpts = catalogResults[0] is Map ? Map<String, dynamic>.from(catalogResults[0] as Map) : null;
+      final siteData = catalogResults[1] is Map ? Map<String, dynamic>.from(catalogResults[1] as Map) : null;
+      final availData = catalogResults[2] is Map ? Map<String, dynamic>.from(catalogResults[2] as Map) : null;
+      final integrationsData = catalogResults[3] is Map ? Map<String, dynamic>.from(catalogResults[3] as Map) : null;
+      final mapsKey = integrationsData?['google_maps_browser_key']?.toString().trim() ?? '';
+      final rawCountries = integrationsData?['google_maps_country_codes'];
+      final mapsCountries = rawCountries is List
+          ? rawCountries.map((c) => c.toString().toLowerCase()).where((c) => c.isNotEmpty).toList()
+          : const ['us'];
+
+      final parsedServices = ((bookingOpts?['services'] as List?) ?? [])
+          .whereType<Map>()
+          .map((e) => BookingServiceOption.fromJson(Map<String, dynamic>.from(e)))
+          .where((s) => s.slug.isNotEmpty)
+          .toList();
+
+      final parsedTiers = ((bookingOpts?['tiers'] as List?) ?? [])
+          .whereType<Map>()
+          .map((e) => BookingTierOption.fromJson(Map<String, dynamic>.from(e)))
+          .toList();
+
+      final parsedSecurity = ((bookingOpts?['security_addons'] as List?) ?? [])
+          .whereType<Map>()
+          .map((e) => BookingTierOption.fromJson(Map<String, dynamic>.from(e)))
+          .toList();
+
+      final parsedFleet = ((siteData?['rate_fleet'] as List?) ?? [])
+          .whereType<Map>()
+          .map((e) => FleetVehicleOption.fromJson(Map<String, dynamic>.from(e)))
+          .toList();
+
+      final parsedRates = ((siteData?['rates'] as List?) ?? [])
+          .whereType<Map>()
+          .map((e) => Map<String, dynamic>.from(e))
+          .toList();
+
+      final settingsMap = siteData?['settings'] is Map ? Map<String, dynamic>.from(siteData!['settings'] as Map) : null;
+      final sitePhone = settingsMap?['phone']?.toString().trim();
+
+      final availMap = <String, FleetAvailabilityOption>{};
+      for (final raw in ((availData?['options'] as List?) ?? [])) {
+        if (raw is Map) {
+          final opt = FleetAvailabilityOption.fromJson(Map<String, dynamic>.from(raw));
+          availMap['${opt.vehicleClass}|${opt.size}'] = opt;
+        }
+      }
+
       if (mounted) {
         setState(() {
           _user = user;
           _rides = rides;
           _nextRide = next;
           _assistantProfiles = assistants;
+          if (parsedServices.isNotEmpty) {
+            _serviceOptions = parsedServices;
+            if (!_serviceOptions.any((s) => s.slug == _selectedService)) {
+              _selectedService = _serviceOptions.first.slug;
+            }
+          }
+          if (parsedTiers.isNotEmpty) {
+            _driverTiers = parsedTiers;
+            if (!_driverTiers.any((t) => t.tier == _selectedTier)) {
+              _selectedTier = _driverTiers.first.tier;
+            }
+          }
+          if (parsedSecurity.isNotEmpty) {
+            _securityAddons = parsedSecurity;
+          }
+          if (parsedFleet.isNotEmpty) {
+            _fleetVehicles = parsedFleet;
+            if (!_fleetVehicles.any((v) => v.vehicleClass == _selectedClass && v.size == _selectedSize)) {
+              _selectedClass = _fleetVehicles.first.vehicleClass;
+              _selectedSize = _fleetVehicles.first.size;
+            }
+          }
+          if (parsedRates.isNotEmpty) {
+            _rateCards = parsedRates;
+          }
+          if (availMap.isNotEmpty) {
+            _availabilityMap = availMap;
+          }
+          if (sitePhone != null && sitePhone.isNotEmpty) {
+            _conciergePhone = sitePhone;
+          }
+          if (mapsKey.isNotEmpty) {
+            _googleMapsKey = mapsKey;
+          }
+          if (mapsCountries.isNotEmpty) {
+            _googleMapsCountries = mapsCountries;
+          }
           _homeAddressController.text = user.homeAddress ?? '';
           if (_pickupController.text.isEmpty && user.homeAddress != null) {
             _pickupController.text = user.homeAddress!;
@@ -750,9 +1020,19 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
 
     setState(() => _submittingBooking = true);
     try {
-      final parts = (_user?.name ?? 'Demo Customer').trim().split(' ');
+      final userName = (_user?.name ?? '').trim();
+      final userEmail = (_user?.email ?? '').trim();
+      final userPhone = (_user?.phone ?? '').trim();
+      if (userName.isEmpty || userEmail.isEmpty) {
+        throw ApiError(status: 422, code: 'PROFILE_INCOMPLETE', message: 'Your account profile is still loading. Please try again.');
+      }
+      if (userPhone.isEmpty) {
+        throw ApiError(status: 422, code: 'PHONE_REQUIRED', message: 'Please add a mobile phone number to your profile before booking.');
+      }
+
+      final parts = userName.split(RegExp(r'\s+'));
       final firstName = parts.first;
-      final lastName = parts.length > 1 ? parts.sublist(1).join(' ') : 'Customer';
+      final lastName = parts.length > 1 ? parts.sublist(1).join(' ') : '-';
 
       final serviceKey = _selectedService == 'point_to_point'
           ? 'p2p'
@@ -766,8 +1046,8 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
         'service': serviceKey,
         'first_name': firstName,
         'last_name': lastName,
-        'email': _user?.email ?? 'demo.customer@example.com',
-        'phone': _user?.phone ?? '+18482319997',
+        'email': userEmail,
+        'phone': userPhone,
         'pickup_address': pickup,
         'dropoff_address': dropoff.isNotEmpty ? dropoff : pickup,
         'date': dateStr,
@@ -961,13 +1241,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
             constraints: const BoxConstraints(minWidth: 34, minHeight: 34),
             padding: EdgeInsets.zero,
             tooltip: 'Priority Concierge Line',
-            onPressed: () {
-              ArcherToast.show(
-                context,
-                message: 'Connecting to 24/7 Priority Concierge: +1 (848) 231-9997',
-                icon: Icons.support_agent_rounded,
-              );
-            },
+            onPressed: () => ArcherDialer.call(context, _conciergePhone),
           ),
         ),
         if (_tabIndex == 3) ...[
@@ -1060,13 +1334,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                     setState(() => _isTelemetryCollapsed = !_isTelemetryCollapsed);
                   },
                   onTap: () => _showRideDetailSheet(activeMission),
-                  onCall: () {
-                    ArcherToast.show(
-                      context,
-                      message: 'Connecting to assigned chauffeur (+1 848-231-9997)...',
-                      icon: Icons.phone_forwarded_rounded,
-                    );
-                  },
+                  onCall: () => ArcherDialer.call(context, activeMission.driverPhone ?? _conciergePhone),
                 ),
               ),
             ),
@@ -1797,13 +2065,17 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
         Wrap(
           spacing: 8,
           runSpacing: 8,
-          children: [
-            _buildLuxuryServiceChip('hourly', 'Hourly Service (4-hr min)'),
-            _buildLuxuryServiceChip('airport', 'Airport Transportation'),
-            _buildLuxuryServiceChip('p2p', 'Point to Point'),
-            _buildLuxuryServiceChip('client', 'Client Car Service'),
-            _buildLuxuryServiceChip('security', 'Protection / Security'),
-          ],
+          children: (_serviceOptions.isNotEmpty
+                  ? _serviceOptions
+                  : [
+                      BookingServiceOption(slug: 'hourly', name: 'Hourly Service (4-hr min)'),
+                      BookingServiceOption(slug: 'airport', name: 'Airport Transportation'),
+                      BookingServiceOption(slug: 'p2p', name: 'Point to Point'),
+                      BookingServiceOption(slug: 'client', name: 'Client Car Service'),
+                      BookingServiceOption(slug: 'security', name: 'Protection / Security'),
+                    ])
+              .map((s) => _buildLuxuryServiceChip(s.slug, s.name))
+              .toList(),
         ),
         const SizedBox(height: 24),
 
@@ -1815,48 +2087,26 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
         const SizedBox(height: 10),
 
         // Pickup Location Input
-        Container(
-          decoration: BoxDecoration(
-            color: const Color(0xFF0F121A),
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: const Color(0x22C8A96A)),
-          ),
-          child: TextField(
-            controller: _pickupController,
-            style: const TextStyle(color: Colors.white, fontSize: 14),
-            decoration: const InputDecoration(
-              labelText: 'Pickup Address',
-              labelStyle: TextStyle(color: Color(0xFF9CA3AF), fontSize: 13),
-              hintText: 'Street, city or airport',
-              hintStyle: TextStyle(color: Color(0xFF4B5563), fontSize: 12),
-              prefixIcon: Icon(Icons.trip_origin_rounded, color: Color(0xFFC8A96A), size: 20),
-              border: InputBorder.none,
-              contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            ),
-          ),
+        ArcherAddressField(
+          controller: _pickupController,
+          label: 'Pickup Address',
+          hint: 'Street, city or airport',
+          icon: Icons.trip_origin_rounded,
+          iconColor: const Color(0xFFC8A96A),
+          googleMapsKey: _googleMapsKey,
+          countries: _googleMapsCountries,
         ),
         const SizedBox(height: 12),
 
         // Drop-off Location Input
-        Container(
-          decoration: BoxDecoration(
-            color: const Color(0xFF0F121A),
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: const Color(0x22C8A96A)),
-          ),
-          child: TextField(
-            controller: _dropoffController,
-            style: const TextStyle(color: Colors.white, fontSize: 14),
-            decoration: const InputDecoration(
-              labelText: 'Drop-off Address',
-              labelStyle: TextStyle(color: Color(0xFF9CA3AF), fontSize: 13),
-              hintText: 'Street, city or airport',
-              hintStyle: TextStyle(color: Color(0xFF4B5563), fontSize: 12),
-              prefixIcon: Icon(Icons.location_on_rounded, color: Color(0xFFEF4444), size: 20),
-              border: InputBorder.none,
-              contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            ),
-          ),
+        ArcherAddressField(
+          controller: _dropoffController,
+          label: 'Drop-off Address',
+          hint: 'Street, city or airport',
+          icon: Icons.location_on_rounded,
+          iconColor: const Color(0xFFEF4444),
+          googleMapsKey: _googleMapsKey,
+          countries: _googleMapsCountries,
         ),
 
         // Intermediate Stops
@@ -1865,35 +2115,21 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
           ...List.generate(_stopControllers.length, (idx) {
             return Padding(
               padding: const EdgeInsets.only(bottom: 10),
-              child: Container(
-                decoration: BoxDecoration(
-                  color: const Color(0xFF0F121A),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: const Color(0x33DFBE82)),
-                ),
-                child: TextField(
-                  controller: _stopControllers[idx],
-                  style: const TextStyle(color: Colors.white, fontSize: 14),
-                  decoration: InputDecoration(
-                    labelText: 'Stop ${idx + 1}',
-                    labelStyle: const TextStyle(color: Color(0xFFDFBE82), fontSize: 13),
-                    hintText: 'Street, city or venue',
-                    hintStyle: const TextStyle(color: Color(0xFF4B5563), fontSize: 12),
-                    prefixIcon: const Icon(Icons.add_location_alt_rounded, color: Color(0xFFDFBE82), size: 18),
-                    suffixIcon: IconButton(
-                      icon: const Icon(Icons.close_rounded, color: Color(0xFF9CA3AF), size: 18),
-                      tooltip: 'Remove Stop',
-                      onPressed: () {
-                        setState(() {
-                          _stopControllers[idx].dispose();
-                          _stopControllers.removeAt(idx);
-                        });
-                      },
-                    ),
-                    border: InputBorder.none,
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-                  ),
-                ),
+              child: ArcherAddressField(
+                controller: _stopControllers[idx],
+                label: 'Stop ${idx + 1}',
+                hint: 'Street, city or venue',
+                icon: Icons.add_location_alt_rounded,
+                iconColor: const Color(0xFFDFBE82),
+                borderColor: const Color(0x33DFBE82),
+                googleMapsKey: _googleMapsKey,
+                countries: _googleMapsCountries,
+                onRemove: () {
+                  setState(() {
+                    _stopControllers[idx].dispose();
+                    _stopControllers.removeAt(idx);
+                  });
+                },
               ),
             );
           }),
@@ -2290,63 +2526,50 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
         ),
         const SizedBox(height: 10),
         Row(
-          children: [
-            Expanded(
-              child: GestureDetector(
-                onTap: () {
-                  HapticFeedback.selectionClick();
-                  setState(() => _selectedTier = 1);
-                },
-                child: Container(
-                  padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
-                  decoration: BoxDecoration(
-                    color: _selectedTier == 1 ? const Color(0xFFE87722) : const Color(0xFF0F121A),
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(
-                      color: _selectedTier == 1 ? const Color(0xFFE87722) : const Color(0x33C8A96A),
+          children: (_driverTiers.isNotEmpty
+                  ? _driverTiers
+                  : [
+                      BookingTierOption(tier: 1, label: 'Tier 1 (Executive)', title: 'Executive'),
+                      BookingTierOption(tier: 2, label: 'Tier 2 (1st Class)', title: '1st Class'),
+                    ])
+              .asMap()
+              .entries
+              .map((entry) {
+                final idx = entry.key;
+                final t = entry.value;
+                final isSelected = _selectedTier == t.tier;
+                return Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.only(left: idx == 0 ? 0 : 12),
+                    child: GestureDetector(
+                      onTap: () {
+                        HapticFeedback.selectionClick();
+                        setState(() => _selectedTier = t.tier);
+                      },
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
+                        decoration: BoxDecoration(
+                          color: isSelected ? const Color(0xFFE87722) : const Color(0xFF0F121A),
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(
+                            color: isSelected ? const Color(0xFFE87722) : const Color(0x33C8A96A),
+                          ),
+                        ),
+                        child: Text(
+                          t.label.isNotEmpty ? t.label : 'Tier ${t.tier}',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                            color: isSelected ? Colors.white : const Color(0xFF9CA3AF),
+                          ),
+                        ),
+                      ),
                     ),
                   ),
-                  child: Text(
-                    'Tier 1 (Executive)',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                      color: _selectedTier == 1 ? Colors.white : const Color(0xFF9CA3AF),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: GestureDetector(
-                onTap: () {
-                  HapticFeedback.selectionClick();
-                  setState(() => _selectedTier = 2);
-                },
-                child: Container(
-                  padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
-                  decoration: BoxDecoration(
-                    color: _selectedTier == 2 ? const Color(0xFFE87722) : const Color(0xFF0F121A),
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(
-                      color: _selectedTier == 2 ? const Color(0xFFE87722) : const Color(0x33C8A96A),
-                    ),
-                  ),
-                  child: Text(
-                    'Tier 2 (1st Class)',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                      color: _selectedTier == 2 ? Colors.white : const Color(0xFF9CA3AF),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ],
+                );
+              })
+              .toList(),
         ),
         const SizedBox(height: 24),
 
@@ -2358,91 +2581,11 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
           ),
           const SizedBox(height: 6),
           const Text(
-            'Prices shown for the tier you picked. Sprinters are hourly only, 4-hour minimum.',
+            'Live fleet and hourly rates loaded from Archer Operations.',
             style: TextStyle(fontSize: 11, color: Color(0xFF6B7280)),
           ),
           const SizedBox(height: 12),
-
-          // Executive Class group
-          const Text(
-            'EXECUTIVE CLASS',
-            style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, letterSpacing: 1.5, color: Color(0xFFDFBE82)),
-          ),
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              Expanded(
-                child: _buildVehicleTile(
-                  clsKey: 'exec',
-                  sizeKey: 'sedan',
-                  model: 'Chevrolet Traverse',
-                  category: 'Mid-size SUV',
-                  rate: _selectedTier == 1 ? r'$70/hr' : r'$80/hr',
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: _buildVehicleTile(
-                  clsKey: 'exec',
-                  sizeKey: 'suv',
-                  model: 'Chevrolet Suburban',
-                  category: 'Full-size SUV',
-                  rate: _selectedTier == 1 ? r'$80/hr' : r'$100/hr',
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: _buildVehicleTile(
-                  clsKey: 'exec',
-                  sizeKey: 'van',
-                  model: 'Mercedes-Benz Sprinter',
-                  category: 'Sprinter',
-                  rate: _selectedTier == 1 ? r'$175/hr' : r'$225/hr',
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-
-          // 1st Class group
-          const Text(
-            '1ST CLASS',
-            style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, letterSpacing: 1.5, color: Color(0xFFDFBE82)),
-          ),
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              Expanded(
-                child: _buildVehicleTile(
-                  clsKey: 'first',
-                  sizeKey: 'sedan',
-                  model: 'Lincoln Aviator',
-                  category: 'Mid-size SUV',
-                  rate: _selectedTier == 1 ? r'$80/hr' : r'$90/hr',
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: _buildVehicleTile(
-                  clsKey: 'first',
-                  sizeKey: 'suv',
-                  model: 'Cadillac Escalade #2',
-                  category: 'Full-size SUV',
-                  rate: _selectedTier == 1 ? r'$100/hr' : r'$125/hr',
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: _buildVehicleTile(
-                  clsKey: 'first',
-                  sizeKey: 'van',
-                  model: 'Executive Sprinter',
-                  category: 'Sprinter',
-                  rate: _selectedTier == 1 ? r'$225/hr' : r'$265/hr',
-                ),
-              ),
-            ],
-          ),
+          ..._buildDynamicFleetSections(),
           const SizedBox(height: 24),
         ],
 
@@ -2720,22 +2863,99 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
     );
   }
 
+  String _hourlyRateLabel(String clsKey, String sizeKey, int tier) {
+    for (final card in _rateCards) {
+      if (card['kind']?.toString() == 'hourly' &&
+          card['vehicle_class']?.toString() == clsKey &&
+          card['size']?.toString() == sizeKey &&
+          card['tier']?.toString() == tier.toString()) {
+        final cents = (card['amount_cents'] as num?)?.toDouble();
+        if (cents != null && cents > 0) {
+          return '\$${(cents / 100).round()}/hr';
+        }
+      }
+    }
+    return 'Quote';
+  }
+
+  List<Widget> _buildDynamicFleetSections() {
+    if (_fleetVehicles.isEmpty) {
+      return [
+        Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: const Color(0xFF0F121A),
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(color: const Color(0x22C8A96A)),
+          ),
+          child: const Text(
+            'Loading live fleet & rates from Archer Operations…',
+            style: TextStyle(fontSize: 12, color: Color(0xFF9CA3AF)),
+          ),
+        ),
+      ];
+    }
+
+    final grouped = <String, List<FleetVehicleOption>>{};
+    for (final v in _fleetVehicles) {
+      grouped.putIfAbsent(v.vehicleClass, () => []).add(v);
+    }
+
+    final widgets = <Widget>[];
+    grouped.forEach((clsKey, list) {
+      final header = (list.first.classLabel.isNotEmpty ? list.first.classLabel : clsKey).toUpperCase();
+      widgets.add(Text(
+        header,
+        style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, letterSpacing: 1.5, color: Color(0xFFDFBE82)),
+      ));
+      widgets.add(const SizedBox(height: 8));
+      widgets.add(Row(
+        children: list.asMap().entries.map((entry) {
+          final idx = entry.key;
+          final v = entry.value;
+          final avail = _availabilityMap['${v.vehicleClass}|${v.size}'];
+          final isAvailable = avail?.available ?? true;
+          return Expanded(
+            child: Padding(
+              padding: EdgeInsets.only(left: idx == 0 ? 0 : 8),
+              child: _buildVehicleTile(
+                clsKey: v.vehicleClass,
+                sizeKey: v.size,
+                model: v.model.isNotEmpty ? v.model : v.sizeName,
+                category: isAvailable ? v.sizeName : (avail?.reason ?? 'Unavailable'),
+                rate: _hourlyRateLabel(v.vehicleClass, v.size, _selectedTier),
+                enabled: isAvailable,
+              ),
+            ),
+          );
+        }).toList(),
+      ));
+      widgets.add(const SizedBox(height: 16));
+    });
+    return widgets;
+  }
+
   Widget _buildVehicleTile({
     required String clsKey,
     required String sizeKey,
     required String model,
     required String category,
     required String rate,
+    bool enabled = true,
   }) {
     final isSelected = _selectedClass == clsKey && _selectedSize == sizeKey;
-    return GestureDetector(
-      onTap: () {
-        HapticFeedback.selectionClick();
-        setState(() {
-          _selectedClass = clsKey;
-          _selectedSize = sizeKey;
-        });
-      },
+    return Opacity(
+      opacity: enabled ? 1.0 : 0.45,
+      child: GestureDetector(
+        onTap: enabled
+            ? () {
+                HapticFeedback.selectionClick();
+                setState(() {
+                  _selectedClass = clsKey;
+                  _selectedSize = sizeKey;
+                });
+              }
+            : null,
       child: Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
@@ -2778,6 +2998,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
             ),
           ],
         ),
+      ),
       ),
     );
   }
@@ -2879,22 +3100,16 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                   ),
                   icon: const Icon(Icons.phone_rounded, color: Colors.black, size: 16),
-                  label: const Text(
-                    'CALL SECURITY DISPATCH: (848) 231-9997',
-                    style: TextStyle(
+                  label: Text(
+                    'CALL SECURITY DISPATCH: $_conciergePhone',
+                    style: const TextStyle(
                       color: Colors.black,
                       fontWeight: FontWeight.w700,
                       fontSize: 11,
                       letterSpacing: 1.0,
                     ),
                   ),
-                  onPressed: () {
-                    ArcherToast.show(
-                      context,
-                      message: 'Directing call to Security Operations Command (+1 848-231-9997)...',
-                      icon: Icons.shield_rounded,
-                    );
-                  },
+                  onPressed: () => ArcherDialer.call(context, _conciergePhone),
                 ),
               ),
             ],
@@ -3184,7 +3399,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          ride.vehicleClass ?? 'Cadillac Escalade ESV',
+                          ride.vehicleModel ?? ride.vehicleClass ?? 'Executive Fleet',
                           style: const TextStyle(fontSize: 11, color: Color(0xFF6B7280)),
                         ),
                         Text(
@@ -3343,12 +3558,19 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                   ),
                 ],
 
-                // Live Interactive Route Map Canvas (Uber-Style with Street Grid, Route Polyline & Pins)
+                // Live Interactive Route Map Canvas
                 ArcherLiveRouteMapWidget(
+                  api: widget.api,
+                  rideId: ride.id,
                   pickup: ride.pickupAddress,
                   dropoff: ride.dropoffAddress,
+                  pickupLat: ride.pickupLat,
+                  pickupLng: ride.pickupLng,
+                  dropoffLat: ride.dropoffLat,
+                  dropoffLng: ride.dropoffLng,
+                  googleMapsKey: _googleMapsKey,
                   driverName: ride.driverName,
-                  vehicleInfo: ride.vehicleClass,
+                  vehicleInfo: ride.vehicleModel ?? ride.vehicleClass,
                   status: ride.status,
                 ),
                 const SizedBox(height: 14),
@@ -3449,90 +3671,75 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                 ),
                 const SizedBox(height: 16),
 
-                // 1. Chauffeur Specialist Dossier (Name, Details, Experience)
-                Container(
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF131826),
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: const Color(0x33C8A96A)),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Container(
-                            width: 50,
-                            height: 50,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: const Color(0xFF1A2234),
-                              border: Border.all(color: const Color(0xFFC8A96A), width: 1.5),
+                // 1. Chauffeur Specialist Dossier (only when a chauffeur is assigned)
+                if (ride.driverName != null && ride.driverName!.isNotEmpty) ...[
+                  Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF131826),
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: const Color(0x33C8A96A)),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Container(
+                              width: 50,
+                              height: 50,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: const Color(0xFF1A2234),
+                                border: Border.all(color: const Color(0xFFC8A96A), width: 1.5),
+                              ),
+                              child: const Center(
+                                child: Icon(Icons.person_rounded, color: Color(0xFFDFBE82), size: 28),
+                              ),
                             ),
-                            child: const Center(
-                              child: Icon(Icons.person_rounded, color: Color(0xFFDFBE82), size: 28),
+                            const SizedBox(width: 14),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    children: [
+                                      Flexible(
+                                        child: Text(
+                                          ride.driverName!,
+                                          style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: Colors.white),
+                                        ),
+                                      ),
+                                      const SizedBox(width: 6),
+                                      const Icon(Icons.verified_rounded, size: 15, color: Color(0xFF10B981)),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 3),
+                                  Text(
+                                    ride.tierName ?? 'Assigned Executive Chauffeur',
+                                    style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Color(0xFFDFBE82)),
+                                  ),
+                                ],
+                              ),
                             ),
-                          ),
-                          const SizedBox(width: 14),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
-                                  children: [
-                                    Text(
-                                      ride.driverName ?? 'Marcus Vance',
-                                      style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: Colors.white),
-                                    ),
-                                    const SizedBox(width: 6),
-                                    const Icon(Icons.verified_rounded, size: 15, color: Color(0xFF10B981)),
-                                  ],
-                                ),
-                                const SizedBox(height: 3),
-                                const Text(
-                                  'Tier-1 Armed Specialist • Dignitary Escort',
-                                  style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Color(0xFFDFBE82)),
-                                ),
-                                const SizedBox(height: 3),
-                                Row(
-                                  children: [
-                                    const Icon(Icons.star_rounded, size: 14, color: Color(0xFFC8A96A)),
-                                    const SizedBox(width: 3),
-                                    const Text('4.99 Rating', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.white)),
-                                    const SizedBox(width: 8),
-                                    Text('• 14+ Yrs Experience', style: TextStyle(fontSize: 11, color: Colors.grey[400])),
-                                  ],
-                                ),
-                              ],
-                            ),
+                          ],
+                        ),
+                        if (ride.driverBio != null && ride.driverBio!.isNotEmpty) ...[
+                          const SizedBox(height: 12),
+                          const Divider(color: Color(0x22C8A96A), height: 1),
+                          const SizedBox(height: 10),
+                          Text(
+                            ride.driverBio!,
+                            style: const TextStyle(fontSize: 12, height: 1.45, color: Color(0xFFD1D5DB)),
                           ),
                         ],
-                      ),
-                      const SizedBox(height: 12),
-                      const Divider(color: Color(0x22C8A96A), height: 1),
-                      const SizedBox(height: 10),
-                      Text(
-                        ride.driverBio ?? 'Former US Secret Service & State Dignitary Protection Specialist. 14+ years in defensive vehicle handling, precision motorcades, and route threat assessment.',
-                        style: const TextStyle(fontSize: 12, height: 1.45, color: Color(0xFFD1D5DB)),
-                      ),
-                      const SizedBox(height: 10),
-                      Wrap(
-                        spacing: 6,
-                        runSpacing: 6,
-                        children: [
-                          _buildDossierTag('Defensive Driving Cert'),
-                          _buildDossierTag('Secret Service Protocol'),
-                          _buildDossierTag('First Aid / CPR'),
-                          _buildDossierTag('Live Threat Vetted'),
-                        ],
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
-                const SizedBox(height: 14),
+                  const SizedBox(height: 14),
+                ],
 
-                // 2. Assigned Vehicle Details Dossier (Make, Model, Plate, Spec)
+                // 2. Assigned Vehicle Details
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
@@ -3546,51 +3753,48 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Row(
-                            children: [
-                              const Icon(Icons.directions_car_filled_rounded, color: Color(0xFFC8A96A), size: 18),
-                              const SizedBox(width: 8),
-                              Text(
-                                (ride.vehicleModel ?? ride.vehicleClass ?? 'Cadillac Escalade ESV').toUpperCase(),
-                                style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, letterSpacing: 0.8, color: Colors.white),
+                          Expanded(
+                            child: Row(
+                              children: [
+                                const Icon(Icons.directions_car_filled_rounded, color: Color(0xFFC8A96A), size: 18),
+                                const SizedBox(width: 8),
+                                Flexible(
+                                  child: Text(
+                                    (ride.vehicleModel ?? ride.vehicleClass ?? 'EXECUTIVE FLEET').toUpperCase(),
+                                    style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, letterSpacing: 0.8, color: Colors.white),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          if (ride.vehiclePlate != null && ride.vehiclePlate!.isNotEmpty)
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                              decoration: BoxDecoration(
+                                color: const Color(0x22C8A96A),
+                                borderRadius: BorderRadius.circular(6),
+                                border: Border.all(color: const Color(0x44C8A96A)),
                               ),
-                            ],
-                          ),
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                            decoration: BoxDecoration(
-                              color: const Color(0x22C8A96A),
-                              borderRadius: BorderRadius.circular(6),
-                              border: Border.all(color: const Color(0x44C8A96A)),
+                              child: Text(
+                                ride.vehiclePlate!,
+                                style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w900, letterSpacing: 1.2, color: Color(0xFFDFBE82)),
+                              ),
                             ),
-                            child: Text(
-                              ride.vehiclePlate ?? 'ARC-740',
-                              style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w900, letterSpacing: 1.2, color: Color(0xFFDFBE82)),
-                            ),
-                          ),
                         ],
                       ),
-                      const SizedBox(height: 10),
-                      Text(
-                        'Class: ${ride.tierName ?? "1st Class Full-Size SUV"} • Black Sapphire Exterior • Ebony Leather Interior',
-                        style: const TextStyle(fontSize: 11, color: Color(0xFF9CA3AF)),
-                      ),
-                      const SizedBox(height: 10),
-                      const Row(
-                        children: [
-                          _VehicleAmenityChip(icon: Icons.shield_rounded, label: 'Ballistic Glass'),
-                          SizedBox(width: 8),
-                          _VehicleAmenityChip(icon: Icons.wifi_rounded, label: '5G Wi-Fi'),
-                          SizedBox(width: 8),
-                          _VehicleAmenityChip(icon: Icons.water_drop_rounded, label: 'Fiji Water'),
-                        ],
-                      ),
+                      if (ride.tierName != null && ride.tierName!.isNotEmpty) ...[
+                        const SizedBox(height: 10),
+                        Text(
+                          'Service Tier: ${ride.tierName}',
+                          style: const TextStyle(fontSize: 11, color: Color(0xFF9CA3AF)),
+                        ),
+                      ],
                     ],
                   ),
                 ),
                 const SizedBox(height: 20),
 
-                // Action Buttons (PDF INVOICE removed per user request, replaced with Call Driver & Dispatch Line)
+                // Action Buttons
                 Row(
                   children: [
                     Expanded(
@@ -3604,14 +3808,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                         ),
                         icon: const Icon(Icons.phone_rounded, size: 16),
                         label: const Text('CALL CHAUFFEUR', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, letterSpacing: 1.0)),
-                        onPressed: () {
-                          Navigator.pop(context);
-                          ArcherToast.show(
-                            context,
-                            message: 'Direct intercom connecting to ${ride.driverName ?? "assigned chauffeur"}...',
-                            icon: Icons.phone_forwarded_rounded,
-                          );
-                        },
+                        onPressed: () => ArcherDialer.call(context, ride.driverPhone),
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -3625,14 +3822,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                         ),
                         icon: const Icon(Icons.support_agent_rounded, size: 16),
                         label: const Text('DISPATCH LINE', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, letterSpacing: 1.0)),
-                        onPressed: () {
-                          Navigator.pop(context);
-                          ArcherToast.show(
-                            context,
-                            message: 'Connecting to Archer Priority Dispatch (+1 848-231-9997)...',
-                            icon: Icons.phone_forwarded_rounded,
-                          );
-                        },
+                        onPressed: () => ArcherDialer.call(context, _conciergePhone),
                       ),
                     ),
                   ],
@@ -3941,18 +4131,33 @@ class _VehicleAmenityChip extends StatelessWidget {
   }
 }
 
-/// High-contrast live interactive route map canvas matching executive telemetry
+/// Real Google Maps route & live chauffeur telemetry widget backed by
+/// GET /customer/rides/{id}/tracking and Google Maps Static API.
 class ArcherLiveRouteMapWidget extends StatefulWidget {
+  final ArcherApiClient? api;
+  final String? rideId;
   final String pickup;
   final String dropoff;
+  final double? pickupLat;
+  final double? pickupLng;
+  final double? dropoffLat;
+  final double? dropoffLng;
+  final String googleMapsKey;
   final String? driverName;
   final String? vehicleInfo;
   final String? status;
 
   const ArcherLiveRouteMapWidget({
     super.key,
+    this.api,
+    this.rideId,
     required this.pickup,
     required this.dropoff,
+    this.pickupLat,
+    this.pickupLng,
+    this.dropoffLat,
+    this.dropoffLng,
+    this.googleMapsKey = '',
     this.driverName,
     this.vehicleInfo,
     this.status,
@@ -3962,31 +4167,131 @@ class ArcherLiveRouteMapWidget extends StatefulWidget {
   State<ArcherLiveRouteMapWidget> createState() => _ArcherLiveRouteMapWidgetState();
 }
 
-class _ArcherLiveRouteMapWidgetState extends State<ArcherLiveRouteMapWidget> with SingleTickerProviderStateMixin {
-  late AnimationController _pulseController;
+class _ArcherLiveRouteMapWidgetState extends State<ArcherLiveRouteMapWidget> {
+  Timer? _pollTimer;
+  RideTrackingInfo? _tracking;
+  int? _manualZoom;
+
+  bool get _isTrackableStatus {
+    final s = _tracking?.status ?? widget.status ?? '';
+    return s == 'on_my_way' ||
+        s == 'at_doorstep' ||
+        s == 'at_your_doorstep' ||
+        s == 'ride_started' ||
+        s == 'in_progress';
+  }
 
   @override
   void initState() {
     super.initState();
-    _pulseController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 2000),
-    )..repeat();
+    if (widget.api != null && widget.rideId != null && widget.rideId!.isNotEmpty) {
+      _fetchTracking();
+      _pollTimer = Timer.periodic(const Duration(seconds: 10), (_) {
+        if (_isTrackableStatus) {
+          _fetchTracking();
+        }
+      });
+    }
+  }
+
+  Future<void> _fetchTracking() async {
+    try {
+      final res = await widget.api!.get<Map<String, dynamic>>('/customer/rides/${widget.rideId}/tracking');
+      if (mounted) {
+        setState(() => _tracking = RideTrackingInfo.fromJson(res));
+      }
+    } catch (_) {
+      // Keep last known tracking state on transient errors
+    }
   }
 
   @override
   void dispose() {
-    _pulseController.dispose();
+    _pollTimer?.cancel();
     super.dispose();
+  }
+
+  String _coordOrAddress(double? lat, double? lng, String address) {
+    if (lat != null && lng != null) {
+      return '$lat,$lng';
+    }
+    return address;
+  }
+
+  String? _buildStaticMapUrl() {
+    if (widget.googleMapsKey.isEmpty) return null;
+    final pLat = _tracking?.pickupLat ?? widget.pickupLat;
+    final pLng = _tracking?.pickupLng ?? widget.pickupLng;
+    final dLat = _tracking?.dropoffLat ?? widget.dropoffLat;
+    final dLng = _tracking?.dropoffLng ?? widget.dropoffLng;
+
+    final origin = _coordOrAddress(pLat, pLng, widget.pickup);
+    final dest = _coordOrAddress(dLat, dLng, widget.dropoff);
+    if (origin.isEmpty) return null;
+
+    final params = <String>[
+      'size=640x320',
+      'scale=2',
+      'maptype=roadmap',
+      'markers=${Uri.encodeComponent('color:0xC8A96A|label:P|$origin')}',
+    ];
+
+    if (dest.isNotEmpty && dest != origin) {
+      params.add('markers=${Uri.encodeComponent('color:0xEF4444|label:D|$dest')}');
+      params.add('path=${Uri.encodeComponent('color:0x111827ff|weight:4|$origin|$dest')}');
+    }
+
+    if (_tracking?.isLive == true && _tracking?.driverLat != null && _tracking?.driverLng != null) {
+      final driverCoord = '${_tracking!.driverLat},${_tracking!.driverLng}';
+      params.add('markers=${Uri.encodeComponent('color:0x10B981|label:C|$driverCoord')}');
+      if (_manualZoom != null) {
+        params.add('center=${Uri.encodeComponent(driverCoord)}');
+      }
+    } else if (_manualZoom != null) {
+      params.add('center=${Uri.encodeComponent(origin)}');
+    }
+
+    if (_manualZoom != null) {
+      params.add('zoom=$_manualZoom');
+    }
+
+    params.add('key=${Uri.encodeComponent(widget.googleMapsKey)}');
+    return 'https://maps.googleapis.com/maps/api/staticmap?${params.join('&')}';
+  }
+
+  Future<void> _openInGoogleMaps() async {
+    final pLat = _tracking?.pickupLat ?? widget.pickupLat;
+    final pLng = _tracking?.pickupLng ?? widget.pickupLng;
+    final dLat = _tracking?.dropoffLat ?? widget.dropoffLat;
+    final dLng = _tracking?.dropoffLng ?? widget.dropoffLng;
+
+    final origin = _coordOrAddress(pLat, pLng, widget.pickup);
+    final dest = _coordOrAddress(dLat, dLng, widget.dropoff);
+    final uri = Uri.https('www.google.com', '/maps/dir/', {
+      'api': '1',
+      'origin': origin,
+      if (dest.isNotEmpty) 'destination': dest,
+    });
+    await launchUrl(uri, mode: LaunchMode.externalApplication);
   }
 
   @override
   Widget build(BuildContext context) {
+    final isLive = _tracking?.isLive ?? false;
+    final eta = _tracking?.etaMinutes;
+    final statusBadge = isLive
+        ? 'LIVE GPS • TRACKING'
+        : (_isTrackableStatus ? 'AWAITING CHAUFFEUR GPS' : 'SCHEDULED ROUTE');
+    final etaBadge = eta != null
+        ? 'ETA: $eta MIN'
+        : ((widget.status == 'at_doorstep' || widget.status == 'at_your_doorstep') ? 'ARRIVED' : 'ROUTE');
+    final mapUrl = _buildStaticMapUrl();
+
     return Container(
-      height: 200,
+      height: 210,
       width: double.infinity,
       decoration: BoxDecoration(
-        color: const Color(0xFFE5EBF2),
+        color: const Color(0xFF0F1420),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: const Color(0x44C8A96A), width: 1.2),
         boxShadow: const [
@@ -4000,20 +4305,22 @@ class _ArcherLiveRouteMapWidgetState extends State<ArcherLiveRouteMapWidget> wit
       clipBehavior: Clip.antiAlias,
       child: Stack(
         children: [
-          // Live Custom Map Canvas
           Positioned.fill(
-            child: AnimatedBuilder(
-              animation: _pulseController,
-              builder: (context, child) {
-                return CustomPaint(
-                  painter: _UberStyleMapPainter(
-                    pulseProgress: _pulseController.value,
-                    pickupName: widget.pickup.split(',').first,
-                    dropoffName: widget.dropoff.split(',').first,
-                  ),
-                );
-              },
-            ),
+            child: mapUrl != null
+                ? Image.network(
+                    mapUrl,
+                    fit: BoxFit.cover,
+                    loadingBuilder: (context, child, loadingProgress) {
+                      if (loadingProgress == null) return child;
+                      return const Center(
+                        child: CircularProgressIndicator(color: Color(0xFFC8A96A), strokeWidth: 2),
+                      );
+                    },
+                    errorBuilder: (context, error, stackTrace) => _buildFallbackBanner(
+                      'Enable "Maps Static API" on your Google Cloud key to render map tiles here.',
+                    ),
+                  )
+                : _buildFallbackBanner('Google Maps key not configured in Admin → Integrations.'),
           ),
 
           // Top Info Pill
@@ -4036,18 +4343,15 @@ class _ArcherLiveRouteMapWidgetState extends State<ArcherLiveRouteMapWidget> wit
                   Container(
                     width: 7,
                     height: 7,
-                    decoration: const BoxDecoration(
+                    decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: Color(0xFF10B981),
-                      boxShadow: [
-                        BoxShadow(color: Color(0xFF10B981), blurRadius: 4, spreadRadius: 1),
-                      ],
+                      color: isLive ? const Color(0xFF10B981) : const Color(0xFFC8A96A),
                     ),
                   ),
                   const SizedBox(width: 6),
-                  const Text(
-                    'LIVE RADAR • ON TIME',
-                    style: TextStyle(
+                  Text(
+                    statusBadge,
+                    style: const TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight.w800,
                       letterSpacing: 0.8,
@@ -4066,15 +4370,15 @@ class _ArcherLiveRouteMapWidgetState extends State<ArcherLiveRouteMapWidget> wit
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
               decoration: BoxDecoration(
-                color: const Color(0xF010B981),
+                color: isLive ? const Color(0xF010B981) : const Color(0xF0C8A96A),
                 borderRadius: BorderRadius.circular(12),
                 boxShadow: const [
                   BoxShadow(color: Colors.black26, blurRadius: 4),
                 ],
               ),
-              child: const Text(
-                'ETA: 14 MIN',
-                style: TextStyle(
+              child: Text(
+                etaBadge,
+                style: const TextStyle(
                   fontSize: 10,
                   fontWeight: FontWeight.w900,
                   letterSpacing: 0.8,
@@ -4084,36 +4388,99 @@ class _ArcherLiveRouteMapWidgetState extends State<ArcherLiveRouteMapWidget> wit
             ),
           ),
 
-          // Zoom simulator buttons bottom-right
+          // Open in Google Maps Pill Bottom Left
+          Positioned(
+            bottom: 8,
+            left: 8,
+            child: InkWell(
+              onTap: _openInGoogleMaps,
+              borderRadius: BorderRadius.circular(10),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                decoration: BoxDecoration(
+                  color: const Color(0xF00F1420),
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: const Color(0x55C8A96A)),
+                ),
+                child: const Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.map_rounded, size: 13, color: Color(0xFFDFBE82)),
+                    SizedBox(width: 5),
+                    Text(
+                      'OPEN IN GOOGLE MAPS',
+                      style: TextStyle(fontSize: 9.5, fontWeight: FontWeight.w800, color: Color(0xFFDFBE82)),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+
+          // Interactive Zoom Controls Bottom Right
           Positioned(
             bottom: 8,
             right: 8,
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Container(
-                  width: 26,
-                  height: 26,
-                  decoration: BoxDecoration(
-                    color: const Color(0xF0FFFFFF),
-                    borderRadius: BorderRadius.circular(6),
-                    boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 3)],
+                InkWell(
+                  onTap: () {
+                    setState(() {
+                      _manualZoom = ((_manualZoom ?? 12) + 1).clamp(4, 18);
+                    });
+                  },
+                  child: Container(
+                    width: 28,
+                    height: 28,
+                    decoration: BoxDecoration(
+                      color: const Color(0xF0FFFFFF),
+                      borderRadius: BorderRadius.circular(6),
+                      boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 3)],
+                    ),
+                    child: const Center(child: Icon(Icons.add, size: 16, color: Colors.black87)),
                   ),
-                  child: const Center(child: Icon(Icons.add, size: 16, color: Colors.black87)),
                 ),
                 const SizedBox(height: 4),
-                Container(
-                  width: 26,
-                  height: 26,
-                  decoration: BoxDecoration(
-                    color: const Color(0xF0FFFFFF),
-                    borderRadius: BorderRadius.circular(6),
-                    boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 3)],
+                InkWell(
+                  onTap: () {
+                    setState(() {
+                      _manualZoom = ((_manualZoom ?? 12) - 1).clamp(4, 18);
+                    });
+                  },
+                  child: Container(
+                    width: 28,
+                    height: 28,
+                    decoration: BoxDecoration(
+                      color: const Color(0xF0FFFFFF),
+                      borderRadius: BorderRadius.circular(6),
+                      boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 3)],
+                    ),
+                    child: const Center(child: Icon(Icons.remove, size: 16, color: Colors.black87)),
                   ),
-                  child: const Center(child: Icon(Icons.remove, size: 16, color: Colors.black87)),
                 ),
               ],
             ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildFallbackBanner(String msg) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      alignment: Alignment.center,
+      color: const Color(0xFF0F1420),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(Icons.map_outlined, color: Color(0xFFC8A96A), size: 28),
+          const SizedBox(height: 8),
+          Text(
+            msg,
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 11.5, color: Color(0xFF9CA3AF)),
           ),
         ],
       ),
@@ -4286,5 +4653,191 @@ class _UberStyleMapPainter extends CustomPainter {
     return oldDelegate.pulseProgress != pulseProgress ||
         oldDelegate.pickupName != pickupName ||
         oldDelegate.dropoffName != dropoffName;
+  }
+}
+
+class ArcherAddressField extends StatefulWidget {
+  final TextEditingController controller;
+  final String label;
+  final String hint;
+  final IconData icon;
+  final Color iconColor;
+  final Color borderColor;
+  final String googleMapsKey;
+  final List<String> countries;
+  final VoidCallback? onRemove;
+
+  const ArcherAddressField({
+    super.key,
+    required this.controller,
+    required this.label,
+    required this.hint,
+    required this.icon,
+    required this.iconColor,
+    this.borderColor = const Color(0x22C8A96A),
+    required this.googleMapsKey,
+    this.countries = const ['us'],
+    this.onRemove,
+  });
+
+  @override
+  State<ArcherAddressField> createState() => _ArcherAddressFieldState();
+}
+
+class _ArcherAddressFieldState extends State<ArcherAddressField> {
+  static final Dio _placesDio = Dio(BaseOptions(
+    connectTimeout: const Duration(seconds: 6),
+    receiveTimeout: const Duration(seconds: 6),
+  ));
+
+  static const List<String> _fallbackLocations = [
+    'Teterboro Airport (TEB), Industrial Ave, Teterboro, NJ',
+    'Newark Liberty International Airport (EWR), Newark, NJ',
+    'John F. Kennedy International Airport (JFK), Queens, NY',
+    'LaGuardia Airport (LGA), Queens, NY',
+    'Westchester County Airport (HPN), White Plains, NY',
+    'Hudson Yards, New York, NY',
+    'Midtown Manhattan, New York, NY',
+    'The Plaza Hotel, 5th Avenue, New York, NY',
+    'The St. Regis New York, 2 E 55th St, New York, NY',
+  ];
+
+  Timer? _debounce;
+  List<String> _suggestions = [];
+  bool _showDropdown = false;
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    super.dispose();
+  }
+
+  void _onChanged(String val) {
+    _debounce?.cancel();
+    final trimmed = val.trim();
+    if (trimmed.length < 2) {
+      if (mounted) setState(() { _suggestions = []; _showDropdown = false; });
+      return;
+    }
+    _debounce = Timer(const Duration(milliseconds: 280), () => _fetchSuggestions(trimmed));
+  }
+
+  Future<void> _fetchSuggestions(String query) async {
+    if (widget.googleMapsKey.isNotEmpty) {
+      try {
+        final res = await _placesDio.post(
+          'https://places.googleapis.com/v1/places:autocomplete',
+          data: {
+            'input': query,
+            if (widget.countries.isNotEmpty) 'includedRegionCodes': widget.countries,
+          },
+          options: Options(
+            headers: {
+              'Content-Type': 'application/json',
+              'X-Goog-Api-Key': widget.googleMapsKey,
+            },
+          ),
+        );
+        final list = (res.data is Map ? res.data['suggestions'] as List? : null) ?? [];
+        final results = list
+            .map<String>((s) => s is Map ? (s['placePrediction']?['text']?['text']?.toString() ?? '') : '')
+            .where((t) => t.isNotEmpty)
+            .toList();
+        if (results.isNotEmpty && mounted) {
+          setState(() {
+            _suggestions = results;
+            _showDropdown = true;
+          });
+          return;
+        }
+      } catch (_) {
+        // Fall through to local executive locations
+      }
+    }
+
+    final lower = query.toLowerCase();
+    final local = _fallbackLocations.where((l) => l.toLowerCase().contains(lower)).toList();
+    if (mounted) {
+      setState(() {
+        _suggestions = local;
+        _showDropdown = local.isNotEmpty;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Container(
+          decoration: BoxDecoration(
+            color: const Color(0xFF0F121A),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: widget.borderColor),
+          ),
+          child: TextField(
+            controller: widget.controller,
+            onChanged: _onChanged,
+            style: const TextStyle(color: Colors.white, fontSize: 14),
+            decoration: InputDecoration(
+              labelText: widget.label,
+              labelStyle: const TextStyle(color: Color(0xFF9CA3AF), fontSize: 13),
+              hintText: widget.hint,
+              hintStyle: const TextStyle(color: Color(0xFF4B5563), fontSize: 12),
+              prefixIcon: Icon(widget.icon, color: widget.iconColor, size: 20),
+              suffixIcon: widget.onRemove != null
+                  ? IconButton(
+                      icon: const Icon(Icons.close_rounded, color: Color(0xFF9CA3AF), size: 18),
+                      tooltip: 'Remove Stop',
+                      onPressed: widget.onRemove,
+                    )
+                  : null,
+              border: InputBorder.none,
+              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            ),
+          ),
+        ),
+        if (_showDropdown && _suggestions.isNotEmpty)
+          Container(
+            margin: const EdgeInsets.only(top: 4),
+            decoration: BoxDecoration(
+              color: const Color(0xFF131826),
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: const Color(0x44C8A96A)),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: _suggestions.take(5).map((s) {
+                return InkWell(
+                  onTap: () {
+                    widget.controller.text = s;
+                    widget.controller.selection = TextSelection.collapsed(offset: s.length);
+                    setState(() => _showDropdown = false);
+                    FocusScope.of(context).unfocus();
+                  },
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                    child: Row(
+                      children: [
+                        const Icon(Icons.place_rounded, size: 15, color: Color(0xFFC8A96A)),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            s,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(fontSize: 12.5, color: Colors.white),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              }).toList(),
+            ),
+          ),
+      ],
+    );
   }
 }

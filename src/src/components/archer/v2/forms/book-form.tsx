@@ -3,7 +3,7 @@
 import { collectForm, clean, str, useSubmit } from "@/lib/booking-api";
 import { FormErrors, Panel } from "@/components/archer/v2/forms/form-kit";
 import { useEffect, useState } from "react";
-import { Agree, btnGhost, btnPrimary, Chip, Chips, Crumbs, Done, doneP, EstimateAside, FleetPicker, Fieldset, FormShell, Grid, Ref, Select, StepLabels, Text, TierPicker, Title, TwoCol, TIER_CHIPS } from "@/components/archer/v2/forms/form-kit";
+import { AddressText, Agree, btnGhost, btnPrimary, Chip, Chips, Crumbs, Done, doneP, EstimateAside, FleetPicker, Fieldset, FormShell, Grid, Ref, Select, StepLabels, Text, TierPicker, Title, TwoCol, TIER_CHIPS } from "@/components/archer/v2/forms/form-kit";
 import { CLS_NAME, money, useRates, type Cls, type Size } from "@/components/archer/v2/forms/pricing";
 import { quoteLines, quoteTotal, stopsNote, useQuote } from "@/lib/quote";
 
@@ -139,14 +139,14 @@ export function BookForm() {
           <>
             <Fieldset legend="Service" gap="gap-3"><Chips list={SERVICES} value={service} onPick={(v) => { setService(v); if (v === "client" || v === "security") setHours((h) => Math.max(h, 3)); }} /></Fieldset>
             <Grid min={240}>
-              <Text label="Pickup address" placeholder="Street, city or airport" value={pickupAddr} onChange={(e) => setPickupAddr(e.target.value)} />
-              <Text label="Drop-off address" placeholder="Street, city or airport" value={dropoffAddr} onChange={(e) => setDropoffAddr(e.target.value)} />
+              <AddressText label="Pickup address" placeholder="Street, city or airport" value={pickupAddr} onValueChange={setPickupAddr} />
+              <AddressText label="Drop-off address" placeholder="Street, city or airport" value={dropoffAddr} onValueChange={setDropoffAddr} />
               <Text label="Date" type="date" value={rideDate} onChange={(e) => setRideDate(e.target.value)} />
               <Text label="Pickup time" type="time" />
               <Text label="Passengers" type="number" min={1} value={passengers} onChange={(e) => setPassengers(Math.max(1, Number(e.target.value) || 1))} />
               <Text label="Bags" type="number" min={0} value={bags} onChange={(e) => setBags(Math.max(0, Number(e.target.value) || 0))} />
             </Grid>
-            {Array.from({ length: stops }, (_, i) => <Text key={i} label={`Stop ${i + 1}`} placeholder="Street, city or venue" />)}
+            {Array.from({ length: stops }, (_, i) => <AddressText key={i} label={`Stop ${i + 1}`} placeholder="Street, city or venue" />)}
             <div><button type="button" onClick={() => setStops(Math.min(stops + 1, isTrip ? 3 : 5))} className="min-h-11 cursor-pointer rounded-sm border border-dashed border-white/30 bg-transparent px-[18px] py-2.5 text-[15px] text-[#E87722]">+ Add a stop</button></div>
             {isC && <Text label="Your vehicle (make, model, year)" placeholder="e.g. Cadillac Escalade 2025" />}
             {(isH || isC || isS) && (

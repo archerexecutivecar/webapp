@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:archer_core/archer_core.dart';
@@ -355,11 +356,56 @@ class _DriverMainShellState extends State<DriverMainShell> {
 
   bool _isOnline = false;
   bool _togglingPresence = false;
+  static const MethodChannel _locationChannel = MethodChannel('com.archerexecutivecar.archer_driver/location');
+  Timer? _locationTimer;
+  DateTime? _lastLocationSync;
 
   @override
   void initState() {
     super.initState();
     _loadAllDriverData();
+    _locationTimer = Timer.periodic(const Duration(seconds: 25), (_) {
+      _syncDriverLocationIfActive();
+    });
+  }
+
+  @override
+  void dispose() {
+    _locationTimer?.cancel();
+    super.dispose();
+  }
+
+  bool get _hasActiveTelemetryRide {
+    return _rides.any((r) {
+      final s = r['status']?.toString() ?? '';
+      return s == 'on_my_way' ||
+          s == 'at_doorstep' ||
+          s == 'at_your_doorstep' ||
+          s == 'ride_started' ||
+          s == 'in_progress';
+    });
+  }
+
+  Future<void> _syncDriverLocationIfActive() async {
+    if (!_isOnline && !_hasActiveTelemetryRide) return;
+    try {
+      final pos = await _locationChannel.invokeMethod<Map<dynamic, dynamic>>('getCurrentLocation');
+      if (pos == null) return;
+      final lat = (pos['lat'] as num?)?.toDouble();
+      final lng = (pos['lng'] as num?)?.toDouble();
+      if (lat == null || lng == null) return;
+      await widget.api.post('/driver/location', data: {
+        'lat': lat,
+        'lng': lng,
+        if (pos['heading'] != null) 'heading': (pos['heading'] as num).toDouble(),
+        if (pos['speed'] != null) 'speed': (pos['speed'] as num).toDouble(),
+      });
+      if (mounted) {
+        setState(() => _lastLocationSync = DateTime.now());
+      }
+    } catch (_) {
+      // Permission not yet granted or platform channel unavailable (e.g. web/test)
+    }
   }
 
   Future<void> _loadAllDriverData() async {
@@ -423,6 +469,9 @@ class _DriverMainShellState extends State<DriverMainShell> {
         setState(() {
           _isOnline = updatedPortal?['is_online'] == true || next;
         });
+        if (_isOnline) {
+          _syncDriverLocationIfActive();
+        }
         ArcherToast.show(
           context,
           message: _isOnline ? 'Online: Receiving real-time dispatch assignment offers' : 'Standby / Offline: Not receiving dispatch offers',
@@ -479,6 +528,7 @@ class _DriverMainShellState extends State<DriverMainShell> {
         );
       }
       await _loadAllDriverData();
+      _syncDriverLocationIfActive();
     } catch (e) {
       if (mounted) {
         ArcherToast.show(
@@ -637,7 +687,7 @@ class _DriverMainShellState extends State<DriverMainShell> {
       return const ArcherLoaderWidget(tagline: 'Loading Driver Portal');
     }
 
-    final driverName = _portal?['name']?.toString() ?? 'Marcus Vance';
+    final driverName = _portal?['name']?.toString() ?? 'Chauffeur';
     final activeRidesCount = _rides.where((r) => r['status'] != 'completed' && r['status'] != 'cancelled').length;
     final offersCount = _offers.length;
     final unreadCount = _notifications.where((n) => n['is_read'] != true).length;
@@ -939,13 +989,17 @@ class _DriverMainShellState extends State<DriverMainShell> {
               ),
             ),
           ] else ...[
-            ..._offers.map((offer) {
-              final offerId = offer['id']?.toString() ?? '';
-              final payout = (offer['driver_payout'] as num?)?.toDouble() ?? 95.0;
-              final pickup = offer['pickup_address']?.toString() ?? 'Heathrow Terminal 5';
-              final dropoff = offer['dropoff_address']?.toString() ?? 'Central London';
-              final vehicle = offer['vehicle_class']?.toString() ?? 'Executive SUV';
-              final time = offer['pickup_at']?.toString() ?? 'Immediate';
+            ..._offers.map((rawOffer) {
+              final offer = DriverOffer.fromJson(Map<String, dynamic>.from(rawOffer as Map));
+              final payoutText = offer.estimatedPayout != null
+                  ? '\$${offer.estimatedPayout!.toStringAsFixed(2)}'
+                  : (offer.hourlyRate != null ? '\$${offer.hourlyRate!.toStringAsFixed(2)}/hr' : 'Rate TBD');
+              final pickup = offer.pickupAddress.isNotEmpty ? offer.pickupAddress : 'Pickup TBD';
+              final dropoff = offer.dropoffAddress.isNotEmpty ? offer.dropoffAddress : 'As directed';
+              final vehicle = (offer.vehicleClass != null && offer.vehicleClass!.isNotEmpty) ? offer.vehicleClass! : 'Assigned Fleet';
+              final datePart = offer.rideDate ?? '';
+              final timePart = offer.rideTime ?? '';
+              final timeLabel = ('$datePart $timePart').trim().isNotEmpty ? ('$datePart $timePart').trim() : 'Scheduled';
 
               return Container(
                 margin: const EdgeInsets.only(bottom: 14),
@@ -962,7 +1016,7 @@ class _DriverMainShellState extends State<DriverMainShell> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          '£${payout.toStringAsFixed(2)}',
+                          payoutText,
                           style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: ArcherColors.gold),
                         ),
                         Container(
@@ -971,19 +1025,25 @@ class _DriverMainShellState extends State<DriverMainShell> {
                             color: ArcherColors.surfaceElevated,
                             borderRadius: BorderRadius.circular(6),
                           ),
-                          child: Text(time, style: const TextStyle(fontSize: 11, color: ArcherColors.textSecondary)),
+                          child: Text(timeLabel, style: const TextStyle(fontSize: 11, color: ArcherColors.textSecondary)),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 10),
+                    Text('Client: ${offer.clientName} • #${offer.reference}', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: ArcherColors.goldLight)),
+                    const SizedBox(height: 6),
                     Text('Route: $pickup → $dropoff', style: const TextStyle(fontSize: 13, color: ArcherColors.textPrimary)),
                     const SizedBox(height: 4),
                     Text('Vehicle: $vehicle', style: const TextStyle(fontSize: 11, color: ArcherColors.textMuted)),
+                    if (offer.notes.isNotEmpty) ...[
+                      const SizedBox(height: 6),
+                      Text(offer.notes.join(' • '), style: const TextStyle(fontSize: 11, color: ArcherColors.textSecondary)),
+                    ],
                     const SizedBox(height: 14),
                     ElevatedButton.icon(
                       icon: const Icon(Icons.check_circle_outline_rounded, size: 16),
                       label: const Text('ACCEPT DISPATCH OFFER'),
-                      onPressed: () => _acceptOffer(offerId),
+                      onPressed: () => _acceptOffer(offer.rideId),
                     ),
                   ],
                 ),
@@ -1019,12 +1079,16 @@ class _DriverMainShellState extends State<DriverMainShell> {
         itemBuilder: (context, idx) {
           final ride = _rides[idx];
           final id = ride['id']?.toString() ?? '';
-          final status = ride['status']?.toString() ?? 'scheduled';
+          final status = ride['status']?.toString() ?? 'dispatched';
           final ref = ride['reference']?.toString() ?? id;
-          final passenger = '${ride['first_name'] ?? "Principal"} ${ride['last_name'] ?? ""}';
+          final passenger = '${ride['first_name'] ?? "Principal"} ${ride['last_name'] ?? ""}'.trim();
           final phone = ride['phone']?.toString();
           final pickup = ride['pickup_location']?.toString() ?? 'As directed';
           final dropoff = ride['dropoff_location']?.toString() ?? 'As directed';
+          final rideDate = ride['ride_date']?.toString() ?? '';
+          final rideTime = ride['ride_time']?.toString() ?? '';
+          final vehicle = ride['vehicle']?.toString();
+          final notes = ride['dispatch_notes']?.toString();
 
           return Container(
             margin: const EdgeInsets.only(bottom: 14),
@@ -1060,15 +1124,23 @@ class _DriverMainShellState extends State<DriverMainShell> {
                   ],
                 ),
                 const SizedBox(height: 6),
-                Text('Trip #$ref', style: const TextStyle(fontSize: 12, color: ArcherColors.textMuted)),
+                Text('Trip #$ref${('$rideDate $rideTime').trim().isNotEmpty ? ' • ${('$rideDate $rideTime').trim()}' : ''}', style: const TextStyle(fontSize: 12, color: ArcherColors.textMuted)),
+                if (vehicle != null && vehicle.isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  Text('Vehicle: $vehicle', style: const TextStyle(fontSize: 12, color: ArcherColors.goldLight)),
+                ],
                 const SizedBox(height: 12),
                 Text('Pickup: $pickup', style: const TextStyle(fontSize: 13, color: ArcherColors.textPrimary)),
                 const SizedBox(height: 4),
                 Text('Dropoff: $dropoff', style: const TextStyle(fontSize: 13, color: ArcherColors.textSecondary)),
+                if (notes != null && notes.isNotEmpty) ...[
+                  const SizedBox(height: 6),
+                  Text('Notes: $notes', style: const TextStyle(fontSize: 11, color: ArcherColors.textMuted)),
+                ],
                 const SizedBox(height: 14),
 
                 // Stepper actions
-                if (status == 'scheduled' || status == 'assigned') ...[
+                if (status == 'scheduled' || status == 'assigned' || status == 'dispatched') ...[
                   ElevatedButton(
                     onPressed: () => _updateRideStatus(id, 'on_my_way'),
                     child: const Text('EN ROUTE TO PICKUP (ON MY WAY)'),
@@ -1078,12 +1150,12 @@ class _DriverMainShellState extends State<DriverMainShell> {
                     onPressed: () => _updateRideStatus(id, 'at_doorstep'),
                     child: const Text('ARRIVED AT DOORSTEP'),
                   ),
-                ] else if (status == 'at_doorstep') ...[
+                ] else if (status == 'at_doorstep' || status == 'at_your_doorstep') ...[
                   ElevatedButton(
                     onPressed: () => _updateRideStatus(id, 'in_progress'),
                     child: const Text('PASSENGER ONBOARD (START TRIP)'),
                   ),
-                ] else if (status == 'in_progress') ...[
+                ] else if (status == 'in_progress' || status == 'ride_started') ...[
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(backgroundColor: ArcherColors.success),
                     onPressed: () async {
@@ -1111,13 +1183,7 @@ class _DriverMainShellState extends State<DriverMainShell> {
                   OutlinedButton.icon(
                     icon: const Icon(Icons.phone_rounded, size: 16),
                     label: Text('CALL PASSENGER ($phone)'),
-                    onPressed: () {
-                      ArcherToast.show(
-                        context,
-                        message: 'Dialing passenger: $phone',
-                        icon: Icons.phone_forwarded_rounded,
-                      );
-                    },
+                    onPressed: () => ArcherDialer.call(context, phone),
                   ),
                 ],
               ],
@@ -1164,7 +1230,7 @@ class _DriverMainShellState extends State<DriverMainShell> {
                   const Text('THIS WEEK EARNINGS', style: TextStyle(fontSize: 11, letterSpacing: 1.2, color: ArcherColors.gold)),
                   const SizedBox(height: 8),
                   Text(
-                    '£${gross.toStringAsFixed(2)}',
+                    '\$${gross.toStringAsFixed(2)}',
                     style: const TextStyle(fontSize: 34, fontWeight: FontWeight.w800, color: ArcherColors.textPrimary),
                   ),
                   if (banner != null && banner.isNotEmpty) ...[
@@ -1178,7 +1244,7 @@ class _DriverMainShellState extends State<DriverMainShell> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       const Text('Net Balance', style: TextStyle(fontSize: 12, color: ArcherColors.textSecondary)),
-                      Text('£${net.toStringAsFixed(2)}', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: ArcherColors.goldLight)),
+                      Text('\$${net.toStringAsFixed(2)}', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: ArcherColors.goldLight)),
                     ],
                   ),
                   const SizedBox(height: 6),
@@ -1186,7 +1252,7 @@ class _DriverMainShellState extends State<DriverMainShell> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       const Text('Cash Kept', style: TextStyle(fontSize: 12, color: ArcherColors.textSecondary)),
-                      Text('£${cashKept.toStringAsFixed(2)}', style: const TextStyle(fontSize: 12, color: ArcherColors.textMuted)),
+                      Text('\$${cashKept.toStringAsFixed(2)}', style: const TextStyle(fontSize: 12, color: ArcherColors.textMuted)),
                     ],
                   ),
                   const SizedBox(height: 6),
@@ -1194,7 +1260,7 @@ class _DriverMainShellState extends State<DriverMainShell> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       const Text('Lifetime Compensation', style: TextStyle(fontSize: 12, color: ArcherColors.textSecondary)),
-                      Text('£${lifetime.toStringAsFixed(2)}', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: ArcherColors.textPrimary)),
+                      Text('\$${lifetime.toStringAsFixed(2)}', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: ArcherColors.textPrimary)),
                     ],
                   ),
                 ],
@@ -1245,7 +1311,7 @@ class _DriverMainShellState extends State<DriverMainShell> {
                       ],
                     ),
                     Text(
-                      '£${earned.toStringAsFixed(2)}',
+                      '\$${earned.toStringAsFixed(2)}',
                       style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: ArcherColors.gold),
                     ),
                   ],
@@ -1290,7 +1356,7 @@ class _DriverMainShellState extends State<DriverMainShell> {
           ..._shifts.map((shift) {
             final name = shift['name']?.toString() ?? 'Executive Detail';
             final date = shift['shift_date_label']?.toString() ?? 'Upcoming';
-            final address = shift['site_address']?.toString() ?? 'Mayfair Protocol Site';
+            final address = shift['site_address']?.toString() ?? 'Site TBD';
             final isCritical = shift['is_critical'] == true;
 
             return Container(
@@ -1430,9 +1496,18 @@ class _DriverMainShellState extends State<DriverMainShell> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(_portal?['name']?.toString() ?? 'Marcus Vance', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: ArcherColors.textPrimary)),
-              const SizedBox(height: 6),
-              Text(_portal?['email']?.toString() ?? 'marcus.vance@archer.com', style: const TextStyle(fontSize: 13, color: ArcherColors.textSecondary)),
+              Text(_portal?['name']?.toString() ?? 'Chauffeur', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: ArcherColors.textPrimary)),
+              if ((_portal?['email']?.toString() ?? '').isNotEmpty) ...[
+                const SizedBox(height: 6),
+                Text(_portal!['email'].toString(), style: const TextStyle(fontSize: 13, color: ArcherColors.textSecondary)),
+              ],
+              if (_lastLocationSync != null) ...[
+                const SizedBox(height: 6),
+                Text(
+                  'GPS Telemetry synced at ${_lastLocationSync!.hour.toString().padLeft(2, '0')}:${_lastLocationSync!.minute.toString().padLeft(2, '0')}',
+                  style: const TextStyle(fontSize: 11, color: ArcherColors.success),
+                ),
+              ],
               if (_portal?['phone'] != null) ...[
                 const SizedBox(height: 4),
                 Text(_portal!['phone'].toString(), style: const TextStyle(fontSize: 13, color: ArcherColors.textMuted)),

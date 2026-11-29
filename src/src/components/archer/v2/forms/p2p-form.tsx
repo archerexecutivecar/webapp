@@ -3,7 +3,7 @@
 import { collectForm, clean, str, useSubmit } from "@/lib/booking-api";
 import { FormErrors, Panel } from "@/components/archer/v2/forms/form-kit";
 import { useEffect, useState } from "react";
-import { Agree, btnGhost, btnPrimary, Chips, Crumbs, Done, doneP, EstimateAside, FleetPicker, Fieldset, FormShell, Grid, Ref, StepLabels, Text, TierPicker, Title, TwoCol } from "@/components/archer/v2/forms/form-kit";
+import { AddressText, Agree, btnGhost, btnPrimary, Chips, Crumbs, Done, doneP, EstimateAside, FleetPicker, Fieldset, FormShell, Grid, Ref, StepLabels, Text, TierPicker, Title, TwoCol } from "@/components/archer/v2/forms/form-kit";
 import { CLS_NAME, FEE, money, STOP, useRates, type Cls, type Size } from "@/components/archer/v2/forms/pricing";
 
 export function P2PForm() {
@@ -80,10 +80,10 @@ export function P2PForm() {
           <>
             <Fieldset legend="Trip type" gap="gap-3"><Chips list={[{ id: "one", label: "One way" }, { id: "round", label: "Round trip" }]} value={way} onPick={setWay} /></Fieldset>
             <Fieldset legend="Route" note="One stop on your way is included. Each additional stop is $20. For a stop out of the way, book Hourly Service.">
-              <Text label="Pickup address" placeholder="Street, city or venue" />
-              {Array.from({ length: stops }, (_, i) => <Text key={i} label={`Stop ${i + 1}`} placeholder="Street, city or venue" />)}
+              <AddressText label="Pickup address" placeholder="Street, city or venue" />
+              {Array.from({ length: stops }, (_, i) => <AddressText key={i} label={`Stop ${i + 1}`} placeholder="Street, city or venue" />)}
               <div><button type="button" onClick={() => setStops(Math.min(stops + 1, 3))} className="min-h-11 cursor-pointer rounded-sm border border-dashed border-white/30 bg-transparent px-[18px] py-2.5 text-[15px] text-[#E87722]">+ Add a stop</button></div>
-              <Text label="Drop-off address" placeholder="Street, city or venue" />
+              <AddressText label="Drop-off address" placeholder="Street, city or venue" />
             </Fieldset>
             <Grid>
               <Text label="Date" type="date" />

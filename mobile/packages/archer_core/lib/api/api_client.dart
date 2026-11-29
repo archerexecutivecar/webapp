@@ -13,11 +13,6 @@ class ArcherApiClient {
   static String get defaultBaseUrl {
     const fromEnv = String.fromEnvironment('API_BASE_URL');
     if (fromEnv.isNotEmpty) return fromEnv;
-    // On native mobile APKs (Android/iOS), connect to live production API
-    // On web running locally, default to local backend
-    if (kIsWeb) {
-      return localApiUrl;
-    }
     return liveApiUrl;
   }
 

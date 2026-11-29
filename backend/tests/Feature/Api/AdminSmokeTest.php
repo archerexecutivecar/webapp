@@ -173,6 +173,7 @@ class AdminSmokeTest extends TestCase
             '/settings' => '/api/v1/admin/platform-settings',
             '/site-content' => '/api/v1/admin/site-content',
             '/site-tiers' => '/api/v1/admin/site-tiers',
+            '/social-club' => '/api/v1/admin/social-club/posts',
             '/testimonials' => '/api/v1/admin/testimonials',
             '/cms-pages' => '/api/v1/admin/cms-pages',
             '/security/leads' => '/api/v1/admin/security/leads',

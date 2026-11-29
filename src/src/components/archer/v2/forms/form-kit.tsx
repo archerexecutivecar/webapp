@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { D, HEAD } from "@/components/archer/v2/tokens";
+import { API_BASE } from "@/lib/site-api";
 import { useSiteSettings } from "@/lib/site-settings";
 import { CLS_NAME, SIZES, SZ, useRates, type Cls, type Size } from "@/components/archer/v2/forms/pricing";
 
@@ -82,6 +83,211 @@ export function Field({ label, children }: { label: string; children: ReactNode 
 
 export function Text({ label, ...p }: { label: string } & React.InputHTMLAttributes<HTMLInputElement>) {
   return <Field label={label}><input name={slug(label)} {...p} className={inputCls} /></Field>;
+}
+
+type PlacesConfig = { apiKey: string; countries: string[] };
+let placesBootPromise: Promise<PlacesConfig> | null = null;
+
+function loadGooglePlaces(): Promise<PlacesConfig> {
+  if (typeof window === "undefined") return Promise.resolve({ apiKey: "", countries: ["us"] });
+  if (placesBootPromise) return placesBootPromise;
+
+  placesBootPromise = (async () => {
+    let apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || "";
+    let countries = ["us"];
+    try {
+      const res = await fetch(`${API_BASE}/integrations/public`, { headers: { Accept: "application/json" } });
+      const json = await res.json().catch(() => null);
+      if (json?.data?.google_maps_browser_key) apiKey = String(json.data.google_maps_browser_key);
+      if (Array.isArray(json?.data?.google_maps_country_codes) && json.data.google_maps_country_codes.length > 0) {
+        countries = json.data.google_maps_country_codes.map((c: unknown) => String(c).toLowerCase());
+      }
+    } catch {
+      // fall back to env
+    }
+
+    if (!apiKey) return { apiKey: "", countries };
+    const g = (window as unknown as { google?: { maps?: { places?: unknown } } }).google;
+    if (g?.maps?.places) return { apiKey, countries };
+
+    await new Promise<void>((resolve) => {
+      const existing = document.getElementById("google-maps-script") as HTMLScriptElement | null;
+      if (existing) {
+        existing.addEventListener("load", () => resolve(), { once: true });
+        existing.addEventListener("error", () => resolve(), { once: true });
+        setTimeout(resolve, 2500);
+        return;
+      }
+      const script = document.createElement("script");
+      script.id = "google-maps-script";
+      script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(apiKey)}&libraries=places`;
+      script.async = true;
+      script.defer = true;
+      script.onload = () => resolve();
+      script.onerror = () => resolve();
+      document.head.appendChild(script);
+    });
+
+    return { apiKey, countries };
+  })();
+
+  return placesBootPromise;
+}
+
+const FALLBACK_LOCATIONS = [
+  "Teterboro Airport (TEB), Industrial Ave, Teterboro, NJ",
+  "Newark Liberty International Airport (EWR), Newark, NJ",
+  "John F. Kennedy International Airport (JFK), Queens, NY",
+  "LaGuardia Airport (LGA), Queens, NY",
+  "Westchester County Airport (HPN), White Plains, NY",
+  "Hudson Yards, New York, NY",
+  "Midtown Manhattan, New York, NY",
+  "The Plaza Hotel, 5th Avenue, New York, NY",
+  "The St. Regis New York, 2 E 55th St, New York, NY",
+];
+
+export function AddressText({
+  label,
+  value,
+  onValueChange,
+  onChange,
+  ...p
+}: {
+  label: string;
+  value?: string;
+  onValueChange?: (v: string) => void;
+} & React.InputHTMLAttributes<HTMLInputElement>) {
+  const isControlled = value !== undefined;
+  const [inner, setInner] = useState(value ?? (typeof p.defaultValue === "string" ? p.defaultValue : ""));
+  const currentVal = isControlled ? value : inner;
+  const [predictions, setPredictions] = useState<{ id: string; description: string }[]>([]);
+  const [open, setOpen] = useState(false);
+  const countriesRef = useRef<string[]>(["us"]);
+  const wrapRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    void loadGooglePlaces().then((cfg) => {
+      countriesRef.current = cfg.countries;
+    });
+  }, []);
+
+  useEffect(() => {
+    const onDocDown = (e: MouseEvent) => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("mousedown", onDocDown);
+    return () => document.removeEventListener("mousedown", onDocDown);
+  }, []);
+
+  const updateVal = (next: string, e?: React.ChangeEvent<HTMLInputElement>) => {
+    if (!isControlled) setInner(next);
+    onValueChange?.(next);
+    if (e) onChange?.(e);
+  };
+
+  const fetchSuggestions = async (q: string) => {
+    const trimmed = q.trim();
+    if (trimmed.length < 2) {
+      setPredictions([]);
+      setOpen(false);
+      return;
+    }
+
+    await loadGooglePlaces();
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const places = (window as any)?.google?.maps?.places;
+
+    // 1. Try Places API (New) AutocompleteSuggestion if available
+    if (places?.AutocompleteSuggestion?.fetchAutocompleteSuggestions) {
+      try {
+        const resp = await places.AutocompleteSuggestion.fetchAutocompleteSuggestions({
+          input: trimmed,
+          includedRegionCodes: countriesRef.current,
+        });
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const items = (resp?.suggestions ?? []).map((s: any, idx: number) => ({
+          id: s?.placePrediction?.placeId || String(idx),
+          description: s?.placePrediction?.text?.toString() || "",
+        })).filter((x: { description: string }) => x.description);
+        if (items.length > 0) {
+          setPredictions(items);
+          setOpen(true);
+          return;
+        }
+      } catch {
+        // fall through to legacy AutocompleteService / fallback
+      }
+    }
+
+    // 2. Try Classic Places AutocompleteService
+    if (places?.AutocompleteService) {
+      try {
+        const svc = new places.AutocompleteService();
+        svc.getPlacePredictions(
+          {
+            input: trimmed,
+            componentRestrictions: { country: countriesRef.current.length === 1 ? countriesRef.current[0] : countriesRef.current },
+          },
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          (results: any[] | null, status: string) => {
+            if (status === "OK" && results && results.length > 0) {
+              setPredictions(results.map((r) => ({ id: r.place_id, description: r.description })));
+              setOpen(true);
+            } else {
+              const local = FALLBACK_LOCATIONS.filter((l) => l.toLowerCase().includes(trimmed.toLowerCase()));
+              setPredictions(local.map((l, i) => ({ id: `local-${i}`, description: l })));
+              setOpen(local.length > 0);
+            }
+          }
+        );
+        return;
+      } catch {
+        // fall through
+      }
+    }
+
+    const local = FALLBACK_LOCATIONS.filter((l) => l.toLowerCase().includes(trimmed.toLowerCase()));
+    setPredictions(local.map((l, i) => ({ id: `local-${i}`, description: l })));
+    setOpen(local.length > 0);
+  };
+
+  return (
+    <div ref={wrapRef} className="relative">
+      <Field label={label}>
+        <input
+          name={slug(label)}
+          {...p}
+          value={currentVal}
+          autoComplete="off"
+          onChange={(e) => {
+            updateVal(e.target.value, e);
+            void fetchSuggestions(e.target.value);
+          }}
+          onFocus={() => {
+            if (predictions.length > 0) setOpen(true);
+          }}
+          className={inputCls}
+        />
+      </Field>
+      {open && predictions.length > 0 && (
+        <ul className="absolute left-0 right-0 z-50 mt-1 max-h-60 overflow-y-auto rounded-sm border border-white/20 bg-[#1A1A1A] py-1 shadow-2xl">
+          {predictions.map((item) => (
+            <li
+              key={item.id}
+              onMouseDown={(e) => {
+                e.preventDefault();
+                updateVal(item.description);
+                setOpen(false);
+              }}
+              className="cursor-pointer px-3.5 py-2.5 text-[14px] text-[#E5E2DC] hover:bg-[#E87722]/20 hover:text-white"
+            >
+              {item.description}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
 }
 
 export function Select({ label, options, ...p }: { label: string; options: string[] } & React.SelectHTMLAttributes<HTMLSelectElement>) {

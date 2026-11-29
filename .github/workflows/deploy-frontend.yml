@@ -23,6 +23,9 @@ jobs:
       - name: Build Website
         env:
           NEXT_PUBLIC_API_BASE_URL: https://api.archerexecutivecar.com/api/v1
+          NEXT_PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL || 'https://archerexecutivecar.com' }}
+          # Search engines stay blocked until the repository variable SITE_INDEXABLE is 'true'.
+          SITE_INDEXABLE: ${{ vars.SITE_INDEXABLE || 'false' }}
         run: |
           cd src
           npm ci
