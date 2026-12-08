@@ -46,7 +46,7 @@ apps/admin/          Admin & dispatch (Next.js)
 apps/client/         Customer portal PWA (Next.js)
 apps/driver/         Driver portal PWA (Next.js)
 backend/             Laravel API (app/, routes/api.php, database/, tests/)
-docs/                Handover pack, QA notes, SQL scripts
+docs/                Handover pack, QA notes, SQL scripts.
 docs/database/       SQL scripts (site-content.sql for phpMyAdmin)
 tools/               Packaging and placeholder-check scripts
 deploy/              Packaged builds used for manual deployment
