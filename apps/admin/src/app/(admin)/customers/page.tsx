@@ -11,7 +11,10 @@ import {
   AlertCircle, 
   CheckCircle2, 
   Save, 
-  ShieldCheck
+  ShieldCheck,
+  KeyRound,
+  Eye,
+  EyeOff
 } from 'lucide-react';
 
 interface ClientVehicle {
@@ -112,6 +115,9 @@ export default function CustomersPage() {
   const [newClientEmail, setNewClientEmail] = useState('');
   const [newClientPhone, setNewClientPhone] = useState('');
   const [resettingCreds, setResettingCreds] = useState(false);
+  const [newPassword, setNewPassword] = useState('');
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [resettingPassword, setResettingPassword] = useState(false);
 
   // Initial load: Fetch customers and drivers list
   const fetchCustomers = async (searchTerm = '') => {
@@ -177,6 +183,8 @@ export default function CustomersPage() {
     setSelectedCustomerId(id);
     setDetailLoading(true);
     setSuccessNotice(null);
+    setNewPassword('');
+    setShowNewPassword(false);
     syncCustomerIdInUrl(idKey);
     try {
       const res = await api<any>(`/admin/customers/${id}`, { auth: true });
@@ -310,6 +318,33 @@ export default function CustomersPage() {
       setError(e instanceof ApiError ? e.message : 'Failed to reset credentials.');
     } finally {
       setResettingCreds(false);
+    }
+  };
+
+  const handleResetPassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!selectedCustomerId) return;
+    if (newPassword.trim().length < 8) {
+      setError('New password must be at least 8 characters.');
+      return;
+    }
+    setResettingPassword(true);
+    setError(null);
+    setSuccessNotice(null);
+    try {
+      const res = await api<{ message?: string }>(`/admin/customers/${selectedCustomerId}/reset-password`, {
+        method: 'POST',
+        auth: true,
+        body: JSON.stringify({ password: newPassword }),
+      });
+      setNewPassword('');
+      setShowNewPassword(false);
+      setSuccessNotice(res?.message || 'Client password has been reset. Active sessions were signed out.');
+      setTimeout(() => setSuccessNotice(null), 4000);
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : 'Failed to reset client password.');
+    } finally {
+      setResettingPassword(false);
     }
   };
 
@@ -619,6 +654,46 @@ export default function CustomersPage() {
                     {resettingCreds ? 'Resetting…' : 'Reset sign-in credentials'}
                   </button>
                 </div>
+
+                {/* Direct Client Portal Password Reset */}
+                <form onSubmit={handleResetPassword} className="mt-2 p-3.5 rounded-lg border border-border bg-card space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <label className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                      <KeyRound size={12} />
+                      <span>Client Portal Password</span>
+                    </label>
+                    <span className="text-[10px] text-muted-foreground">Signs out active client sessions</span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <div className="relative flex-1 min-w-[200px]">
+                      <input
+                        type={showNewPassword ? 'text' : 'password'}
+                        value={newPassword}
+                        onChange={(e) => setNewPassword(e.target.value)}
+                        placeholder="New password (min 8 characters)"
+                        minLength={8}
+                        autoComplete="new-password"
+                        className="w-full h-8 pl-2.5 pr-8 rounded border border-border bg-background text-foreground text-xs focus:ring-1 focus:ring-primary focus:outline-none"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowNewPassword((v) => !v)}
+                        aria-label={showNewPassword ? 'Hide password' : 'Show password'}
+                        className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                      >
+                        {showNewPassword ? <EyeOff size={13} /> : <Eye size={13} />}
+                      </button>
+                    </div>
+                    <button
+                      type="submit"
+                      disabled={resettingPassword || newPassword.trim().length < 8}
+                      className="inline-flex items-center gap-1.5 h-8 px-3 rounded border border-border bg-background hover:bg-muted text-foreground font-medium text-xs transition disabled:opacity-50"
+                    >
+                      <KeyRound size={12} />
+                      <span>{resettingPassword ? 'Resetting...' : 'Reset password'}</span>
+                    </button>
+                  </div>
+                </form>
               </div>
 
               {/* CLIENT CAR SERVICE Box (Screenshot 3 Middle Section) */}

@@ -194,8 +194,44 @@ class AdminCustomerTest extends TestCase
     {
         [$staff, $h] = $this->actingAsRole('dispatcher');
         $this->postJson("/api/v1/admin/customers/{$staff->id}/reset-credentials", [], $h)->assertNotFound();
+        $this->postJson("/api/v1/admin/customers/{$staff->id}/reset-password", ['password' => 'ValidPass123!'], $h)->assertNotFound();
 
         [, $viewer] = $this->actingAsRole('customer');
         $this->postJson("/api/v1/admin/customers/{$staff->id}/reset-credentials", [], $viewer)->assertForbidden();
+        $this->postJson("/api/v1/admin/customers/{$staff->id}/reset-password", ['password' => 'ValidPass123!'], $viewer)->assertForbidden();
+    }
+
+    public function test_dispatcher_can_set_customer_password_directly_and_revokes_tokens(): void
+    {
+        [, $h] = $this->actingAsRole('dispatcher');
+        $this->book('ada@example.com');
+        $customer = User::where('email', 'ada@example.com')->firstOrFail();
+        [$plain] = \App\Models\ApiToken::issueFor($customer);
+
+        $this->postJson("/api/v1/admin/customers/{$customer->id}/reset-password", [
+            'password' => 'ClientPass2026!',
+        ], $h)->assertOk()->assertJsonPath('data.has_password', true);
+
+        $this->assertNotNull($customer->fresh()->password_set_at);
+        $this->app['auth']->forgetGuards();
+        $this->getJson('/api/v1/customer/me', ['Authorization' => 'Bearer '.$plain])->assertUnauthorized();
+
+        $this->postJson('/api/v1/auth/login', [
+            'email' => 'ada@example.com',
+            'password' => 'ClientPass2026!',
+        ])->assertOk();
+
+        $this->assertDatabaseHas('audit_logs', ['event' => 'customer.password_reset']);
+    }
+
+    public function test_customer_reset_password_validates_minimum_length(): void
+    {
+        [, $h] = $this->actingAsRole('dispatcher');
+        $this->book('ada@example.com');
+        $customer = User::where('email', 'ada@example.com')->firstOrFail();
+
+        $this->postJson("/api/v1/admin/customers/{$customer->id}/reset-password", [
+            'password' => 'short',
+        ], $h)->assertStatus(422);
     }
 }

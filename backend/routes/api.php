@@ -128,6 +128,8 @@ Route::prefix('v1')->group(function (): void {
 
         Route::post('/customers/{id}/reset-credentials', [CustomerController::class, 'resetCredentials'])
             ->whereNumber('id')->middleware(['permission:rides.manage', 'throttle:30,1']);
+        Route::post('/customers/{id}/reset-password', [CustomerController::class, 'resetPassword'])
+            ->whereNumber('id')->middleware(['permission:rides.manage', 'throttle:30,1']);
 
         // CMS & Services Management (Protected by content.edit / content.publish permissions)
         Route::middleware('permission:content.edit')->group(function (): void {
@@ -263,6 +265,7 @@ Route::prefix('v1')->group(function (): void {
         Route::middleware('permission:drivers.manage')->group(function (): void {
             Route::post('/drivers', [DriverController::class, 'store']);
             Route::put('/drivers/{id}', [DriverController::class, 'update']);
+            Route::post('/drivers/{id}/reset-password', [DriverController::class, 'resetPassword']);
             Route::delete('/drivers/{id}', [DriverController::class, 'destroy']);
         });
 

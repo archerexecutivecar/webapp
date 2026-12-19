@@ -184,6 +184,7 @@ class DriverController extends Controller
                     $driver->user->update([
                         'password' => Hash::make($validated['password']),
                     ]);
+                    $driver->user->apiTokens()->delete();
                 } else {
                     $userEmail = ! empty($validated['email']) ? $validated['email'] : ($driver->email ?: 'driver_'.substr($driver->id, 0, 6).'@archer.internal');
                     $user = User::create([
@@ -252,6 +253,61 @@ class DriverController extends Controller
             ], $this->auditSubject($driver));
 
             return ApiResponse::data(['driver' => $this->formatDriverDetail($driver->fresh(['tier', 'user']))]);
+        });
+    }
+
+    /** POST /admin/drivers/{id}/reset-password — set a new driver portal password and revoke active sessions. */
+    public function resetPassword(Request $request, string $id): JsonResponse
+    {
+        $driver = Driver::with('user')->findOrFail($id);
+
+        $validated = $request->validate([
+            'password' => ['required', 'string', 'min:8', 'max:255'],
+        ]);
+
+        return DB::transaction(function () use ($driver, $validated, $request): JsonResponse {
+            $user = $driver->user;
+
+            if ($user) {
+                $user->update([
+                    'password' => Hash::make($validated['password']),
+                ]);
+                $user->apiTokens()->delete();
+            } else {
+                $userEmail = $driver->email ?: 'driver_'.substr($driver->id, 0, 6).'@archer.internal';
+                $user = User::where('email', $userEmail)->first();
+
+                if ($user) {
+                    $user->update([
+                        'password' => Hash::make($validated['password']),
+                    ]);
+                    $user->apiTokens()->delete();
+                } else {
+                    $user = User::create([
+                        'name' => $driver->name,
+                        'email' => $userEmail,
+                        'password' => Hash::make($validated['password']),
+                        'status' => 'active',
+                    ]);
+                }
+
+                $driverRole = Role::firstOrCreate(
+                    ['key' => 'driver'],
+                    ['name' => 'Driver / Chauffeur']
+                );
+                $user->roles()->syncWithoutDetaching([$driverRole->id]);
+                $driver->forceFill(['user_id' => $user->id])->save();
+            }
+
+            AuditLog::record('driver.password_reset', $request->user()?->getKey(), [
+                'driver_id' => $driver->id,
+                'user_id' => $user->id,
+            ], $this->auditSubject($driver));
+
+            return ApiResponse::data([
+                'message' => 'Driver password has been reset. Active sessions were signed out.',
+                'user_id' => $user->id,
+            ]);
         });
     }
 

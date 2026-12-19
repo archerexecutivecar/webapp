@@ -13,6 +13,8 @@ use App\Support\CustomerMailer;
 use App\Support\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 
@@ -145,6 +147,32 @@ class CustomerController extends Controller
         }
 
         return ApiResponse::data(['message' => 'Credentials reset. The customer was emailed and can sign in with an emailed code.', 'has_password' => false]);
+    }
+
+    /** POST /admin/customers/{id}/reset-password — set a new customer portal password and revoke active sessions. */
+    public function resetPassword(Request $request, int $id): JsonResponse
+    {
+        $user = $this->customers()->findOrFail($id);
+
+        $validated = $request->validate([
+            'password' => ['required', 'string', 'min:8', 'max:255'],
+        ]);
+
+        return DB::transaction(function () use ($user, $validated, $request): JsonResponse {
+            $user->forceFill([
+                'password' => Hash::make($validated['password']),
+                'password_set_at' => now(),
+            ])->save();
+            $user->apiTokens()->delete();
+            LoginCode::where('email', Str::lower($user->email))->whereNull('consumed_at')->update(['consumed_at' => now()]);
+
+            AuditLog::record('customer.password_reset', $request->user()?->getKey(), ['customer_id' => $user->id], $user);
+
+            return ApiResponse::data([
+                'message' => 'Client password has been reset. Active sessions were signed out.',
+                'has_password' => true,
+            ]);
+        });
     }
 
     /** PUT /admin/customers/{id} */
