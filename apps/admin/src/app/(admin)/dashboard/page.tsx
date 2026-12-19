@@ -430,7 +430,7 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      <style jsx>{`
+      <style jsx global>{`
         .dash-container {
           max-width: 1400px;
           margin: 0 auto;
