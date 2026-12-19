@@ -34,7 +34,7 @@ export function ServicePage({ c }: { c: ServiceConfig }) {
 
   return (
     <PageShell>
-      <SiteHeader active={c.slug === "client-car" ? "CLIENT CAR" : c.slug === "concierge" ? "CONCIERGE" : c.slug === "assistants" ? "FOR EA'S & PA'S" : "SERVICES"} />
+      <SiteHeader active={c.slug === "client-car" ? "CLIENT CAR" : c.slug === "concierge" ? "CONCIERGE" : c.slug === "fbo-hotel-concierge" ? "FBO & HOTEL CONCIERGE" : c.slug === "assistants" ? "FOR EA'S & PA'S" : "SERVICES"} />
       <PageHero crumb={c.name} kicker={c.kicker} slides={c.slides} parent={["Services", "/#services"]} ctas={c.ctas} />
 
       <section className={`${WRAP} grid items-start gap-10 py-12 [grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))]`}>
