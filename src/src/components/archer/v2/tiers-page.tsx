@@ -7,8 +7,8 @@ import { DISPATCH_PHONE_TEL } from "@/lib/archer-data";
 import { EYEBROW, ghost, HEAD, MiniFooter, PageHero, PageShell, primary, Segmented, SiteHeader, WRAP, type HeroSlide } from "@/components/archer/v2/shared";
 
 const SLIDES_DEFAULT: HeroSlide[] = [
-  { tag: "PROTECTION TEAM", photo: "A team of protection specialists in dark suits, ready for an assignment", img: "b90f07856bf1873770491a2f20ac628e.jpg", head: "Choose your level of protection.", line: "Every Archer booking starts with who is protecting you, from a vetted chauffeur to a senior protection specialist." },
-  { tag: "PROFESSIONAL CHAUFFEURS", photo: "Chauffeur in a tuxedo standing by a black car", img: "d8d2b875637ee0d164e71cc6a675061e.jpg", head: "Vetted and SORA-certified, every tier.", line: "Every chauffeur is background-checked and trained in safe driving and discreet, courteous service." },
+  { tag: "PROTECTION TEAM", photo: "A team of protection specialists in dark suits, ready for an assignment", img: "b90f07856bf1873770491a2f20ac628e.jpg", head: "Choose your level of protection.", line: "Every Archer booking starts with who is protecting you, from a vetted driver to a senior protection specialist." },
+  { tag: "PROFESSIONAL DRIVERS", photo: "Driver in a tuxedo standing by a black car", img: "d8d2b875637ee0d164e71cc6a675061e.jpg", head: "Vetted and SORA-certified, every tier.", line: "Every driver is background-checked and trained in safe driving and discreet, courteous service." },
   { tag: "EXECUTIVE PROTECTION", photo: "Two protection specialists escorting a client away from a black sedan", img: "19fb607144bc78c78e4952d8797d3666.jpg", head: "Discreet protection, every mile.", line: "Tier 3 and Tier 4 specialists are certified in executive protection for VIPs and sensitive itineraries." },
   { tag: "EVENT SECURITY", photo: "Security team in dark suits watching over a red-carpet event", img: "8ab1180afd87825f9b852577bf117773.jpg", head: "Eyes on every entrance.", line: "Licensed security professionals for galas, red carpets, corporate events and private gatherings." },
   { tag: "SECURE TRANSPORT", photo: "Protection specialist standing by as a client steps into a black car", img: "4eb59227c993845b81028da3486edea0.jpg", head: "Military and law-enforcement trained.", line: "Pair any tier with any vehicle in the fleet. Choose your tier, choose your vehicle, and we take care of the rest." },
@@ -18,8 +18,8 @@ type Tier = { label: string; title: string; price?: string; call?: boolean; cred
 
 // Display copy and prices come straight from the approved design. Authoritative pricing lives in Laravel.
 const DRIVER_DEFAULT: Tier[] = [
-  { label: "TIER 1 · ESSENTIAL", title: "Professional Chauffeur", price: "$70", creds: ["Vetted, professional chauffeur", "Cleared criminal background check", "SORA-certified"], quals: ["Airport runs", "Everyday business travel", "Nights out and events"] },
-  { label: "TIER 2 · EXECUTIVE", title: "Military & Law-Enforcement Chauffeur", price: "$90", creds: ["Everything in Tier 1", "Verified military or law-enforcement service", "NJ SORA security officer registration"], quals: ["Executives and corporate clients", "Roadshows and multi-stop days", "Rides needing a security-minded chauffeur"] },
+  { label: "TIER 1 · ESSENTIAL", title: "Professional Driver", price: "$70", creds: ["Vetted, professional chauffeur", "Cleared criminal background check", "SORA-certified"], quals: ["Airport runs", "Everyday business travel", "Nights out and events"] },
+  { label: "TIER 2 · EXECUTIVE", title: "Military & Law-Enforcement Driver", price: "$90", creds: ["Everything in Tier 1", "Verified military or law-enforcement service", "NJ SORA security officer registration"], quals: ["Executives and corporate clients", "Roadshows and multi-stop days", "Rides needing a security-minded chauffeur"] },
   { label: "TIER 3 · ELITE", title: "Executive Protection Specialist", price: "$130", creds: ["Everything in Tier 2", "Certified in personal or executive protection", "Commendations earned in the line of duty"], quals: ["VIPs and public figures", "Sensitive itineraries", "Private aviation and FBO transfers"] },
   { label: "TIER 4 · ARMED", title: "Senior Protection Specialist", price: "$190", call: true, creds: ["Everything in Tier 3", "Archer's highest level of credentials"], quals: ["Dignitaries", "Elevated-risk details", "Private aviation"] },
 ];
@@ -80,7 +80,7 @@ export function TiersPage({ site }: { site?: SiteData | null } = {}) {
           <Segmented label="Driver or security tiers" value={mode} onChange={setMode} options={[["driver", "DRIVER"], ["security", "SECURITY"]]} pad="px-10" />
           {/* QA BUG-030: say what the toggle switches between. */}
           <p className="mb-0 mt-3 text-[15px] text-[#B3ADA5]">
-            {driver ? "Chauffeur tiers: who drives you. Switch to Security for standalone guards and protection details." : "Security tiers: licensed guards and protection specialists, booked on their own or added to a ride."}
+            {driver ? "Driver tiers: who drives you. Switch to Security for standalone guards and protection details." : "Security tiers: licensed guards and protection specialists, booked on their own or added to a ride."}
           </p>
         </div>
         <div className="mt-[34px] grid gap-[18px] [grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))]">

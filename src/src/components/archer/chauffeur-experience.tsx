@@ -12,21 +12,21 @@ export function ChauffeurExperience() {
     <section
       id="experience"
       className="scroll-mt-24 border-t border-white/8 py-24 md:py-32"
-      aria-label="The chauffeur experience"
+      aria-label="The driver experience"
     >
       <div className="archer-container">
         <div className="grid gap-14 lg:grid-cols-2 lg:gap-20">
           {/* Copy + steps */}
           <div>
             <SectionHeading
-              label="The Chauffeur Experience"
+              label="The Driver Experience"
               title={
                 <>
                   More than
                   <br />a ride.
                 </>
               }
-              description="Professional chauffeurs, immaculate vehicle presentation, precise timing and quiet attention to detail — an experience closer to private hospitality than transportation."
+              description="Professional drivers, immaculate vehicle presentation, precise timing and quiet attention to detail — an experience closer to private hospitality than transportation."
             />
 
             <div className="mt-12 space-y-0">
@@ -51,7 +51,7 @@ export function ChauffeurExperience() {
 
             <Reveal delay={0.2}>
               <button onClick={() => openBooking(undefined, 1)} className="btn-archer mt-9">
-                Book your chauffeur
+                Book your driver
               </button>
             </Reveal>
           </div>
@@ -61,8 +61,8 @@ export function ChauffeurExperience() {
             <Reveal delay={0.1}>
               <div className="relative aspect-[4/5] overflow-hidden border border-white/8">
                 <Image
-                  src="/images/archer/chauffeur-door.png"
-                  alt="Chauffeur opening the rear door of a black luxury sedan"
+                  src="/images/archer/driver-door.png"
+                  alt="Driver opening the rear door of a black luxury sedan"
                   fill
                   sizes="(min-width: 1024px) 45vw, 100vw"
                   className="object-cover"

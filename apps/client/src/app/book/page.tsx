@@ -402,7 +402,7 @@ function BookWizard() {
           {dropoff.trim() && <p style={{ margin: 0 }}>To {dropoff}</p>}
           <ReviewPrice input={quoteInput} />
           <p className="muted" style={{ margin: 0 }}>{me.name} · {me.phone || "No phone on file"} · {me.email}</p>
-          {me.preferred_driver && <p className="muted" style={{ margin: 0 }}>Preferred chauffeur on file: {me.preferred_driver}. Dispatch offers them first.</p>}
+          {me.preferred_driver && <p className="muted" style={{ margin: 0 }}>Preferred driver on file: {me.preferred_driver}. Dispatch offers them first.</p>}
           <label className="terms-row">
             <input type="checkbox" checked={terms} onChange={(e) => setTerms(e.target.checked)} required />
             <span>I agree to send this request. Dispatch confirms the details and the final price.</span>

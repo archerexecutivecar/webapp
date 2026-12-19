@@ -5,7 +5,7 @@ import { CareersClient } from "@/components/archer/careers-client";
 export const metadata: Metadata = {
   title: "Careers & Opportunities | Archer Executive Services",
   description:
-    "Join the distinguished team at Archer Executive Services. Explore openings for Executive Chauffeurs, Security Detail Specialists, and Logistics Dispatchers.",
+    "Join the distinguished team at Archer Executive Services. Explore openings for Executive Drivers, Security Detail Specialists, and Logistics Dispatchers.",
 };
 
 export const revalidate = 0; // Dynamic to immediately reflect toggle updates

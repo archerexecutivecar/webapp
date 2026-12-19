@@ -28,8 +28,8 @@ const ROLES: Record<
   }
 > = {
   driver: {
-    short: "Professional Chauffeur",
-    title: "Professional Chauffeur (Driver)",
+    short: "Professional Driver",
+    title: "Professional Driver (Driver)",
     tier: "Tier 1 · Essential",
     type: "Full or part time",
     pay: "Hourly base pay plus gratuity",
@@ -39,8 +39,8 @@ const ROLES: Record<
     asideNote: "Grow with Archer. Move up the tiers as your credentials grow.",
   },
   mle: {
-    short: "Military & Law Enforcement Chauffeur",
-    title: "Military & Law-Enforcement Chauffeur",
+    short: "Military & Law Enforcement Driver",
+    title: "Military & Law-Enforcement Driver",
     tier: "Tier 2 · Executive",
     type: "Full or part time",
     pay: "Higher tier rate plus gratuity",
@@ -214,7 +214,7 @@ export function CareersApplyClient() {
         fd.append(
           "details",
           JSON.stringify({
-            role_type: role === "mle" ? "Military & Law Enforcement Chauffeur" : "Professional Chauffeur",
+            role_type: role === "mle" ? "Military & Law Enforcement Driver" : "Professional Driver",
             earliest_start_date: startDate || null,
             service_status: serviceStatus,
             service_branch: serviceStatus !== "None" ? branch.trim() || null : null,

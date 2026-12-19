@@ -70,9 +70,24 @@ function RideDetail() {
               <dt>To</dt><dd>{ride.dropoff_location || "As directed"}</dd>
               <dt>Vehicle</dt><dd>{ride.vehicle || "Assigned by dispatch"}</dd>
               <dt>Phone</dt><dd>{ride.phone ? <a href={`tel:${ride.phone}`}>{ride.phone}</a> : "Not on file"}</dd>
+              {ride.guest_name && <><dt>Guest</dt><dd>{ride.guest_name}{ride.guest_phone ? ` (${ride.guest_phone})` : ""}</dd></>}
+              {ride.tail_number && <><dt>Tail #</dt><dd>{ride.tail_number}</dd></>}
+              {ride.flight_number && <><dt>Flight #</dt><dd>{ride.flight_number}</dd></>}
             </dl>
             {ride.dispatch_notes && <p className="note">{ride.dispatch_notes}</p>}
           </section>
+          {ride.partner && (
+            <section className="card">
+              <h2 style={{ fontSize: 16, margin: "0 0 8px" }}>Partner standards · {ride.partner.property_name}</h2>
+              <dl className="kv">
+                {ride.partner.staging_notes && <><dt>Staging</dt><dd>{ride.partner.staging_notes}</dd></>}
+                {ride.partner.standards?.sign && <><dt>Name sign</dt><dd>{ride.partner.standards.sign}</dd></>}
+                {ride.partner.standards?.bags && <><dt>Bags</dt><dd>{ride.partner.standards.bags}</dd></>}
+                {ride.partner.standards?.amenities && <><dt>Amenities</dt><dd>{ride.partner.standards.amenities}</dd></>}
+                {ride.partner.standards?.ramp && <><dt>Ramp notes</dt><dd>{ride.partner.standards.ramp}</dd></>}
+              </dl>
+            </section>
+          )}
           <DriverNavigationPanel ride={ride} />
           {(ride.allowed_next?.length ?? 0) > 0 && (
             <form className="card" onSubmit={submit}>

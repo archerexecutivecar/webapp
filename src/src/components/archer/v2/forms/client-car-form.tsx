@@ -54,7 +54,7 @@ export function ClientCarForm() {
     return (
       <FormShell>
         <Done title="Request received." backHref="/services/client-car" backLabel="Back to Client Car Service">
-          <p className={doneP}>Your booking reference is <Ref>{reference}</Ref>. Dispatch will confirm your chauffeur shortly. First-time clients will receive the Client Car service agreement to sign before the ride.</p>
+          <p className={doneP}>Your booking reference is <Ref>{reference}</Ref>. Dispatch will confirm your driver shortly. First-time clients will receive the Client Car service agreement to sign before the ride.</p>
         </Done>
       </FormShell>
     );
@@ -68,7 +68,7 @@ export function ClientCarForm() {
         <StepLabels step={step} labels={["1 · TRIP & VEHICLE", "2 · ESTIMATE & CONTACT"]} />
       </div>
       <TwoCol
-        aside={<EstimateAside lines={lines} total={quoteTotal(q)} note={(q.error ? q.error + " " : "") + "Estimate only. Billed round trip, until your car is back at your starting address. Dispatch confirms the final price and chauffeur."} />}
+        aside={<EstimateAside lines={lines} total={quoteTotal(q)} note={(q.error ? q.error + " " : "") + "Estimate only. Billed round trip, until your car is back at your starting address. Dispatch confirms the final price and driver."} />}
         main={(
           <>
             <Panel show={step === 1}>
@@ -93,7 +93,7 @@ export function ClientCarForm() {
               <Select label="Key handover" options={["I'll hand the keys to my chauffeur", "Keys left with a doorman or concierge", "Lockbox (dispatch will call for the code)"]} />
             </Fieldset>
             <div className="border border-white/10 border-t-[3px] border-t-[#E87722] bg-[#1A1A1A] px-[22px] py-5 text-[15px] text-[#C9C3BB]">
-              <strong className="text-white">Billed round trip.</strong> Client Car Service is always billed as a round trip: from your starting point to your destination, and back again. Your chauffeur returns your vehicle to your home, so billing runs until your car is back at your starting address.
+              <strong className="text-white">Billed round trip.</strong> Client Car Service is always billed as a round trip: from your starting point to your destination, and back again. Your driver returns your vehicle to your home, so billing runs until your car is back at your starting address.
             </div>
             <TierPicker tier={tier} onPick={setTier} items={clientTiers} />
             <div><button type="button" onClick={() => setStep(2)} className={btnPrimary}>Continue to estimate</button></div>

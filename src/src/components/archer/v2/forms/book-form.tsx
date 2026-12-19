@@ -83,7 +83,7 @@ export function BookForm() {
   });
   // Display rates from Admin Rates; the estimate total always comes from the server.
   const priceFor = (c: Cls, z: Size) => (!isTrip ? money(HR[c][z][t]) + "/hr" : z === "van" || !PP[c][z] ? money(HR[c][z][t]) + "/hr · 4-hr min" : "From " + money(PP[c][z]![t]));
-  const note = (isC ? "Client Car is billed round trip: your chauffeur returns your car to your starting address. " : "")
+  const note = (isC ? "Client Car is billed round trip: your driver returns your car to your starting address. " : "")
     + stopsNote(q) + (q.error ? q.error + " " : "") + "Estimate only. Dispatch confirms the final price.";
 
   const lines: [string, string][] = [
@@ -112,7 +112,7 @@ export function BookForm() {
     return (
       <FormShell>
         <Done title="Request received." backHref="/" backLabel="Back to home">
-          <p className={doneP}>Your booking reference is <Ref>{reference}</Ref>. A confirmation is on its way to your email, and dispatch will confirm your chauffeur shortly.</p>
+          <p className={doneP}>Your booking reference is <Ref>{reference}</Ref>. A confirmation is on its way to your email, and dispatch will confirm your driver shortly.</p>
         </Done>
       </FormShell>
     );

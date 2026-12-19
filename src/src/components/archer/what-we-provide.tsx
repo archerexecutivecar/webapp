@@ -14,7 +14,7 @@ export function WhatWeProvide() {
     {
       id: "st",
       title: "Secure Transportation",
-      desc: "An Elite-tier chauffeur certified in personal protection, paired with any vehicle in our fleet.",
+      desc: "An Elite-tier driver certified in personal protection, paired with any vehicle in our fleet.",
       image: "/images/prototype/st.jpeg",
       alt: "Protection specialist standing by as a client steps into a black sedan",
     },

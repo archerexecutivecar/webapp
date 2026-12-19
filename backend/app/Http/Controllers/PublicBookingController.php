@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\AdminNotification;
 use App\Models\AssistantProfile;
 use App\Models\AuditLog;
+use App\Models\PartnerProfile;
+use App\Models\PartnerTeamMember;
 use App\Models\RideRequest;
 use App\Models\SiteTier;
 use App\Support\ApiResponse;
@@ -13,6 +15,10 @@ use App\Support\CustomerAccounts;
 use App\Support\CustomerMailer;
 use App\Support\FleetAvailability;
 use App\Support\OperationalFleet;
+use App\Support\PartnerCommissionCalculator;
+use App\Support\PartnerProfileRules;
+use App\Support\Pricing\QuoteException;
+use App\Support\Pricing\QuoteService;
 use App\Support\RateCatalog;
 use App\Support\ServiceAreas;
 use Illuminate\Database\QueryException;
@@ -39,6 +45,7 @@ class PublicBookingController extends Controller
         'client_car' => ['prefix' => 'CCS', 'label' => 'Client Car Service'],
         'concierge' => ['prefix' => 'CON', 'label' => 'Concierge Services'],
         'assistant_week' => ['prefix' => 'WEEK', 'label' => 'EA/PA weekly plan'],
+        'fbo_hotel' => ['prefix' => 'GST', 'label' => 'FBO & Hotel Concierge'],
     ];
 
 
@@ -63,9 +70,10 @@ class PublicBookingController extends Controller
 
         $columns = $this->columns($type, $data);
         $details = Arr::except($data, ['request_type', 'first_name', 'last_name', 'email', 'phone', 'terms_accepted']);
+        $partnerExtras = $type === 'fbo_hotel' ? $this->fboHotelColumns($data) : [];
 
         try {
-            $ride = RideRequest::create($columns + [
+            $ride = RideRequest::create($columns + $partnerExtras + [
                 'reference' => $this->reference(self::TYPES[$type]['prefix'], fn (string $r) => RideRequest::where('reference', $r)->exists()),
                 'request_type' => $type,
                 'first_name' => $data['first_name'],
@@ -146,6 +154,90 @@ class PublicBookingController extends Controller
 
         // Audit trail without personal details.
         AuditLog::record('assistant_profile.created', null, ['reference' => $profile->reference], $profile);
+
+        return $this->accepted($profile->reference, $profile->status, 201);
+    }
+
+    /** POST /v1/partner-profiles */
+    public function storePartnerProfile(Request $request): JsonResponse
+    {
+        $key = $this->idempotencyKey($request);
+        if ($key && ($existing = PartnerProfile::where('idempotency_key', $key)->first())) {
+            return $this->accepted($existing->reference, $existing->status, 200);
+        }
+
+        $data = $request->validate([
+            'first_name' => ['required', 'string', 'max:100'],
+            'last_name' => ['required', 'string', 'max:100'],
+            'email' => ['required', 'email', 'max:150'],
+            'mobile' => ['required', 'string', 'max:50'],
+            'terms_accepted' => ['accepted'],
+        ] + PartnerProfileRules::propertyFields(true) + PartnerProfileRules::sections());
+
+        CustomerAccounts::forBooking($data['email'], trim($data['first_name'].' '.$data['last_name']), $data['mobile']);
+
+        try {
+            $profile = DB::transaction(function () use ($data, $key) {
+                $profile = PartnerProfile::create([
+                    'reference' => $this->reference('PTR', fn (string $r) => PartnerProfile::where('reference', $r)->exists()),
+                    'property_type' => $data['property_type'],
+                    'property_name' => $data['property_name'],
+                    'brand' => $data['brand'] ?? null,
+                    'address' => $data['address'],
+                    'city' => $data['city'],
+                    'phone' => $data['phone'],
+                    'desk_email' => $data['desk_email'] ?? null,
+                    'desk_hours' => $data['desk_hours'] ?? null,
+                    'airports' => $data['airports'] ?? null,
+                    'staging_notes' => $data['staging_notes'] ?? null,
+                    'first_name' => $data['first_name'],
+                    'last_name' => $data['last_name'],
+                    'role' => $data['role'] ?? null,
+                    'mobile' => $data['mobile'],
+                    'email' => $data['email'],
+                    'preferred_contact' => $data['preferred_contact'] ?? 'Text',
+                    'data' => Arr::only($data, PartnerProfileRules::SECTIONS),
+                    'house_account_approved' => false,
+                    'status' => 'active',
+                    'terms_accepted_at' => now(),
+                    'idempotency_key' => $key,
+                ]);
+
+                foreach ($data['people'] ?? [] as $member) {
+                    $user = ! empty($member['email'])
+                        ? CustomerAccounts::forBooking($member['email'], $member['name'], $member['mobile'] ?? null)
+                        : null;
+
+                    PartnerTeamMember::create([
+                        'partner_profile_id' => $profile->getKey(),
+                        'user_id' => $user?->getKey(),
+                        'name' => $member['name'],
+                        'role' => $member['role'] ?? null,
+                        'mobile' => $member['mobile'] ?? null,
+                        'email' => $member['email'] ?? null,
+                        'notify' => $member['notify'] ?? 'Rides they book',
+                        'shift' => $member['shift'] ?? 'Day',
+                        'is_active' => true,
+                    ]);
+                }
+
+                return $profile;
+            });
+        } catch (QueryException $e) {
+            if ($key && ($existing = PartnerProfile::where('idempotency_key', $key)->first())) {
+                return $this->accepted($existing->reference, $existing->status, 200);
+            }
+            throw $e;
+        }
+
+        AuditLog::record('partner_profile.created', null, ['reference' => $profile->reference], $profile);
+
+        AdminNotification::create([
+            'title' => 'New FBO & Hotel partner profile ('.$profile->reference.')',
+            'message' => $profile->property_name.' ('.$profile->property_type.') registered by '.trim($profile->first_name.' '.$profile->last_name).'.',
+            'type' => 'partner_profile',
+            'is_read' => false,
+        ]);
 
         return $this->accepted($profile->reference, $profile->status, 201);
     }
@@ -285,6 +377,12 @@ class PublicBookingController extends Controller
                 'pickup_location' => $d['rides'][0]['from'] ?? null, 'dropoff_location' => $d['rides'][0]['to'] ?? null,
                 'vehicle' => $d['vehicle'],
             ],
+            'fbo_hotel' => [
+                'service_type' => 'fbo-hotel', 'driver_tier' => (string) $d['tier'],
+                'ride_date' => $d['rides'][0]['date'], 'ride_time' => $d['rides'][0]['time'] ?? null,
+                'pickup_location' => $d['rides'][0]['from'] ?? null, 'dropoff_location' => $d['rides'][0]['to'] ?? null,
+                'vehicle' => $d['vehicle'],
+            ],
         };
 
         if (isset($d['pickup_lat']) && isset($d['pickup_lng'])) {
@@ -297,6 +395,72 @@ class PublicBookingController extends Controller
         }
 
         return $base;
+    }
+
+    /** Links partner profile, computes server-side quote (including $24.95 FBO/hotel fee), and calculates commissions. */
+    private function fboHotelColumns(array $d): array
+    {
+        $partner = null;
+        if (! empty($d['partner_reference'])) {
+            $partner = PartnerProfile::where('reference', $d['partner_reference'])->first();
+        }
+        if (! $partner && ! empty($d['email'])) {
+            $partner = PartnerProfile::where('email', $d['email'])
+                ->orWhereHas('teamMembers', fn ($q) => $q->where('email', $d['email']))
+                ->first();
+        }
+
+        $member = null;
+        if ($partner && ! empty($d['email'])) {
+            $member = $partner->teamMembers()->where('email', $d['email'])->first();
+        }
+
+        [$class, $size] = explode('|', $d['vehicle']);
+        $subtotalCents = 0;
+        $serviceChargeCents = 2495; // $24.95 FBO & hotel guest service charge once per booking
+
+        try {
+            $quoter = app(QuoteService::class);
+            foreach ($d['rides'] as $index => $ride) {
+                $service = match ($ride['type']) {
+                    'hourly' => 'hourly',
+                    'p2p' => 'p2p',
+                    default => 'airport',
+                };
+                $q = $quoter->quote([
+                    'service' => $service,
+                    'tier' => (int) $d['tier'],
+                    'vehicle_class' => $class,
+                    'vehicle_size' => $size,
+                    'hours' => $service === 'hourly' ? max(4, (int) ($ride['hours'] ?? 4)) : null,
+                    'passengers' => (int) $d['passengers'],
+                    'bags' => (int) ($d['bags'] ?? 0),
+                    'is_fbo_hotel' => $index === 0,
+                ]);
+                $subtotalCents += (int) ($q['subtotal_cents'] ?? 0);
+            }
+        } catch (QuoteException|\Throwable) {
+            // If a rate card row is unpublished, dispatch confirms price; service charge remains $24.95.
+        }
+
+        $commissions = PartnerCommissionCalculator::calculate($partner, $subtotalCents);
+
+        return [
+            'partner_profile_id' => $partner?->getKey(),
+            'partner_team_member_id' => $member?->getKey(),
+            'is_fbo_hotel' => true,
+            'guest_name' => $d['guest_name'],
+            'guest_phone' => $d['guest_phone'] ?? null,
+            'tail_number' => $d['tail_number'] ?? null,
+            'flight_number' => $d['flight_number'] ?? null,
+            'room_or_ref' => $d['room_or_ref'] ?? null,
+            'payer_type' => $d['billing'] === 'house' ? 'house_account' : 'guest_card',
+            'estimated_subtotal_cents' => $subtotalCents > 0 ? $subtotalCents : null,
+            'service_charge_cents' => $serviceChargeCents,
+            'hotel_commission_cents' => $commissions['hotel_commission_cents'],
+            'driver_commission_cents' => $commissions['driver_commission_cents'],
+            'commission_status' => 'pending',
+        ];
     }
 
     private function rules(string $type, mixed $service = null): array
@@ -387,6 +551,29 @@ class PublicBookingController extends Controller
                 'notify' => ['required', Rule::in(['me', 'exec', 'both'])],
                 'billing' => ['required', Rule::in(['card', 'invoice'])],
                 'company' => $short,
+            ],
+            'fbo_hotel' => [
+                'partner_reference' => ['nullable', 'string', 'max:24'],
+                'guest_name' => ['required', 'string', 'max:150'],
+                'guest_phone' => ['nullable', 'string', 'max:50'],
+                'vehicle' => ['required', 'regex:/^[a-z][a-z0-9_]{0,19}\|[a-z][a-z0-9_]{0,19}$/'],
+                'passengers' => ['required', 'integer', 'between:1,60'],
+                'bags' => ['nullable', 'integer', 'between:0,60'],
+                'tier' => $tier,
+                'standards_notes' => ['nullable', 'string', 'max:2000'],
+                'room_or_ref' => ['nullable', 'string', 'max:120'],
+                'tail_number' => ['nullable', 'string', 'max:60'],
+                'flight_number' => ['nullable', 'string', 'max:60'],
+                'rides' => ['required', 'array', 'min:1', 'max:12'],
+                'rides.*.type' => ['required', Rule::in(['fbo_in', 'fbo_out', 'airport_in', 'airport_out', 'p2p', 'hourly'])],
+                'rides.*.date' => $date,
+                'rides.*.time' => ['nullable', 'date_format:H:i'],
+                'rides.*.from' => ['nullable', 'string', 'max:255'],
+                'rides.*.to' => ['nullable', 'string', 'max:255'],
+                'rides.*.hours' => ['nullable', 'integer', 'between:4,24'],
+                'notify' => ['required', Rule::in(['me', 'exec', 'both'])],
+                'billing' => ['required', Rule::in(['house', 'guest'])],
+                'property_name' => $short,
             ],
         };
 

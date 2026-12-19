@@ -14,7 +14,7 @@ class ArcherDriverApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Archer Chauffeur',
+      title: 'Archer Driver',
       debugShowCheckedModeBanner: false,
       theme: ArcherTheme.darkTheme,
       home: const DriverRootNavigator(),
@@ -62,7 +62,7 @@ class _DriverRootNavigatorState extends State<DriverRootNavigator> {
     OnboardingSlide(
       icon: Icons.account_balance_wallet_rounded,
       title: 'Earnings & Compliance',
-      subtitle: 'Chauffeur Partner Suite',
+      subtitle: 'Driver Partner Suite',
       description:
           'Monitor weekly gross compensation, manage compliance and vehicle inspection credentials, and view scheduled security shifts.',
       highlights: [
@@ -100,12 +100,12 @@ class _DriverRootNavigatorState extends State<DriverRootNavigator> {
       case _DriverFlowState.splash:
         return AnimatedSplashScreen(
           title: 'ARCHER',
-          subtitle: 'CHAUFFEUR PARTNER DISPATCH',
+          subtitle: 'DRIVER PARTNER DISPATCH',
           onComplete: _handleSplashComplete,
         );
       case _DriverFlowState.onboarding:
         return OnboardingTutorialScreen(
-          appName: 'Archer Chauffeur',
+          appName: 'Archer Driver',
           slides: _slides,
           onFinish: _handleOnboardingFinish,
         );
@@ -173,7 +173,7 @@ class _DriverAuthGateState extends State<DriverAuthGate> {
   @override
   Widget build(BuildContext context) {
     if (_isLoading) {
-      return const ArcherLoaderWidget(tagline: 'Authenticating Chauffeur');
+      return const ArcherLoaderWidget(tagline: 'Authenticating Driver');
     }
 
     if (_isAuthenticated) {
@@ -222,7 +222,7 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
     final password = _passwordController.text;
 
     if (email.isEmpty || password.isEmpty) {
-      setState(() => _errorMessage = 'Please enter chauffeur credentials.');
+      setState(() => _errorMessage = 'Please enter driver credentials.');
       return;
     }
 
@@ -247,7 +247,7 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
     } on ApiError catch (e) {
       setState(() => _errorMessage = e.message);
     } catch (_) {
-      setState(() => _errorMessage = 'Chauffeur login failed. Please verify credentials.');
+      setState(() => _errorMessage = 'Driver login failed. Please verify credentials.');
     } finally {
       if (mounted) setState(() => _submitting = false);
     }
@@ -270,7 +270,7 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
               children: [
                 const ArcherLogoWidget(
                   size: 90,
-                  subtitle: 'CHAUFFEUR PARTNER DISPATCH',
+                  subtitle: 'DRIVER PARTNER DISPATCH',
                 ),
                 const SizedBox(height: 36),
                 if (_errorMessage != null) ...[
@@ -290,7 +290,7 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
                   keyboardType: TextInputType.emailAddress,
                   style: const TextStyle(color: ArcherColors.textPrimary),
                   decoration: const InputDecoration(
-                    labelText: 'Chauffeur Work Email',
+                    labelText: 'Driver Work Email',
                     prefixIcon: Icon(Icons.badge_outlined, color: ArcherColors.gold),
                   ),
                 ),
@@ -591,11 +591,11 @@ class _DriverMainShellState extends State<DriverMainShell> {
         subtitle = unreadCount > 0 ? '$unreadCount Unread Operational Messages' : 'All Messages Read';
         break;
       case 5:
-        title = 'CHAUFFEUR PROFILE';
+        title = 'DRIVER PROFILE';
         subtitle = 'Credentials, Badges & Dossier';
         break;
       default:
-        title = 'ARCHER CHAUFFEUR';
+        title = 'ARCHER DRIVER';
         subtitle = driverName;
     }
 
@@ -604,7 +604,7 @@ class _DriverMainShellState extends State<DriverMainShell> {
       subtitle: subtitle,
       customLeading: _tabIndex == 5
           ? IconButton(
-              icon: const Icon(Icons.arrow_back_ios_new_rounded, color: Color(0xFFC8A96A), size: 18),
+              icon: const Icon(Icons.arrow_back_ios_new_rounded, color: Color(0xFFE87722), size: 18),
               tooltip: 'Return to Operations',
               onPressed: () {
                 HapticFeedback.lightImpact();
@@ -687,7 +687,7 @@ class _DriverMainShellState extends State<DriverMainShell> {
       return const ArcherLoaderWidget(tagline: 'Loading Driver Portal');
     }
 
-    final driverName = _portal?['name']?.toString() ?? 'Chauffeur';
+    final driverName = _portal?['name']?.toString() ?? 'Driver';
     final activeRidesCount = _rides.where((r) => r['status'] != 'completed' && r['status'] != 'cancelled').length;
     final offersCount = _offers.length;
     final unreadCount = _notifications.where((n) => n['is_read'] != true).length;
@@ -755,7 +755,7 @@ class _DriverMainShellState extends State<DriverMainShell> {
               color: const Color(0xF20F121A),
               borderRadius: BorderRadius.circular(30),
               border: Border.all(
-                color: const Color(0x38C8A96A),
+                color: const Color(0x38E87722),
                 width: 1.2,
               ),
               boxShadow: [
@@ -765,7 +765,7 @@ class _DriverMainShellState extends State<DriverMainShell> {
                   offset: const Offset(0, 10),
                 ),
                 BoxShadow(
-                  color: const Color(0xFFC8A96A).withOpacity(0.10),
+                  color: const Color(0xFFE87722).withOpacity(0.10),
                   blurRadius: 18,
                 ),
               ],
@@ -792,10 +792,10 @@ class _DriverMainShellState extends State<DriverMainShell> {
                       duration: const Duration(milliseconds: 200),
                       padding: const EdgeInsets.symmetric(vertical: 5),
                       decoration: BoxDecoration(
-                        color: isSelected ? const Color(0x24C8A96A) : Colors.transparent,
+                        color: isSelected ? const Color(0x24E87722) : Colors.transparent,
                         borderRadius: BorderRadius.circular(22),
                         border: isSelected
-                            ? Border.all(color: const Color(0x48C8A96A), width: 1.0)
+                            ? Border.all(color: const Color(0x48E87722), width: 1.0)
                             : Border.all(color: Colors.transparent),
                       ),
                       child: Column(
@@ -808,7 +808,7 @@ class _DriverMainShellState extends State<DriverMainShell> {
                               Icon(
                                 item.icon,
                                 size: isSelected ? 19 : 18,
-                                color: isSelected ? const Color(0xFFDFBE82) : const Color(0xFF7E8698),
+                                color: isSelected ? const Color(0xFFF88938) : const Color(0xFF7E8698),
                               ),
                               if (item.badgeCount != null && item.badgeCount! > 0)
                                 Positioned(
@@ -817,7 +817,7 @@ class _DriverMainShellState extends State<DriverMainShell> {
                                   child: Container(
                                     padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
                                     decoration: BoxDecoration(
-                                      color: const Color(0xFFC8A96A),
+                                      color: const Color(0xFFE87722),
                                       borderRadius: BorderRadius.circular(6),
                                     ),
                                     constraints: const BoxConstraints(minWidth: 11, minHeight: 11),
@@ -842,7 +842,7 @@ class _DriverMainShellState extends State<DriverMainShell> {
                               fontSize: 9,
                               fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
                               letterSpacing: 0.4,
-                              color: isSelected ? const Color(0xFFDFBE82) : const Color(0xFF7E8698),
+                              color: isSelected ? const Color(0xFFF88938) : const Color(0xFF7E8698),
                             ),
                           ),
                         ],
@@ -860,8 +860,8 @@ class _DriverMainShellState extends State<DriverMainShell> {
 
   // 1. REQUESTS TAB (Offers matching Driver PWA)
   Widget _buildRequestsTab() {
-    final driverName = _portal?['name']?.toString() ?? 'Chauffeur';
-    final tierLabel = _portal?['tier_label']?.toString() ?? 'Tier-1 Security Chauffeur';
+    final driverName = _portal?['name']?.toString() ?? 'Driver';
+    final tierLabel = _portal?['tier_label']?.toString() ?? 'Tier-1 Security Driver';
 
     return RefreshIndicator(
       onRefresh: _loadAllDriverData,
@@ -1480,12 +1480,12 @@ class _DriverMainShellState extends State<DriverMainShell> {
       padding: const EdgeInsets.all(20),
       children: [
         const Text(
-          'CHAUFFEUR PARTNER PROFILE',
+          'DRIVER PARTNER PROFILE',
           style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, letterSpacing: 1.5, color: ArcherColors.gold),
         ),
         const SizedBox(height: 16),
 
-        // Chauffeur Identity
+        // Driver Identity
         Container(
           padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(
@@ -1496,7 +1496,7 @@ class _DriverMainShellState extends State<DriverMainShell> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(_portal?['name']?.toString() ?? 'Chauffeur', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: ArcherColors.textPrimary)),
+              Text(_portal?['name']?.toString() ?? 'Driver', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: ArcherColors.textPrimary)),
               if ((_portal?['email']?.toString() ?? '').isNotEmpty) ...[
                 const SizedBox(height: 6),
                 Text(_portal!['email'].toString(), style: const TextStyle(fontSize: 13, color: ArcherColors.textSecondary)),
@@ -1568,7 +1568,7 @@ class _DriverMainShellState extends State<DriverMainShell> {
           child: Column(
             children: [
               Text(
-                'ARCHER CHAUFFEUR CORPS',
+                'ARCHER DRIVER CORPS',
                 style: TextStyle(
                   fontSize: 10,
                   fontWeight: FontWeight.w700,

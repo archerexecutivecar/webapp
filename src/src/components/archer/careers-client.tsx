@@ -12,8 +12,8 @@ import {
 import { D, EYEBROW, HEAD, WRAP, ghost, primary } from "@/components/archer/v2/shared";
 
 const SLIDES = [
-  { tag: "JOIN THE TEAM", photo: "Chauffeur holding the door as a client steps into a black car", img: `${D}081914a303ca7784c4908a84598db02d.jpg`, head: "Join the Archer team.", line: "Professionals who take pride in safety, discretion and service. Your next mission starts here." },
-  { tag: "CHAUFFEURS", photo: "Executive working in the back seat", img: `${D}e590ac6009ccd68effdacfa781d3c7cc.jpg`, head: "Drive with purpose.", line: "SORA-certified chauffeurs, prepared vehicles and clients who notice the difference." },
+  { tag: "JOIN THE TEAM", photo: "Driver holding the door as a client steps into a black car", img: `${D}081914a303ca7784c4908a84598db02d.jpg`, head: "Join the Archer team.", line: "Professionals who take pride in safety, discretion and service. Your next mission starts here." },
+  { tag: "DRIVERS", photo: "Executive working in the back seat", img: `${D}e590ac6009ccd68effdacfa781d3c7cc.jpg`, head: "Drive with purpose.", line: "SORA-certified drivers, prepared vehicles and clients who notice the difference." },
   { tag: "MILITARY & LAW ENFORCEMENT", photo: "Protection team in dark suits", img: `${D}5b6f121a83f2a1cb6e82e55aa98b8549.jpg`, head: "Your service still counts here.", line: "The training, judgment and discipline you built in uniform are exactly what our clients trust." },
   { tag: "CONTENT & EVENTS", photo: "Gala banquet table", img: `${D}3b4c2b9aa422ed0d88baba08204acf79.jpg`, head: "Capture the moments that matter.", line: "Galas, game days and nights out across NJ, NY and PA. Bring your camera and your ideas." },
   { tag: "SOCIAL & MARKETING", photo: "New York skyline at night", img: `${D}c94c04deb2217c75ac89561507a734bc.jpg`, head: "Tell the Archer story.", line: "Creators and marketers who can bring our community, events and brand to life." },
@@ -38,10 +38,10 @@ const STEPS = [
 ];
 
 const FAQS = [
-  { q: "How are chauffeurs paid?", a: "An hourly base wage plus gratuity, based on the service you provide. Higher tiers earn higher rates." },
+  { q: "How are drivers paid?", a: "An hourly base wage plus gratuity, based on the service you provide. Higher tiers earn higher rates." },
   { q: "Do I need my own car?", a: "No. You drive Archer vehicles from our Executive Class and 1st Class fleet." },
   { q: "I'm leaving the military. Can I apply before I separate?", a: "Yes. Apply now and tell us your separation date. We value military experience at every level." },
-  { q: "What is SORA, and do I need it?", a: "SORA is the New Jersey Security Officer Registration Act registration. It is required for our Tier 2 chauffeurs and above." },
+  { q: "What is SORA, and do I need it?", a: "SORA is the New Jersey Security Officer Registration Act registration. It is required for our Tier 2 drivers and above." },
   { q: "Is the social media and marketing role remote?", a: "Partly. Planning, editing and posting can be done remotely; event coverage is on location across NJ, NY and PA." },
   { q: "Can I work part time?", a: "Many roles offer flexible schedules. Tell us your availability in the application." },
 ];
@@ -177,7 +177,7 @@ export function CareersClient() {
                 At Archer, we don&apos;t just provide transportation. We deliver an experience defined by safety, discretion and personal service, and our team is the heart of it. Every client journey is only as good as the professional behind the wheel or beside the client.
               </p>
               <p className="m-0 text-[16px] leading-relaxed text-[#C9C3BB]">
-                We&apos;re looking for people who share that standard: professional chauffeurs, current and former military and law-enforcement members, and creative minds who can tell our story on social media. If every detail matters to you, we&apos;d love to hear from you.
+                We&apos;re looking for people who share that standard: professional drivers, current and former military and law-enforcement members, and creative minds who can tell our story on social media. If every detail matters to you, we&apos;d love to hear from you.
               </p>
               <p className="m-0 border-l-[3px] border-[#E87722] pl-4 text-[15px] leading-relaxed text-[#EDE8E1]">
                 <strong>Veterans and first responders, your service still counts here.</strong> Your training, judgment and discipline are what our clients trust most.
@@ -312,7 +312,7 @@ export function CareersClient() {
                   </h2>
                   <p className="m-0 text-[16px] leading-relaxed text-[#C9C3BB]">
                     {mktJob?.summary ||
-                      "Archer is where luxury, safety and service meet: black cars at private jets, chauffeurs at galas, game days and first-date anniversaries. We're looking for a creator and marketer to show that world, grow our community and make Archer the name people think of first in New Jersey and New York."}
+                      "Archer is where luxury, safety and service meet: black cars at private jets, drivers at galas, game days and first-date anniversaries. We're looking for a creator and marketer to show that world, grow our community and make Archer the name people think of first in New Jersey and New York."}
                   </p>
                   <p className="m-0 text-[16px] leading-relaxed text-[#C9C3BB]">
                     You&apos;ll run our social channels, capture our events, and build the Archer Club into a community people want to belong to.
@@ -422,7 +422,7 @@ export function CareersClient() {
           <section aria-label="Hiring process" className={`${WRAP} py-12`}>
             <div className="mb-6 space-y-1.5">
               <span className={EYEBROW}>HOW HIRING WORKS</span>
-              <h2 className="m-0 text-[28px] leading-[1.15]" style={HEAD}>Chauffeurs: from application to your first ride.</h2>
+              <h2 className="m-0 text-[28px] leading-[1.15]" style={HEAD}>Drivers: from application to your first ride.</h2>
             </div>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
               {STEPS.map((s) => (

@@ -101,7 +101,7 @@ export default function ModulePlaceholder() {
       {/* Quick Action Navigation */}
       <div className="p-4 rounded-lg border border-border/60 bg-muted/20 flex flex-wrap items-center justify-between gap-3 text-xs">
         <span className="text-muted-foreground">
-          Need to manage live rides or review active chauffeurs?
+          Need to manage live rides or review active drivers?
         </span>
         <div className="flex items-center gap-2">
           <Link

@@ -19,7 +19,7 @@ function scrollToId(_id: string) {
 const SERVICE_LINKS: { label: string; href: string }[] = [
   { label: "Driver Tiers", href: "/tiers" },
   { label: "Black Car Fleet", href: "/fleet" },
-  { label: "Hourly Chauffeur", href: "/services/hourly" },
+  { label: "Hourly Driver", href: "/services/hourly" },
   { label: "Airport Transfers", href: "/services/airport" },
   { label: "Point to Point", href: "/services/point-to-point" },
   { label: "Concierge", href: "/services/concierge" },

@@ -63,7 +63,7 @@ class DriverProfile {
     required this.email,
     this.phone,
     this.isOnline = false,
-    this.tier = 'Executive Chauffeur',
+    this.tier = 'Executive Driver',
     required this.stats,
   });
 
@@ -74,7 +74,7 @@ class DriverProfile {
 
     return DriverProfile(
       id: driver['id']?.toString() ?? '',
-      name: driver['name']?.toString() ?? (driver['first_name'] != null ? '${driver['first_name']} ${driver['last_name']}' : 'Chauffeur'),
+      name: driver['name']?.toString() ?? (driver['first_name'] != null ? '${driver['first_name']} ${driver['last_name']}' : 'Driver'),
       email: driver['email']?.toString() ?? '',
       phone: driver['phone']?.toString(),
       isOnline: driver['is_online'] == true || driver['presence_status'] == 'online',
@@ -140,9 +140,9 @@ class Ride {
   });
 
   factory Ride.fromJson(Map<String, dynamic> json) {
-    final chauffeur = json['chauffeur'] as Map<String, dynamic>?;
+    final driver = json['chauffeur'] as Map<String, dynamic>?;
     final assignedDriver = json['assigned_driver'] as Map<String, dynamic>?;
-    final driver = chauffeur ?? assignedDriver;
+    final driver = driver ?? assignedDriver;
     final summary = json['summary'] as Map<String, dynamic>?;
 
     DateTime? parsedTime;
@@ -196,17 +196,17 @@ class Ride {
     }
     switch (status) {
       case 'on_my_way':
-        return 'Chauffeur En Route';
+        return 'Driver En Route';
       case 'at_doorstep':
       case 'at_your_doorstep':
-        return 'Chauffeur Arrived';
+        return 'Driver Arrived';
       case 'ride_started':
       case 'in_progress':
         return 'Trip In Progress';
       case 'completed':
         return 'Completed';
       case 'dispatched':
-        return 'Chauffeur Assigned';
+        return 'Driver Assigned';
       case 'pending':
       case 'new':
         return 'Confirmed';

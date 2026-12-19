@@ -5,7 +5,7 @@ import type { TimelineStep } from "@/lib/api";
 
 const STEPS = [
   { key: "pending", label: "Request received", shortLabel: "Requested" },
-  { key: "dispatched", label: "Chauffeur assigned", shortLabel: "Assigned" },
+  { key: "dispatched", label: "Driver assigned", shortLabel: "Assigned" },
   { key: "in_progress", label: "On the way", shortLabel: "On the way" },
   { key: "completed", label: "Completed", shortLabel: "Completed" },
 ];
@@ -144,15 +144,15 @@ export function RideCarProgress({
       case "new":
       case "broadcast":
         return {
-          badge: status === "broadcast" ? "FINDING A CHAUFFEUR" : "REQUEST RECEIVED",
+          badge: status === "broadcast" ? "FINDING A DRIVER" : "REQUEST RECEIVED",
           desc: "Archer Dispatch is reviewing trip logistics and vehicle preparation.",
         };
       case "dispatched":
       case "accepted":
       case "driver_assigned":
         return {
-          badge: "CHAUFFEUR ASSIGNED",
-          desc: "Your chauffeur is assigned and staging your vehicle.",
+          badge: "DRIVER ASSIGNED",
+          desc: "Your driver is assigned and staging your vehicle.",
         };
       case "in_progress":
       case "on_my_way":
@@ -163,7 +163,7 @@ export function RideCarProgress({
       case "close_out":
         return {
           badge: "ON THE WAY",
-          desc: "Chauffeur is en route to pickup location. Live dispatch active.",
+          desc: "Driver is en route to pickup location. Live dispatch active.",
         };
       case "completed":
         return {
@@ -173,7 +173,7 @@ export function RideCarProgress({
       default:
         return {
           badge: "RESERVATION ACTIVE",
-          desc: "Archer Executive Chauffeur Service.",
+          desc: "Archer Executive Driver Service.",
         };
     }
   })();
@@ -324,7 +324,7 @@ export function RideCarProgress({
             strokeDashoffset={activeDashOffset}
           />
 
-          {/* 4. LUXURY EXECUTIVE BLACK CHAUFFEUR VEHICLE */}
+          {/* 4. LUXURY EXECUTIVE BLACK DRIVER VEHICLE */}
           <g transform={`translate(${carX - 32}, ${roadY - 24})`}>
             {/* Inner group isolates suspension bobbing without overriding car translation */}
             <g className={isDriving ? "chassis-bobbing" : "chassis-breathing"}>
@@ -343,7 +343,7 @@ export function RideCarProgress({
                 fill="rgba(232, 119, 34, 0.45)"
               />
 
-              {/* Modern Executive SUV / Chauffeur Sedan Body */}
+              {/* Modern Executive SUV / Driver Sedan Body */}
               <path
                 d="M 4 21 C 4 21, 5 14, 8 13 C 11 11, 16 5, 20 4 L 40 4 C 44 4, 50 10, 52 12 L 58 14 C 61 15, 62 17, 61 21 L 54 21 C 54 18, 48 18, 48 21 L 22 21 C 22 18, 16 18, 16 21 Z"
                 fill={`url(#carPaintGrad_${uid})`}

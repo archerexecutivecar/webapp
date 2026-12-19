@@ -298,7 +298,10 @@ class DriverPortalController extends Controller
             return ApiResponse::error('DRIVER_NOT_FOUND', 'Driver profile not found.', 404);
         }
 
-        $query = RideRequest::where('assigned_driver_id', $driver->id)->orderBy('ride_date', 'asc')->orderBy('ride_time', 'asc');
+        $query = RideRequest::with('partnerProfile')
+            ->where('assigned_driver_id', $driver->id)
+            ->orderBy('ride_date', 'asc')
+            ->orderBy('ride_time', 'asc');
 
         if ($request->has('status') && $request->status !== 'all') {
             $query->where('status', $request->status);
@@ -331,6 +334,19 @@ class DriverPortalController extends Controller
             'vehicle' => OperationalFleet::displayName($ride->vehicle) ?? $ride->vehicle,
             'security_addon' => $ride->security_addon,
             'dispatch_notes' => $ride->dispatch_notes,
+            'is_fbo_hotel' => (bool) $ride->is_fbo_hotel,
+            'guest_name' => $ride->guest_name,
+            'guest_phone' => $ride->guest_phone,
+            'tail_number' => $ride->tail_number,
+            'flight_number' => $ride->flight_number,
+            'driver_commission_cents' => (int) ($ride->driver_commission_cents ?? 0),
+            'partner' => $ride->partnerProfile ? [
+                'reference' => $ride->partnerProfile->reference,
+                'property_name' => $ride->partnerProfile->property_name,
+                'property_type' => $ride->partnerProfile->property_type,
+                'staging_notes' => $ride->partnerProfile->staging_notes,
+                'standards' => $ride->partnerProfile->data['standards'] ?? [],
+            ] : null,
             'status' => $ride->status,
             'allowed_next' => RideStateMachine::allowedFrom($ride->status),
         ];

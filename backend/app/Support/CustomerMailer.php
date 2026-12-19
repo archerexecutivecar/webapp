@@ -65,7 +65,7 @@ class CustomerMailer
             $time = $ride->ride_time ? " at {$ride->ride_time}" : '';
             $pickup = $ride->pickup_location ?: 'As requested';
             $dropoff = $ride->dropoff_location ?: 'As requested';
-            $service = $ride->service_type ? ucfirst(str_replace('_', ' ', $ride->service_type)) : 'Executive Chauffeur';
+            $service = $ride->service_type ? ucfirst(str_replace('_', ' ', $ride->service_type)) : 'Executive Driver';
             $vehicle = $ride->vehicle ?: 'Executive Fleet';
 
             $bodyVars = [
@@ -108,7 +108,7 @@ class CustomerMailer
             $name = trim($ride->first_name . ' ' . ($ride->last_name ?? '')) ?: 'Valued Customer';
             $statusLabels = [
                 'pending' => 'Pending Dispatch',
-                'dispatched' => 'Chauffeur Dispatched',
+                'dispatched' => 'Driver Dispatched',
                 'in_progress' => 'Ride in Progress',
                 'completed' => 'Ride Completed',
                 'cancelled' => 'Reservation Cancelled',
@@ -118,7 +118,7 @@ class CustomerMailer
 
             $driverName = $ride->assignedDriver?->name ?? '';
             $driverBlock = ($driverName !== '' && in_array($newStatus, ['dispatched', 'in_progress'], true))
-                ? "\nAssigned Chauffeur:\n  • Name: {$driverName}\n"
+                ? "\nAssigned Driver:\n  • Name: {$driverName}\n"
                 : '';
 
             $date = $ride->ride_date ?: 'Scheduled date';

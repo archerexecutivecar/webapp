@@ -47,8 +47,8 @@ class SiteContentSeeder extends Seeder
         ]]);
 
         $driver = [
-            [1, 'TIER 1 · ESSENTIAL', 'Professional Chauffeur', false, ['Vetted, professional chauffeur', 'Cleared criminal background check', 'SORA-certified'], ['Airport runs', 'Everyday business travel', 'Nights out and events']],
-            [2, 'TIER 2 · EXECUTIVE', 'Military & Law-Enforcement Chauffeur', false, ['Everything in Tier 1', 'Verified military or law-enforcement service', 'NJ SORA security officer registration'], ['Executives and corporate clients', 'Roadshows and multi-stop days', 'Rides needing a security-minded chauffeur']],
+            [1, 'TIER 1 · ESSENTIAL', 'Professional Driver', false, ['Vetted, professional chauffeur', 'Cleared criminal background check', 'SORA-certified'], ['Airport runs', 'Everyday business travel', 'Nights out and events']],
+            [2, 'TIER 2 · EXECUTIVE', 'Military & Law-Enforcement Driver', false, ['Everything in Tier 1', 'Verified military or law-enforcement service', 'NJ SORA security officer registration'], ['Executives and corporate clients', 'Roadshows and multi-stop days', 'Rides needing a security-minded chauffeur']],
             [3, 'TIER 3 · ELITE', 'Executive Protection Specialist', false, ['Everything in Tier 2', 'Certified in personal or executive protection', 'Commendations earned in the line of duty'], ['VIPs and public figures', 'Sensitive itineraries', 'Private aviation and FBO transfers']],
             [4, 'TIER 4 · ARMED', 'Senior Protection Specialist', true, ['Everything in Tier 3', "Archer's highest level of credentials"], ['Dignitaries', 'Elevated-risk details', 'Private aviation']],
         ];

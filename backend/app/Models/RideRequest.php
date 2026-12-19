@@ -38,6 +38,20 @@ class RideRequest extends Model
         'driver_preference',
         'assigned_driver_id',
         'customer_id',
+        'partner_profile_id',
+        'partner_team_member_id',
+        'is_fbo_hotel',
+        'guest_name',
+        'guest_phone',
+        'tail_number',
+        'flight_number',
+        'room_or_ref',
+        'payer_type',
+        'estimated_subtotal_cents',
+        'service_charge_cents',
+        'hotel_commission_cents',
+        'driver_commission_cents',
+        'commission_status',
         'status',
         'accepted_at',
         'scheduled_at',
@@ -59,6 +73,11 @@ class RideRequest extends Model
             'scheduled_at' => 'datetime',
             'completed_at' => 'datetime',
             'cancelled_at' => 'datetime',
+            'is_fbo_hotel' => 'boolean',
+            'estimated_subtotal_cents' => 'integer',
+            'service_charge_cents' => 'integer',
+            'hotel_commission_cents' => 'integer',
+            'driver_commission_cents' => 'integer',
         ];
     }
 
@@ -154,5 +173,15 @@ class RideRequest extends Model
     public function statusHistories(): HasMany
     {
         return $this->hasMany(RideStatusHistory::class, 'ride_request_id')->orderBy('created_at');
+    }
+
+    public function partnerProfile()
+    {
+        return $this->belongsTo(PartnerProfile::class, 'partner_profile_id');
+    }
+
+    public function partnerTeamMember()
+    {
+        return $this->belongsTo(PartnerTeamMember::class, 'partner_team_member_id');
     }
 }

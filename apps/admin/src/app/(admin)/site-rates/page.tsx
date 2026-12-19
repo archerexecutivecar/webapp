@@ -575,7 +575,7 @@ export default function SiteRatesPage() {
               <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block">
                 Tiers and driver pay per hour
               </span>
-              <span className="text-[10px] text-muted-foreground">Sets base chauffeur payout</span>
+              <span className="text-[10px] text-muted-foreground">Sets base driver payout</span>
             </div>
             <div className="space-y-2">
               {tierRows.map((tier) => {
@@ -696,10 +696,10 @@ export default function SiteRatesPage() {
               <div className="divide-y divide-border/50 text-xs">
                 {pricingSettings.map((s) => {
                   const serviceNames: Record<string, { title: string; subtitle: string }> = {
-                    hourly: { title: 'Hourly Chauffeur', subtitle: 'Hourly hire by vehicle class & size' },
+                    hourly: { title: 'Hourly Driver', subtitle: 'Hourly hire by vehicle class & size' },
                     airport: { title: 'Airport Transfer', subtitle: 'FBO & commercial airport flat rates' },
                     p2p: { title: 'Point-to-Point', subtitle: 'A-to-B fixed destination pricing' },
-                    client: { title: 'Client Car Service', subtitle: 'Chauffeur drives passenger’s personal car' },
+                    client: { title: 'Client Car Service', subtitle: 'Driver drives passenger’s personal car' },
                     security: { title: 'Executive Protection', subtitle: 'Protection detail & guard staffing' },
                   };
                   const info = serviceNames[s.service] || { title: s.service, subtitle: '' };

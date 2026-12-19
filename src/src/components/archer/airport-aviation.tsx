@@ -7,7 +7,7 @@ import { ArrowRight, Car, MapPin, PlaneTakeoff, UserRound } from "lucide-react";
 
 const JOURNEY = [
   { icon: PlaneTakeoff, label: "Airport / FBO", sub: "Arrival coordinated" },
-  { icon: UserRound, label: "Chauffeur", sub: "Meet & greet" },
+  { icon: UserRound, label: "Driver", sub: "Meet & greet" },
   { icon: Car, label: "Vehicle", sub: "Positioned & ready" },
   { icon: MapPin, label: "Destination", sub: "Managed arrival" },
 ];
@@ -32,7 +32,7 @@ export function AirportAviation() {
                   to destination.
                 </>
               }
-              description="Arrivals, departures and private aviation journeys — coordinated end to end, with your chauffeur informed by your flight details."
+              description="Arrivals, departures and private aviation journeys — coordinated end to end, with your driver informed by your flight details."
             />
 
             {/* Journey flow */}

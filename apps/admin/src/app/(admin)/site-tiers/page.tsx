@@ -59,7 +59,7 @@ export default function SiteTiersPage() {
 
       {(['driver', 'security'] as const).map((kind) => (
         <div key={kind} style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 6, overflow: 'hidden' }}>
-          <div style={{ padding: '10px 16px', fontWeight: 600 }}>{kind === 'driver' ? 'Chauffeur & protection drivers' : 'Security staffing'}</div>
+          <div style={{ padding: '10px 16px', fontWeight: 600 }}>{kind === 'driver' ? 'Driver & protection drivers' : 'Security staffing'}</div>
           <table style={{ width: '100%', borderCollapse: 'collapse' }}>
             <tbody>
               {items.filter((t) => t.kind === kind).map((t) => (
@@ -91,7 +91,7 @@ export default function SiteTiersPage() {
         {editing ? (
             <form id="site-tier-form" onSubmit={save} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               <label>Type
-                <select value={editing.kind} disabled={!!editing.id} onChange={(e) => setEditing({ ...editing, kind: e.target.value as Tier['kind'] })}><option value="driver">Chauffeur & protection</option><option value="security">Security staffing</option></select>
+                <select value={editing.kind} disabled={!!editing.id} onChange={(e) => setEditing({ ...editing, kind: e.target.value as Tier['kind'] })}><option value="driver">Driver & protection</option><option value="security">Security staffing</option></select>
               </label>
               <label>Tier number (1–4)
                 <input type="number" min={1} max={4} value={editing.tier ?? 1} disabled={!!editing.id} onChange={(e) => setEditing({ ...editing, tier: parseInt(e.target.value) || 1 })} />

@@ -312,7 +312,7 @@ export default function PayrollPage() {
                       <th style={{ padding: '8px 12px', textAlign: 'left' }}>Ride & Client</th>
                       <th style={{ padding: '8px 12px', textAlign: 'left' }}>Date</th>
                       <th style={{ padding: '8px 12px', textAlign: 'right' }}>Hours</th>
-                      <th style={{ padding: '8px 12px', textAlign: 'right' }}>Chauffeur Pay</th>
+                      <th style={{ padding: '8px 12px', textAlign: 'right' }}>Driver Pay</th>
                       <th style={{ padding: '8px 12px', textAlign: 'right' }}>Tip (100%)</th>
                       <th style={{ padding: '8px 12px', textAlign: 'right' }}>Total Earned</th>
                       <th style={{ padding: '8px 12px', textAlign: 'right' }}>Payment Method</th>

@@ -30,7 +30,7 @@ export function DriverTiers() {
         "Unarmed security assignment eligible ($45/hr)",
         "4-hour minimum on hourly bookings",
       ],
-      description: "A professional, background-checked chauffeur trained in safe driving and courteous service. Great for airport runs, dinners and everyday business.",
+      description: "A professional, background-checked driver trained in safe driving and courteous service. Great for airport runs, dinners and everyday business.",
     },
     {
       tier: 2,
@@ -51,7 +51,7 @@ export function DriverTiers() {
         "Unarmed close-protection specialist ($60/hr)",
         "4-hour minimum on hourly bookings",
       ],
-      description: "A chauffeur with a military or law-enforcement background, trained in situational awareness. Built for business travel, corporate roadshows and events.",
+      description: "A driver with a military or law-enforcement background, trained in situational awareness. Built for business travel, corporate roadshows and events.",
     },
     {
       tier: 3,
@@ -111,7 +111,7 @@ export function DriverTiers() {
                     : "text-[#A9A499] hover:text-white"
                 }`}
               >
-                Chauffeur & Fleet Rates
+                Driver & Fleet Rates
               </button>
               <button
                 type="button"
@@ -319,7 +319,7 @@ export function DriverTiers() {
             </div>
 
             <ul className="mt-6 grid grid-cols-1 gap-2 text-xs text-[#A9A499] sm:grid-cols-2">
-              <li>• Client Car: an Archer chauffeur drives your vehicle (3-hr minimum).</li>
+              <li>• Client Car: an Archer driver drives your vehicle (3-hr minimum).</li>
               <li>• Point-to-point trips within New Jersey have set rates; out-of-state trips are booked hourly.</li>
               <li>• Add security specialists to any vehicle ride at Client Car rates ($45, $60, $75/hr).</li>
               <li>• Armed protection (Tier 4) available upon request by calling dispatch directly.</li>

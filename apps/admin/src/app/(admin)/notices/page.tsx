@@ -142,7 +142,7 @@ export default function CustomerNoticesPage() {
           </h1>
         </div>
         <p className="text-xs text-muted-foreground leading-relaxed max-w-4xl">
-          Notices when a chauffeur is allocated, taps &ldquo;On my way&rdquo;, or &ldquo;At your doorstep&rdquo;. Email channels are sent when a recipient email is present; SMS remains logged until an SMS provider key is set under Settings → Integrations.
+          Notices when a driver is allocated, taps &ldquo;On my way&rdquo;, or &ldquo;At your doorstep&rdquo;. Email channels are sent when a recipient email is present; SMS remains logged until an SMS provider key is set under Settings → Integrations.
         </p>
       </div>
 

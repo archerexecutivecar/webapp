@@ -121,6 +121,19 @@ export type AssignedRide = {
   vehicle: string | null;
   security_addon: string | null;
   dispatch_notes: string | null;
+  is_fbo_hotel?: boolean;
+  guest_name?: string | null;
+  guest_phone?: string | null;
+  tail_number?: string | null;
+  flight_number?: string | null;
+  driver_commission_cents?: number;
+  partner?: {
+    reference: string;
+    property_name: string;
+    property_type: string;
+    staging_notes: string | null;
+    standards?: Record<string, string>;
+  } | null;
   status: string;
   allowed_next?: string[];
 };

@@ -57,8 +57,8 @@ const FALLBACK: Catalog = {
   airports: DEFAULT_AIRPORTS,
   securityVenues: DEFAULT_VENUES,
   tiers: [
-    { tier: 1, label: "TIER 1 · ESSENTIAL", title: "Professional Chauffeur", callOnly: false },
-    { tier: 2, label: "TIER 2 · EXECUTIVE", title: "Military & Law-Enforcement Chauffeur", callOnly: false },
+    { tier: 1, label: "TIER 1 · ESSENTIAL", title: "Professional Driver", callOnly: false },
+    { tier: 2, label: "TIER 2 · EXECUTIVE", title: "Military & Law-Enforcement Driver", callOnly: false },
     { tier: 3, label: "TIER 3 · ELITE", title: "Executive Protection Specialist", callOnly: false },
     { tier: 4, label: "TIER 4 · ARMED", title: "Senior Protection Specialist", callOnly: true },
   ],

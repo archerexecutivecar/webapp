@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: "Archer — Executive Transportation" },
   title: "Archer — Executive Transportation | On Time ~ In Style ~ Every Time",
   description:
-    "Archer provides premium executive transportation: chauffeur service, airport transfers, hourly chauffeur, client car service, security-aware transportation and special events. Arrive with Archer.",
+    "Archer provides premium executive transportation: driver service, airport transfers, hourly driver, client car service, security-aware transportation and special events. Arrive with Archer.",
   keywords: [
     "Archer",
     "executive transportation",

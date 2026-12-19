@@ -1,6 +1,6 @@
 import { api } from "@/lib/api";
 
-/** Chauffeur services the client book form can submit. Keyed by the public site slug. */
+/** Driver services the client book form can submit. Keyed by the public site slug. */
 const BOOK_SERVICE: Record<string, string> = {
   hourly: "hourly",
   airport: "airport",

@@ -9,7 +9,7 @@ const TYPES = [
   { id: "dinner", label: "Private dinner" }, { id: "celebration", label: "Birthday or anniversary" }, { id: "proposal", label: "Proposal" },
   { id: "corporate", label: "Corporate event" }, { id: "itinerary", label: "Multi-day itinerary" }, { id: "other", label: "Something else" },
 ];
-const NEXT = ["You get a confirmation with a reference number.", "An Archer event planner calls or emails to plan the details with you.", "Dispatch confirms your chauffeur, vehicle and timing."];
+const NEXT = ["You get a confirmation with a reference number.", "An Archer event planner calls or emails to plan the details with you.", "Dispatch confirms your driver, vehicle and timing."];
 
 export function ConciergeForm() {
   const [type, setType] = useState("dinner");
@@ -42,7 +42,7 @@ export function ConciergeForm() {
         <form id="booking-form" onSubmit={send} className="flex min-w-0 flex-[999_1_560px] flex-col gap-7">
           <div className="flex flex-col gap-2.5">
             <Title>Request Concierge Services</Title>
-            <p className="m-0 max-w-[640px] text-[18px] text-[#C9C3BB]">Tell us about your occasion. Our event planner will follow up to shape the plan, and Archer will confirm your chauffeur, route and timing.</p>
+            <p className="m-0 max-w-[640px] text-[18px] text-[#C9C3BB]">Tell us about your occasion. Our event planner will follow up to shape the plan, and Archer will confirm your driver, route and timing.</p>
           </div>
           <Fieldset legend="What are we planning?" gap="gap-3"><Chips list={TYPES} value={type} onPick={setType} /></Fieldset>
           <Grid min={240}>

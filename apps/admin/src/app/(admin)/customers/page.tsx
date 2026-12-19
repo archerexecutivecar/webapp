@@ -384,7 +384,7 @@ export default function CustomersPage() {
           </div>
           <h1 className="text-2xl font-bold tracking-tight text-foreground font-serif">Clients</h1>
           <p className="text-xs text-muted-foreground mt-0.5">
-            Client directory, VIP chauffeur preferences, client-car registry, and payment authorization.
+            Client directory, VIP driver preferences, client-car registry, and payment authorization.
           </p>
         </div>
 

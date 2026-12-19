@@ -69,7 +69,7 @@ export function AirportForm() {
     return (
       <FormShell>
         <Done title="Request received." backHref="/services/airport" backLabel="Back to Airport Transportation">
-          <p className={doneP}>Your booking reference is <Ref>{reference}</Ref>. We&apos;ll track your flight and dispatch will confirm your chauffeur shortly.</p>
+          <p className={doneP}>Your booking reference is <Ref>{reference}</Ref>. We&apos;ll track your flight and dispatch will confirm your driver shortly.</p>
         </Done>
       </FormShell>
     );
@@ -83,7 +83,7 @@ export function AirportForm() {
         <StepLabels step={step} labels={["1 · FLIGHT & TRIP", "2 · ESTIMATE & CONTACT"]} />
       </div>
       <TwoCol
-        aside={<EstimateAside lines={lines} total={total} note="Estimate only, including the $10 booking fee. Dispatch confirms the final price, chauffeur and vehicle. Tolls, parking and airport fees: [ARCHER TO CONFIRM]." />}
+        aside={<EstimateAside lines={lines} total={total} note="Estimate only, including the $10 booking fee. Dispatch confirms the final price, driver and vehicle. Tolls, parking and airport fees: [ARCHER TO CONFIRM]." />}
         main={(
           <>
             <Panel show={step === 1}>
@@ -111,7 +111,7 @@ export function AirportForm() {
             <div className="flex flex-col gap-2 border-t-[3px] border-[#E87722] bg-[#1A1A1A] px-[22px] py-5 text-[15px] text-[#C9C3BB]">
               <span className="text-[13px] font-medium tracking-[0.2em] text-[#E87722]">WAITING TIME &amp; DELAYS</span>
               <p className="m-0"><strong className="text-white" style={HEAD}>Free waiting time:</strong> 45 minutes for domestic flights and 60 minutes for international flights. If your flight takes off on time, the clock starts at its scheduled arrival time. If take-off is delayed, the clock starts at the new arrival time the airline sets.</p>
-              <p className="m-0"><strong className="text-white" style={HEAD}>Long delays:</strong> if your flight is delayed by more than 2 hours, Archer will do its best to keep your pickup, but we can&apos;t guarantee the same chauffeur or vehicle. Dispatch will contact you to confirm or rearrange your ride.</p>
+              <p className="m-0"><strong className="text-white" style={HEAD}>Long delays:</strong> if your flight is delayed by more than 2 hours, Archer will do its best to keep your pickup, but we can&apos;t guarantee the same driver or vehicle. Dispatch will contact you to confirm or rearrange your ride.</p>
             </div>
             <label className="flex items-start gap-3 text-[15px] text-[#C9C3BB]"><input type="checkbox" checked={ret} onChange={() => setRet(!ret)} className="mt-0.5 h-5 w-5 accent-[#E87722]" /><span>Book my return trip too</span></label>
             <div><button type="button" onClick={() => setStep(2)} className={btnPrimary}>Continue to estimate</button></div>

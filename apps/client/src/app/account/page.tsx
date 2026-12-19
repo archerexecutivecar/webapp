@@ -59,7 +59,7 @@ function Account() {
         <dl className="kv">
           <dt>Email</dt><dd>{me.email}</dd>
           {me.phone && <><dt>Phone</dt><dd>{me.phone}</dd></>}
-          {me.preferred_driver && <><dt>Preferred chauffeur</dt><dd>{me.preferred_driver}</dd></>}
+          {me.preferred_driver && <><dt>Preferred driver</dt><dd>{me.preferred_driver}</dd></>}
         </dl>
         <form className="stack" onSubmit={(e) => void saveHome(e)}>
           <LocationAutocompleteInput

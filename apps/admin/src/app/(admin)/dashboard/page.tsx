@@ -114,7 +114,7 @@ export default function DashboardPage() {
     {
       id: 'na-2',
       severity: 'red',
-      message: 'Broadcast ride unaccepted past threshold. Allocate chauffeur manually.',
+      message: 'Broadcast ride unaccepted past threshold. Allocate driver manually.',
       action_label: 'Review dispatch',
       action_href: '/rides?status=broadcast',
     },
@@ -128,7 +128,7 @@ export default function DashboardPage() {
     {
       id: 'na-4',
       severity: 'blue',
-      message: 'Chauffeur shift trade or leave request awaiting operational review.',
+      message: 'Driver shift trade or leave request awaiting operational review.',
       action_label: 'Review swaps',
       action_href: '/security/swaps',
     },
@@ -146,10 +146,10 @@ export default function DashboardPage() {
     phone: '(732) 555-0100',
     pickup_location: 'Archer Executive Terminal, Teterboro, NJ',
     dropoff_location: 'Midtown Manhattan, New York, NY',
-    service_summary: 'Hourly Chauffeur · Executive Full-size SUV · 2 Passengers',
+    service_summary: 'Hourly Driver · Executive Full-size SUV · 2 Passengers',
     vehicle_display: 'Archer Fleet · Chevrolet Suburban',
     driver_notes: 'Priority VIP client. Flight tracked on time.',
-    driver_name: 'Lead Chauffeur',
+    driver_name: 'Lead Driver',
   };
 
   return (
@@ -162,7 +162,7 @@ export default function DashboardPage() {
         </div>
         <h1 className="dash-title">Operations Dashboard</h1>
         <p className="dash-subtitle">
-          Real-time dispatch, fleet telemetry, chauffeur assignments, and financial summary.
+          Real-time dispatch, fleet telemetry, driver assignments, and financial summary.
         </p>
       </header>
 
@@ -203,7 +203,7 @@ export default function DashboardPage() {
             {waitingDriver > 0 && <span className="metric-tag blue">Broadcasting</span>}
           </div>
           <div className="metric-value">{waitingDriver}</div>
-          <div className="metric-label">Waiting for Chauffeur</div>
+          <div className="metric-label">Waiting for Driver</div>
           <div className="metric-footer">
             <span>Broadcast queue</span>
             <ArrowRight size={13} />
@@ -249,7 +249,7 @@ export default function DashboardPage() {
             </span>
           </div>
           <div className="metric-value">{totalDrivers}</div>
-          <div className="metric-label">Active Chauffeurs</div>
+          <div className="metric-label">Active Drivers</div>
           <div className="metric-footer">
             <span>Fleet roster</span>
             <ArrowRight size={13} />
@@ -311,7 +311,7 @@ export default function DashboardPage() {
             {driverApps > 0 && <span className="metric-tag amber">Pending</span>}
           </div>
           <div className="metric-value amber">{driverApps}</div>
-          <div className="metric-label">Chauffeur Applications</div>
+          <div className="metric-label">Driver Applications</div>
           <div className="metric-footer">
             <span>Review vetting</span>
             <ArrowRight size={13} />
@@ -401,14 +401,14 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            {/* Vehicle & Chauffeur Meta */}
+            {/* Vehicle & Driver Meta */}
             <div className="live-meta-grid">
               <div className="meta-item">
                 <span className="meta-label">Vehicle</span>
                 <span className="meta-val">{liveRide.vehicle_display}</span>
               </div>
               <div className="meta-item">
-                <span className="meta-label">Assigned Chauffeur</span>
+                <span className="meta-label">Assigned Driver</span>
                 <span className="meta-val highlight">{liveRide.driver_name}</span>
               </div>
             </div>

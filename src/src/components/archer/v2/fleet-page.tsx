@@ -44,12 +44,12 @@ const CLASSES: { id: string; key: Key; tag: string; name: string; text: string; 
   { id: "executive-class", key: "exec", tag: "EXECUTIVE CLASS", name: "Executive Class", text: "Spacious, polished and quiet. The everyday choice for business travel, airport runs and nights out.", from: "$70", pad: "pt-14 md:pt-[110px] pb-12" },
   { id: "first-class", key: "first", tag: "1ST CLASS", name: "1st Class", text: "Our flagship vehicles, for VIPs, special occasions and clients who want the very best.", from: "$80", pad: "pt-12 pb-6" },
 ];
-const TIERS = [["Tier 1", "Professional Chauffeur"], ["Tier 2", "Military & Law-Enforcement Chauffeur"], ["Tier 3", "Executive Protection Specialist"], ["Tier 4", "Senior Protection Specialist"]];
+const TIERS = [["Tier 1", "Professional Driver"], ["Tier 2", "Military & Law-Enforcement Driver"], ["Tier 3", "Executive Protection Specialist"], ["Tier 4", "Senior Protection Specialist"]];
 const STANDARD_DEFAULT = [
   ["Late-model and black", "Every vehicle is current, clean and unmarked."],
   ["Ready before you are", "Detailed, climate set and stocked before pickup."],
   ["Comfort on board", "Bottled water and phone chargers. Wi-Fi [ARCHER TO CONFIRM]."],
-  ["Your own car instead?", "With Client Car Service, an Archer chauffeur drives your vehicle."],
+  ["Your own car instead?", "With Client Car Service, an Archer driver drives your vehicle."],
 ];
 
 const th = "border-b border-[#2E2E2E] px-3 py-3.5 text-left text-[11px] font-medium tracking-[0.16em] text-[#B3ADA5]";

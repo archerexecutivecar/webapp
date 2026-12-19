@@ -170,7 +170,7 @@ export function RequestRide() {
                 Request a Ride.
               </h2>
               <p className="mt-4 text-base leading-relaxed text-[#A9A499]">
-                Tell us when and what you need. Dispatch will call to confirm your pickup and drop-off, then send your chauffeur’s name and contact.
+                Tell us when and what you need. Dispatch will call to confirm your pickup and drop-off, then send your driver’s name and contact.
               </p>
             </div>
 
@@ -181,7 +181,7 @@ export function RequestRide() {
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-white/10">
               <Image
                 src="/images/prototype/t1.jpeg"
-                alt="Chauffeur opening the door of a black sedan"
+                alt="Driver opening the door of a black sedan"
                 fill
                 sizes="(min-width: 1024px) 40vw, 100vw"
                 className="object-cover"

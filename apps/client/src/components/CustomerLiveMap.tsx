@@ -202,7 +202,7 @@ export function CustomerLiveMap({ rideId, status }: CustomerLiveMapProps) {
       bounds.extend({ lat: data.dropoff.lat, lng: data.dropoff.lng });
     }
 
-    // 3. Chauffeur Marker
+    // 3. Driver Marker
     if (data.driver?.lat != null && data.driver?.lng != null) {
       const driverPos = { lat: data.driver.lat, lng: data.driver.lng };
       const heading = data.driver.heading || 0;
@@ -211,7 +211,7 @@ export function CustomerLiveMap({ rideId, status }: CustomerLiveMapProps) {
         driverMarkerRef.current = new google.maps.Marker({
           position: driverPos,
           map,
-          title: `Chauffeur: ${data.driver.name}`,
+          title: `Driver: ${data.driver.name}`,
           icon: {
             path: google.maps.SymbolPath.FORWARD_CLOSED_ARROW,
             scale: 7,
@@ -328,12 +328,12 @@ export function CustomerLiveMap({ rideId, status }: CustomerLiveMapProps) {
           </span>
           <div style={{ fontFamily: 'var(--head)', fontSize: 16, fontWeight: 600, marginTop: 2 }}>
             {data?.driver
-              ? (data.eta_minutes ? `Chauffeur arriving in ~${data.eta_minutes} mins` : `${data.driver.name} is on the way`)
+              ? (data.eta_minutes ? `Driver arriving in ~${data.eta_minutes} mins` : `${data.driver.name} is on the way`)
               : (['at_doorstep', 'at_your_doorstep'].includes(status)
-                  ? 'Chauffeur is at your doorstep'
+                  ? 'Driver is at your doorstep'
                   : ['ride_started', 'in_progress'].includes(status)
                   ? 'Trip in progress'
-                  : 'Chauffeur assigned')}
+                  : 'Driver assigned')}
           </div>
         </div>
 

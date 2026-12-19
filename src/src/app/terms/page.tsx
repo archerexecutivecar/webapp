@@ -16,10 +16,10 @@ export default function Page() {
           "The final price is confirmed by Archer for your specific request. Prices shown online are estimates until dispatch confirms them. Taxes, tolls, parking, waiting time and gratuity may apply as stated in your confirmation. Payment is processed through our payment provider.",
         ] },
         { title: "Your responsibilities", body: [
-          "You agree to provide accurate trip and contact information, to be ready at the agreed time and place, to behave lawfully and respectfully toward chauffeurs and vehicles, and to use seat belts. You are responsible for damage or cleaning costs caused by you or your guests beyond normal use.",
+          "You agree to provide accurate trip and contact information, to be ready at the agreed time and place, to behave lawfully and respectfully toward drivers and vehicles, and to use seat belts. You are responsible for damage or cleaning costs caused by you or your guests beyond normal use.",
         ] },
-        { title: "Chauffeurs and vehicles", body: [
-          "Vehicles and chauffeurs may be substituted with equivalent or better service where necessary. Chauffeurs may refuse or end service where there is a safety concern, unlawful conduct or the vehicle capacity would be exceeded.",
+        { title: "Drivers and vehicles", body: [
+          "Vehicles and drivers may be substituted with equivalent or better service where necessary. Drivers may refuse or end service where there is a safety concern, unlawful conduct or the vehicle capacity would be exceeded.",
         ] },
         { title: "Delays and events beyond our control", body: [
           "Archer is not liable for delays or failure to perform caused by traffic, weather, road closures, airline or airport operations, government action or other events outside our reasonable control. We track flights on airport pickups to adjust where we can.",

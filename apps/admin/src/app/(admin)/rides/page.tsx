@@ -1010,7 +1010,7 @@ export default function RidesPage() {
                   )}
 
                   <div className="text-[10px] text-muted-foreground">
-                    Hourly only. 3-hour minimum. Billed round trip: chauffeur returns vehicle to client&apos;s residence.
+                    Hourly only. 3-hour minimum. Billed round trip: driver returns vehicle to client&apos;s residence.
                   </div>
                 </div>
               )}
@@ -1283,7 +1283,7 @@ export default function RidesPage() {
                       onChange={(e) => setEditAssignedDriverId(e.target.value)}
                       className="w-full h-8 px-2.5 rounded border border-border bg-background text-foreground text-xs"
                     >
-                      <option value="">Select chauffeur...</option>
+                      <option value="">Select driver...</option>
                       {drivers.map((d) => (
                         <option key={d.id} value={d.id}>{d.name} (Tier {d.service_tier})</option>
                       ))}

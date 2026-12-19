@@ -59,7 +59,7 @@ export function P2PForm() {
     return (
       <FormShell>
         <Done title="Request received." backHref="/services/point-to-point" backLabel="Back to Point to Point">
-          <p className={doneP}>Your booking reference is <Ref>{reference}</Ref>. A confirmation is on its way to your email, and dispatch will confirm your chauffeur shortly.</p>
+          <p className={doneP}>Your booking reference is <Ref>{reference}</Ref>. A confirmation is on its way to your email, and dispatch will confirm your driver shortly.</p>
         </Done>
       </FormShell>
     );

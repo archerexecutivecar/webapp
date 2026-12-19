@@ -36,6 +36,7 @@ Route::prefix('v1')->group(function (): void {
     Route::post('/ride-requests', [PublicContentController::class, 'submitRideRequest'])->middleware('throttle:public-submissions');
     Route::post('/booking-requests', [PublicBookingController::class, 'store'])->middleware('throttle:public-submissions');
     Route::post('/assistant-profiles', [PublicBookingController::class, 'storeAssistantProfile'])->middleware('throttle:public-submissions');
+    Route::post('/partner-profiles', [PublicBookingController::class, 'storePartnerProfile'])->middleware('throttle:public-submissions');
     Route::get('/pages/{slug}', [PublicContentController::class, 'page']);
     Route::get('/testimonials', [PublicContentController::class, 'testimonials']);
     Route::get('/site', [PublicSiteController::class, 'show']);
@@ -74,6 +75,8 @@ Route::prefix('v1')->group(function (): void {
             Route::get('/rides/{id}/tracking', [CustomerPortalController::class, 'tracking']);
             Route::get('/assistant-profiles', [CustomerPortalController::class, 'assistantProfiles']);
             Route::put('/assistant-profiles/{reference}', [CustomerPortalController::class, 'updateAssistantProfile']);
+            Route::get('/partner-profiles', [CustomerPortalController::class, 'partnerProfiles']);
+            Route::put('/partner-profiles/{reference}', [CustomerPortalController::class, 'updatePartnerProfile']);
             Route::put('/password', [CustomerAuthController::class, 'setPassword']);
         });
     });
@@ -194,6 +197,15 @@ Route::prefix('v1')->group(function (): void {
             Route::get('/pricing-settings', [\App\Http\Controllers\Admin\PricingSettingController::class, 'index']);
             Route::put('/pricing-settings/{service}', [\App\Http\Controllers\Admin\PricingSettingController::class, 'update']);
             Route::post('/pricing/simulate', [\App\Http\Controllers\QuoteController::class, 'store']);
+        });
+
+        Route::middleware('permission:rides.view')->group(function (): void {
+            Route::get('/partner-profiles', [\App\Http\Controllers\Admin\PartnerProfileController::class, 'index']);
+            Route::get('/partner-profiles/{id}', [\App\Http\Controllers\Admin\PartnerProfileController::class, 'show']);
+        });
+        Route::middleware('permission:pricing.manage')->group(function (): void {
+            Route::patch('/partner-profiles/{id}', [\App\Http\Controllers\Admin\PartnerProfileController::class, 'update']);
+            Route::patch('/partner-rides/{id}/commission-status', [\App\Http\Controllers\Admin\PartnerProfileController::class, 'updateCommissionStatus']);
         });
 
         Route::middleware('permission:payments.view')->group(function (): void {

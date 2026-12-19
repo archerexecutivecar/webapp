@@ -64,7 +64,7 @@ export function RideCard({ r }: { r: Ride }) {
               <span style={{ color: "#FFF", fontWeight: 500 }}>{r.chauffeur.name}</span>
             </div>
           ) : (
-            <span>Chauffeur pending dispatch</span>
+            <span>Driver pending dispatch</span>
           )}
           {(r.summary?.vehicle_model || r.summary?.vehicle_text || r.vehicle) && (
             <span>· {r.summary?.vehicle_model || r.summary?.vehicle_text || vehicleName(r.vehicle)}</span>

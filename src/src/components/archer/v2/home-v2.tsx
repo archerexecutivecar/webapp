@@ -18,19 +18,19 @@ const SLIDES_DEFAULT = [
 ];
 
 const SERVICES_DEFAULT = [
-  { name: "Hourly Service", blurb: "Your chauffeur and vehicle for as long as your day needs.", photo: "Chauffeur holding the door as a client steps into a black sedan", img: "081914a303ca7784c4908a84598db02d.jpg", href: "/services/hourly" },
+  { name: "Hourly Service", blurb: "Your driver and vehicle for as long as your day needs.", photo: "Driver holding the door as a client steps into a black sedan", img: "081914a303ca7784c4908a84598db02d.jpg", href: "/services/hourly" },
   { name: "Airport Transportation", blurb: "All airports and FBO's, with flight tracking on every pickup.", photo: "Black car on the tarmac beside a private jet at night", img: "1e801f10e10a1f511b4d8e355c084c32.jpg", href: "/services/airport" },
   { name: "Point to Point", blurb: "Direct, door-to-door rides across NJ, NY and PA.", photo: "Executive on the phone stepping out of a black car", img: "90084a5d10192831bb082b0793f99927.jpg", href: "/services/point-to-point" },
-  { name: "Client Car Service", blurb: "Your car. Our chauffeur. A SORA-certified Archer chauffeur behind your wheel.", photo: "Archer chauffeur in white gloves handing over car keys", img: "227c6dcb5a895c21f476d52af51ee082.png", href: "/services/client-car" },
+  { name: "Client Car Service", blurb: "Your car. Our driver. A SORA-certified Archer driver behind your wheel.", photo: "Archer driver in white gloves handing over car keys", img: "227c6dcb5a895c21f476d52af51ee082.png", href: "/services/client-car" },
   { name: "Concierge Services", blurb: "Tell us the occasion. Our event planner plans the rest, and we get you there.", photo: "Waiter serving champagne at an elegant venue", img: "178a6855b2eeef6c6aed317b2aefc086.jpg", href: "/services/concierge" },
 ];
 
 const TILES_DEFAULT = [
   { id: "assistants", title: "For Executive & Personal Assistants.", line: "Plan their week. We'll handle every mile, from the first airport pickup to the last dinner.", photo: "Executive working on a laptop in the back seat", img: "e590ac6009ccd68effdacfa781d3c7cc.jpg", href: "/services/assistants", cta: "PLAN YOUR WEEK →", pos: "center 30%" },
   { id: "fleet", title: "Archer's Fleet.", line: "Executive Class and 1st Class, each in three sizes, ready for business and comfort.", photo: "Black Archer SUV at night, warm city lights", img: "f7595ba478f4ad203e322519215810fc.jpg", href: "/fleet", cta: "EXPLORE →", pos: "center center" },
-  { id: "tiers", title: "Archer Tiers of Service.", line: "Choose the level of chauffeur and protection you want to hire.", photo: "Protection team in dark suits beside black vehicles", img: "5b6f121a83f2a1cb6e82e55aa98b8549.jpg", href: "/tiers", cta: "EXPLORE →", pos: "center 8%" },
+  { id: "tiers", title: "Archer Tiers of Service.", line: "Choose the level of driver and protection you want to hire.", photo: "Protection team in dark suits beside black vehicles", img: "5b6f121a83f2a1cb6e82e55aa98b8549.jpg", href: "/tiers", cta: "EXPLORE →", pos: "center 8%" },
   { id: "social-club", title: "Archer Social. Join the Club.", line: "The inside word on events, fine dining and nights out across NJ, NY and PA, plus the causes we support.", photo: "Guests toasting at an Archer Social Club event", img: "3b4c2b9aa422ed0d88baba08204acf79.jpg", href: "/social-club", cta: "JOIN THE CLUB →", pos: "center center" },
-  { id: "careers", title: "Careers. Join the Archer Team.", line: "Chauffeurs, military and law-enforcement veterans, and social media and marketing talent. Your next mission starts here.", photo: "Archer team in dark suits beside black vehicles", img: "5b6f121a83f2a1cb6e82e55aa98b8549.jpg", href: "/careers", cta: "SEE OPEN POSITIONS →", pos: "center 20%" },
+  { id: "careers", title: "Careers. Join the Archer Team.", line: "Drivers, military and law-enforcement veterans, and social media and marketing talent. Your next mission starts here.", photo: "Archer team in dark suits beside black vehicles", img: "5b6f121a83f2a1cb6e82e55aa98b8549.jpg", href: "/careers", cta: "SEE OPEN POSITIONS →", pos: "center 20%" },
 ];
 
 const SECURITY_DEFAULT = [
@@ -42,7 +42,7 @@ const SECURITY_DEFAULT = [
 
 const STEPS_DEFAULT = [
   { n: "01", title: "Choose your service", text: "Hourly, airport, point to point, Client Car or Concierge." },
-  { n: "02", title: "Choose your tier", text: "From a professional chauffeur to a senior protection specialist." },
+  { n: "02", title: "Choose your tier", text: "From a professional driver to a senior protection specialist." },
   { n: "03", title: "Choose your vehicle", text: "Executive Class or 1st Class. Then let us take care of the rest." },
 ];
 
@@ -102,7 +102,7 @@ export function HomeV2({ site }: { site?: SiteData | null } = {}) {
         <div className="absolute inset-x-0 bottom-0 h-[90%] bg-gradient-to-t from-black/95 via-black/70 to-transparent md:h-[60%] md:from-black/[0.88] md:via-transparent" />
         <div className="absolute inset-x-0 bottom-20 flex flex-wrap items-end justify-between gap-5 px-4 md:bottom-24 md:gap-8 md:px-14">
           <div className="flex max-w-[680px] flex-col gap-2.5 md:gap-3.5">
-            <span className={`${EYEBROW} [text-shadow:0_1px_8px_rgba(0,0,0,0.9)]`}>BLACK CAR SERVICE · CHAUFFEURS</span>
+            <span className={`${EYEBROW} [text-shadow:0_1px_8px_rgba(0,0,0,0.9)]`}>BLACK CAR SERVICE · DRIVERS</span>
             <h1 className="m-0 text-[40px] font-extrabold leading-[0.98] tracking-[-0.02em] [text-shadow:0_2px_16px_rgba(0,0,0,0.6)] md:text-[69px]" style={HEAD}>Arrive with Archer.</h1>
             <p className="m-0 mt-1 text-[20px] font-semibold leading-[1.2] md:mt-1.5 md:text-[30px]" style={HEAD}>{cur.head}</p>
             <p className="m-0 text-[16px] text-[#E6E1DA] md:text-[18px]">{cur.line}</p>
@@ -142,7 +142,7 @@ export function HomeV2({ site }: { site?: SiteData | null } = {}) {
       <section id="services" className={`${WRAP} py-14 md:py-[110px]`}>
         <span className={EYEBROW}>OUR SERVICES</span>
         <h2 className="mb-3.5 mt-3 text-[38px] leading-[1.08]" style={HEAD}>Where are we taking you?</h2>
-        <p className="m-0 max-w-[640px] text-[18px] text-[#B3ADA5]">Every service starts with the same standard: a vetted, SORA-certified chauffeur and a black car ready before you are.</p>
+        <p className="m-0 max-w-[640px] text-[18px] text-[#B3ADA5]">Every service starts with the same standard: a vetted, SORA-certified driver and a black car ready before you are.</p>
         <div className="mt-8 grid gap-5 md:mt-12 md:gap-6 [grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))]">
           {SERVICES.map((s) => (
             <Link key={s.name} href={s.href} className="flex flex-col bg-[#1E1E1E] text-[#F4F1EC]">

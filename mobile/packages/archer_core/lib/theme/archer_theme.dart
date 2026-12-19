@@ -3,14 +3,20 @@ import 'package:flutter/material.dart';
 class ArcherColors {
   ArcherColors._();
 
-  static const Color background = Color(0xFF0D0F14);
-  static const Color surface = Color(0xFF161922);
-  static const Color surfaceCard = Color(0xFF1E222D);
-  static const Color surfaceElevated = Color(0xFF262C3A);
+  static const Color background = Color(0xFF0D0D10);
+  static const Color surface = Color(0xFF16161B);
+  static const Color surfaceCard = Color(0xFF1D1D24);
+  static const Color surfaceElevated = Color(0xFF26262E);
 
-  static const Color gold = Color(0xFFC5A059);
-  static const Color goldLight = Color(0xFFE5C07B);
-  static const Color goldDark = Color(0xFF9A7B38);
+  /// Official Archer Executive Brand Accent (matching Web, Admin, and PWAs)
+  static const Color accent = Color(0xFFE87722);
+  static const Color accentLight = Color(0xFFF88938);
+  static const Color accentDark = Color(0xFFC25F14);
+
+  /// Aliases kept for backwards compatibility with existing widget/test references.
+  static const Color gold = accent;
+  static const Color goldLight = accentLight;
+  static const Color goldDark = accentDark;
 
   static const Color textPrimary = Color(0xFFF3F4F6);
   static const Color textSecondary = Color(0xFF9CA3AF);

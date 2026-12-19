@@ -4,7 +4,7 @@ import { RegisterSW } from "@/components/RegisterSW";
 
 export const metadata: Metadata = {
   title: "Archer Driver",
-  description: "Offers, assigned rides, earnings and shifts for Archer chauffeurs.",
+  description: "Offers, assigned rides, earnings and shifts for Archer drivers.",
   manifest: "/manifest.webmanifest",
   icons: { icon: "/icons/icon-192.png", apple: "/icons/apple-touch-icon.png" },
   appleWebApp: { capable: true, title: "Archer Driver", statusBarStyle: "black-translucent" },

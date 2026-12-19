@@ -8,10 +8,14 @@ use App\Models\SiteContent;
 use App\Models\SiteTier;
 use App\Models\SiteVehicle;
 use App\Support\AssistantProfileRules;
+use App\Support\CustomerAccounts;
 use App\Support\OperationalFleet;
+use App\Support\PartnerProfileRules;
 use App\Support\RideStateMachine;
 use Illuminate\Support\Arr;
 use App\Models\AssistantProfile;
+use App\Models\PartnerProfile;
+use App\Models\PartnerTeamMember;
 use App\Models\RideRequest;
 use App\Support\ApiResponse;
 use Illuminate\Http\JsonResponse;
@@ -124,6 +128,107 @@ class CustomerPortalController extends Controller
         }
 
         return $this->assistantProfiles($request);
+    }
+
+    /** GET /v1/customer/partner-profiles — FBO & Hotel partner profiles this user owns or belongs to. */
+    public function partnerProfiles(Request $request): JsonResponse
+    {
+        $email = $request->user()->email;
+
+        $profiles = PartnerProfile::with('teamMembers')
+            ->where(function ($q) use ($email): void {
+                $q->where('email', $email)
+                    ->orWhereHas('teamMembers', fn ($tm) => $tm->where('email', $email)->where('is_active', true));
+            })
+            ->orderByDesc('created_at')
+            ->get()
+            ->map(fn (PartnerProfile $p) => [
+                'reference' => $p->reference,
+                'property_type' => $p->property_type,
+                'property_name' => $p->property_name,
+                'brand' => $p->brand,
+                'address' => $p->address,
+                'city' => $p->city,
+                'phone' => $p->phone,
+                'desk_email' => $p->desk_email,
+                'desk_hours' => $p->desk_hours,
+                'airports' => $p->airports,
+                'staging_notes' => $p->staging_notes,
+                'first_name' => $p->first_name,
+                'last_name' => $p->last_name,
+                'role' => $p->role,
+                'mobile' => $p->mobile,
+                'email' => $p->email,
+                'preferred_contact' => $p->preferred_contact,
+                'house_account_approved' => (bool) $p->house_account_approved,
+                'status' => $p->status,
+                'created_at' => $p->created_at?->toIso8601String(),
+                'data' => $p->data ?? [],
+            ]);
+
+        return ApiResponse::data(['profiles' => $profiles]);
+    }
+
+    /** PUT /v1/customer/partner-profiles/{reference} — returning partner edits their FBO/Hotel profile. */
+    public function updatePartnerProfile(Request $request, string $reference): JsonResponse
+    {
+        $email = $request->user()->email;
+
+        $profile = PartnerProfile::where('reference', $reference)
+            ->where(function ($q) use ($email): void {
+                $q->where('email', $email)
+                    ->orWhereHas('teamMembers', fn ($tm) => $tm->where('email', $email)->where('is_active', true));
+            })
+            ->firstOrFail();
+
+        $data = $request->validate([
+            'first_name' => ['sometimes', 'required', 'string', 'max:100'],
+            'last_name' => ['sometimes', 'required', 'string', 'max:100'],
+            'mobile' => ['sometimes', 'required', 'string', 'max:50'],
+        ] + PartnerProfileRules::propertyFields(false) + PartnerProfileRules::sections());
+
+        $before = $profile->data ?? [];
+        $sections = Arr::only($data, PartnerProfileRules::SECTIONS);
+
+        $profile->fill(Arr::only($data, [
+            'property_type', 'property_name', 'brand', 'address', 'city', 'phone',
+            'desk_email', 'desk_hours', 'airports', 'staging_notes',
+            'first_name', 'last_name', 'role', 'mobile', 'preferred_contact',
+        ]));
+        $profile->data = array_merge($before, $sections);
+        $changed = array_keys(array_filter($sections, fn ($v, $k) => ($before[$k] ?? null) !== $v, ARRAY_FILTER_USE_BOTH));
+        $coreChanged = $profile->isDirty();
+        $profile->save();
+
+        if (array_key_exists('people', $sections)) {
+            $profile->teamMembers()->delete();
+            foreach ($sections['people'] ?? [] as $member) {
+                $user = ! empty($member['email'])
+                    ? CustomerAccounts::forBooking($member['email'], $member['name'], $member['mobile'] ?? null)
+                    : null;
+
+                PartnerTeamMember::create([
+                    'partner_profile_id' => $profile->getKey(),
+                    'user_id' => $user?->getKey(),
+                    'name' => $member['name'],
+                    'role' => $member['role'] ?? null,
+                    'mobile' => $member['mobile'] ?? null,
+                    'email' => $member['email'] ?? null,
+                    'notify' => $member['notify'] ?? 'Rides they book',
+                    'shift' => $member['shift'] ?? 'Day',
+                    'is_active' => true,
+                ]);
+            }
+        }
+
+        if ($changed || $coreChanged) {
+            AuditLog::record('partner_profile.updated_by_customer', $request->user()->getKey(), [
+                'reference' => $profile->reference,
+                'sections' => array_values(array_merge($changed, $coreChanged ? ['property'] : [])),
+            ], $profile);
+        }
+
+        return $this->partnerProfiles($request);
     }
 
     /** GET /v1/customer/rides/{id} */

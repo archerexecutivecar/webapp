@@ -38,8 +38,8 @@ const PERSON: FieldDef[] = [
   { key: "mobile", label: "Mobile", type: "tel" }, { key: "email", label: "Email (optional)", type: "email" }, { key: "home", label: "Home address", ph: "Street, town, ZIP" },
   { key: "airports", label: "Usual airports", ph: "e.g. EWR, JFK, Teterboro" }, { key: "airlines", label: "Airlines or private aviation", ph: "e.g. United, NetJets" }, { key: "companions", label: "Usually travels with", ph: "Family, colleagues, security" },
   { key: "vehicle", label: "Preferred vehicle", options: VEH }, { key: "tier", label: "Preferred tier", options: TIER },
-  { key: "prefs", label: "Preferences in the car", area: true, ph: "Temperature, drinks, music or quiet ride, newspapers, chargers, preferred routes, a favorite chauffeur…" },
-  { key: "notes", label: "Anything else the chauffeur should know (optional)", area: true, ph: "Pickup habits, building access, mobility or luggage needs…" },
+  { key: "prefs", label: "Preferences in the car", area: true, ph: "Temperature, drinks, music or quiet ride, newspapers, chargers, preferred routes, a favorite driver…" },
+  { key: "notes", label: "Anything else the driver should know (optional)", area: true, ph: "Pickup habits, building access, mobility or luggage needs…" },
 ];
 
 const small = "rounded-sm border border-white/[0.18] bg-[#121212] px-[13px] py-3 text-[15px] text-white [color-scheme:dark]";
@@ -157,12 +157,12 @@ export function AssistantsProfile() {
             <ChipRow label="Best way to reach you" list={["Text", "Call", "Email"]} value={pick.contact} onPick={(v) => setPick({ ...pick, contact: v })} />
           </Card>
 
-          <Card n="2" title="Your company" help="Where you work and how chauffeurs should arrive at the office. Personal assistants can enter the household or family office.">
+          <Card n="2" title="Your company" help="Where you work and how drivers should arrive at the office. Personal assistants can enter the household or family office.">
             <FieldGrid defs={COMPANY} values={c} onChange={(k, v) => setC({ ...c, [k]: v })} />
             <ChipRow label="You're booking for" list={["A company", "A family office or household", "One person privately"]} value={pick.bookingFor} onPick={(v) => setPick({ ...pick, bookingFor: v })} />
           </Card>
 
-          <Card n="3" title="The people you assist" help="Add everyone you book for: your executive, their family, partners or regular VIP guests. Each person gets their own saved preferences, so their chauffeur knows them before they step in." label="People you assist">
+          <Card n="3" title="The people you assist" help="Add everyone you book for: your executive, their family, partners or regular VIP guests. Each person gets their own saved preferences, so their driver knows them before they step in." label="People you assist">
             {people.map((p, i) => (
               <div key={p.id} className="flex flex-col gap-4 border border-white/10 bg-[#171717] p-5">
                 <div className="flex items-center justify-between gap-3">
@@ -173,7 +173,7 @@ export function AssistantsProfile() {
                 <ChipRow app label="Send ride updates to" list={[APP, "Me only", "Them only", "Me and them"]} value={p.notify} onPick={(v) => setPerson(p.id, (x) => ({ ...x, notify: v }))} />
                 {p.notify === APP && (
                   <div className="flex flex-col gap-2.5 border border-white/10 bg-[#121212] p-4">
-                    <span className="text-[14px] text-[#C9C3BB]">Live ride updates and chauffeur tracking in the Archer app. Download it, then sign in with the same email.</span>
+                    <span className="text-[14px] text-[#C9C3BB]">Live ride updates and driver tracking in the Archer app. Download it, then sign in with the same email.</span>
                     <div className="flex flex-wrap gap-2.5">
                       <a href="#" className="flex min-h-11 items-center gap-2.5 rounded-md bg-[#F4F1EC] px-4 py-2 text-[#121212]"><span className="flex flex-col leading-[1.1]"><span className="text-[10px]">Download on the</span><span className="text-[15px] font-semibold">App Store</span></span></a>
                       <a href="#" className="flex min-h-11 items-center gap-2.5 rounded-md bg-[#F4F1EC] px-4 py-2 text-[#121212]"><span className="flex flex-col leading-[1.1]"><span className="text-[10px]">Get it on</span><span className="text-[15px] font-semibold">Google Play</span></span></a>

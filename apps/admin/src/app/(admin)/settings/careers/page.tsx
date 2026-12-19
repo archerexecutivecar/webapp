@@ -185,7 +185,7 @@ export default function CareersTogglePage() {
             </div>
             <p style={{ margin: '8px 0 0', color: 'var(--muted)', fontSize: '0.85rem', maxWidth: 440 }}>
               {data.enabled
-                ? 'The careers page is currently live at /careers. Prospective chauffeurs, security officers, and staff can view openings and submit credentials.'
+                ? 'The careers page is currently live at /careers. Prospective drivers, security officers, and staff can view openings and submit credentials.'
                 : 'The careers page is currently offline. Visitors to /careers see a closed notice, and application submission APIs are strictly disabled.'}
             </p>
           </div>

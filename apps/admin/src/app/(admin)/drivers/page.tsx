@@ -404,7 +404,7 @@ export default function DriversPage() {
       setNewPhone('');
       await fetchDrivers();
       loadDriverDetail(res.driver.id);
-      setSuccessNotice('New chauffeur added to roster.');
+      setSuccessNotice('New driver added to roster.');
       setTimeout(() => setSuccessNotice(null), 3500);
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Failed to add driver.');
@@ -455,7 +455,7 @@ export default function DriversPage() {
                 </span>
               </div>
               <p className="text-xs text-muted-foreground mt-0.5">
-                Chauffeur qualifications, operating modes, compliance radar, and weekly earnings.
+                Driver qualifications, operating modes, compliance radar, and weekly earnings.
               </p>
             </div>
 
@@ -1239,7 +1239,7 @@ export default function DriversPage() {
       <RightDrawer
         open={isNewModalOpen}
         onClose={() => setIsNewModalOpen(false)}
-        title="Add New Chauffeur"
+        title="Add New Driver"
         width={480}
         footer={
           <div className="flex gap-2 justify-end">
@@ -1256,7 +1256,7 @@ export default function DriversPage() {
               disabled={saving}
               className="px-4 py-1.5 rounded bg-primary text-primary-foreground font-medium text-xs hover:opacity-90 disabled:opacity-50"
             >
-              {saving ? 'Adding...' : 'Add Chauffeur'}
+              {saving ? 'Adding...' : 'Add Driver'}
             </button>
           </div>
         }

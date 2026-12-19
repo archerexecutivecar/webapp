@@ -200,7 +200,7 @@ export default function DriverPortalPage() {
           <div className="driver-lead">
             <div className="avatar-chip">{profile?.name ? profile.name.slice(0, 2).toUpperCase() : 'DR'}</div>
             <div>
-              <h3>{profile?.name || 'Chauffeur'}</h3>
+              <h3>{profile?.name || 'Driver'}</h3>
               <span className="tier-tag">{profile?.tier?.name || 'Tier 1 Certified'}</span>
             </div>
           </div>
@@ -462,7 +462,7 @@ export default function DriverPortalPage() {
                     value={newStatus}
                     onChange={(e) => setNewStatus(e.target.value as AssignedRide['status'])}
                   >
-                    <option value="dispatched">Dispatched (Chauffeur Confirmed & Accepted)</option>
+                    <option value="dispatched">Dispatched (Driver Confirmed & Accepted)</option>
                     <option value="on_my_way">On my way</option>
                     <option value="at_doorstep">At your doorstep</option>
                     <option value="in_progress">In Progress (En Route / Driving)</option>

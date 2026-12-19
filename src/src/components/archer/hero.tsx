@@ -189,7 +189,7 @@ export function Hero() {
             </h1>
 
             <p className="mt-6 text-base leading-relaxed text-[#A9A499] sm:text-lg">
-              On time, in style, every time. SOAR-certified chauffeurs with military and law-enforcement backgrounds, paired with a black car fleet built for business and comfort.
+              On time, in style, every time. SOAR-certified drivers with military and law-enforcement backgrounds, paired with a black car fleet built for business and comfort.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">

@@ -19,7 +19,7 @@ export default function Page() {
           "We do not sell your personal information.",
         ] },
         { title: "Who we share it with", body: [
-          "Chauffeurs and dispatch staff who need trip details to serve you; payment, email and hosting providers acting on our instructions; and authorities where the law requires it. Service providers may only use your data to provide services to us.",
+          "Drivers and dispatch staff who need trip details to serve you; payment, email and hosting providers acting on our instructions; and authorities where the law requires it. Service providers may only use your data to provide services to us.",
         ] },
         { title: "Retention and security", body: [
           "We keep booking and financial records for as long as needed for the purposes above and as the law requires. We protect data with access controls, encrypted connections and audit logging of operational changes. No system is perfectly secure, and we cannot guarantee absolute security.",

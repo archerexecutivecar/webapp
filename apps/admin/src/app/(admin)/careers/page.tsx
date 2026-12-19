@@ -134,7 +134,7 @@ export default function AdminCareersPage() {
   const [editingJob, setEditingJob] = useState<CareerJob | null>(null);
   const [jobForm, setJobForm] = useState({
     title: '',
-    department: 'Chauffeur Operations',
+    department: 'Driver Operations',
     location: 'New York, NY',
     employment_type: 'Full-Time',
     salary_range: '',
@@ -346,7 +346,7 @@ export default function AdminCareersPage() {
     setEditingJob(null);
     setJobForm({
       title: '',
-      department: 'Chauffeur Operations',
+      department: 'Driver Operations',
       location: 'New York, NY',
       employment_type: 'Full-Time',
       salary_range: '$35 - $48 / hr',
@@ -1262,7 +1262,7 @@ export default function AdminCareersPage() {
                 onChange={(e) => setJobForm({ ...jobForm, department: e.target.value })}
                 style={{ width: '100%', background: 'var(--surface-2)', border: '1px solid var(--border)', borderRadius: 6, padding: '9px 12px', color: 'var(--text)', fontSize: '0.85rem' }}
               >
-                <option value="Chauffeur Operations">Chauffeur Operations</option>
+                <option value="Driver Operations">Driver Operations</option>
                 <option value="Influencer Marketing">Influencer Marketing</option>
                 <option value="Security Detail">Security Detail</option>
                 <option value="Dispatch & Logistics">Dispatch & Logistics</option>

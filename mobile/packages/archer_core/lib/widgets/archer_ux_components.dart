@@ -14,7 +14,7 @@ class ArcherConfirmationDialog {
     String confirmLabel = 'CONFIRM',
     String cancelLabel = 'CANCEL',
     IconData icon = Icons.warning_amber_rounded,
-    Color iconColor = const Color(0xFFE5C07B),
+    Color iconColor = const Color(0xFFF88938),
     Color confirmColor = const Color(0xFFEF4444),
     bool isDestructive = true,
   }) async {
@@ -29,7 +29,7 @@ class ArcherConfirmationDialog {
           elevation: 24,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
-            side: const BorderSide(color: Color(0x33C8A96A), width: 1.2),
+            side: const BorderSide(color: Color(0x33E87722), width: 1.2),
           ),
           insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
           child: Padding(
@@ -67,7 +67,7 @@ class ArcherConfirmationDialog {
                     fontSize: 15,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 2.0,
-                    color: Color(0xFFC8A96A),
+                    color: Color(0xFFE87722),
                     fontFamily: 'serif',
                   ),
                 ),
@@ -172,7 +172,7 @@ class ArcherToast {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
           side: BorderSide(
-            color: isError ? const Color(0x66EF4444) : const Color(0x44C8A96A),
+            color: isError ? const Color(0x66EF4444) : const Color(0x44E87722),
             width: 1,
           ),
         ),
@@ -180,7 +180,7 @@ class ArcherToast {
           children: [
             Icon(
               icon ?? (isError ? Icons.error_outline_rounded : Icons.check_circle_outline_rounded),
-              color: isError ? const Color(0xFFEF4444) : const Color(0xFFC8A96A),
+              color: isError ? const Color(0xFFEF4444) : const Color(0xFFE87722),
               size: 20,
             ),
             const SizedBox(width: 12),
@@ -200,7 +200,7 @@ class ArcherToast {
         action: actionLabel != null
             ? SnackBarAction(
                 label: actionLabel,
-                textColor: const Color(0xFFC8A96A),
+                textColor: const Color(0xFFE87722),
                 onPressed: onAction ?? () {},
               )
             : null,
@@ -239,7 +239,7 @@ class ArcherTopAppBar extends StatelessWidget implements PreferredSizeWidget {
       decoration: const BoxDecoration(
         color: Color(0xFF090B10),
         border: Border(
-          bottom: BorderSide(color: Color(0x18C8A96A), width: 1),
+          bottom: BorderSide(color: Color(0x18E87722), width: 1),
         ),
       ),
       child: SafeArea(
@@ -266,7 +266,7 @@ class ArcherTopAppBar extends StatelessWidget implements PreferredSizeWidget {
                         fontSize: 14,
                         fontWeight: FontWeight.w800,
                         letterSpacing: 2.2,
-                        color: Color(0xFFC8A96A),
+                        color: Color(0xFFE87722),
                         fontFamily: 'serif',
                       ),
                     ),
@@ -315,10 +315,10 @@ class ArcherTopAppBar extends StatelessWidget implements PreferredSizeWidget {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       color: const Color(0xFF141824),
-                      border: Border.all(color: const Color(0x55C8A96A), width: 1.2),
+                      border: Border.all(color: const Color(0x55E87722), width: 1.2),
                       boxShadow: const [
                         BoxShadow(
-                          color: Color(0x18C8A96A),
+                          color: Color(0x18E87722),
                           blurRadius: 6,
                         ),
                       ],
@@ -327,7 +327,7 @@ class ArcherTopAppBar extends StatelessWidget implements PreferredSizeWidget {
                       child: Text(
                         profileInitials.toUpperCase(),
                         style: const TextStyle(
-                          color: Color(0xFFDFBE82),
+                          color: Color(0xFFF88938),
                           fontSize: 11,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 0.5,
@@ -399,7 +399,7 @@ class ArcherTelemetryIsland extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: const Color(0xEE0B0E16),
                     borderRadius: BorderRadius.circular(18),
-                    border: Border.all(color: const Color(0x44C8A96A), width: 1),
+                    border: Border.all(color: const Color(0x44E87722), width: 1),
                     boxShadow: [
                       BoxShadow(
                         color: Colors.black.withOpacity(0.4),
@@ -435,14 +435,14 @@ class ArcherTelemetryIsland extends StatelessWidget {
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 0.8,
-                          color: Color(0xFFDFBE82),
+                          color: Color(0xFFF88938),
                         ),
                       ),
                       const SizedBox(width: 8),
                       Icon(
                         Icons.keyboard_arrow_up_rounded,
                         size: 16,
-                        color: const Color(0xFFC8A96A).withOpacity(0.8),
+                        color: const Color(0xFFE87722).withOpacity(0.8),
                       ),
                     ],
                   ),
@@ -480,7 +480,7 @@ class ArcherTelemetryIsland extends StatelessWidget {
                   ),
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
-                    color: const Color(0x66C8A96A),
+                    color: const Color(0x66E87722),
                     width: 1.2,
                   ),
                   boxShadow: [
@@ -490,7 +490,7 @@ class ArcherTelemetryIsland extends StatelessWidget {
                       offset: const Offset(0, 6),
                     ),
                     BoxShadow(
-                      color: const Color(0xFFC8A96A).withOpacity(0.16),
+                      color: const Color(0xFFE87722).withOpacity(0.16),
                       blurRadius: 12,
                       offset: const Offset(0, 2),
                     ),
@@ -508,11 +508,11 @@ class ArcherTelemetryIsland extends StatelessWidget {
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             color: const Color(0xFF222938),
-                            border: Border.all(color: const Color(0x55C8A96A), width: 1.2),
+                            border: Border.all(color: const Color(0x55E87722), width: 1.2),
                           ),
                           child: const Icon(
                             Icons.directions_car_filled_rounded,
-                            color: Color(0xFFDFBE82),
+                            color: Color(0xFFF88938),
                             size: 19,
                           ),
                         ),
@@ -555,7 +555,7 @@ class ArcherTelemetryIsland extends StatelessWidget {
                                   fontSize: 11,
                                   fontWeight: FontWeight.w800,
                                   letterSpacing: 1.2,
-                                  color: Color(0xFFDFBE82),
+                                  color: Color(0xFFF88938),
                                 ),
                               ),
                               const SizedBox(width: 6),
@@ -592,20 +592,20 @@ class ArcherTelemetryIsland extends StatelessWidget {
                       ),
                     ),
 
-                    // Call Chauffeur Button
+                    // Call Driver Button
                     if (onCall != null) ...[
                       const SizedBox(width: 8),
                       Container(
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           color: const Color(0xFF161E2E),
-                          border: Border.all(color: const Color(0x44C8A96A), width: 1),
+                          border: Border.all(color: const Color(0x44E87722), width: 1),
                         ),
                         child: IconButton(
-                          icon: const Icon(Icons.phone_in_talk_rounded, size: 16, color: Color(0xFFC8A96A)),
+                          icon: const Icon(Icons.phone_in_talk_rounded, size: 16, color: Color(0xFFE87722)),
                           constraints: const BoxConstraints(minWidth: 34, minHeight: 34),
                           padding: EdgeInsets.zero,
-                          tooltip: 'Call Assigned Chauffeur',
+                          tooltip: 'Call Assigned Driver',
                           onPressed: () {
                             HapticFeedback.lightImpact();
                             onCall!();
@@ -628,13 +628,13 @@ class ArcherTelemetryIsland extends StatelessWidget {
                           height: 26,
                           decoration: const BoxDecoration(
                             shape: BoxShape.circle,
-                            color: Color(0x22C8A96A),
+                            color: Color(0x22E87722),
                           ),
                           child: const Center(
                             child: Icon(
                               Icons.keyboard_arrow_down_rounded,
                               size: 18,
-                              color: Color(0xFFC8A96A),
+                              color: Color(0xFFE87722),
                             ),
                           ),
                         ),
@@ -645,13 +645,13 @@ class ArcherTelemetryIsland extends StatelessWidget {
                         height: 24,
                         decoration: const BoxDecoration(
                           shape: BoxShape.circle,
-                          color: Color(0x22C8A96A),
+                          color: Color(0x22E87722),
                         ),
                         child: const Center(
                           child: Icon(
                             Icons.arrow_forward_ios_rounded,
                             size: 11,
-                            color: Color(0xFFC8A96A),
+                            color: Color(0xFFE87722),
                           ),
                         ),
                       ),
@@ -676,7 +676,7 @@ class ArcherReservationCapsule extends StatelessWidget {
     super.key,
     required this.onTap,
     required this.onScheduleTap,
-    this.placeholder = 'Where may Archer chauffeur you today?',
+    this.placeholder = 'Where may Archer driver you today?',
   });
 
   @override
@@ -687,7 +687,7 @@ class ArcherReservationCapsule extends StatelessWidget {
         decoration: BoxDecoration(
           color: const Color(0xFF0F1420),
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: const Color(0x44C8A96A), width: 1.2),
+          border: Border.all(color: const Color(0x44E87722), width: 1.2),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withOpacity(0.4),
@@ -709,7 +709,7 @@ class ArcherReservationCapsule extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                   child: Row(
                     children: [
-                      const Icon(Icons.search_rounded, color: Color(0xFFC8A96A), size: 20),
+                      const Icon(Icons.search_rounded, color: Color(0xFFE87722), size: 20),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Text(
@@ -727,7 +727,7 @@ class ArcherReservationCapsule extends StatelessWidget {
                 ),
               ),
             ),
-            Container(width: 1, height: 28, color: const Color(0x22C8A96A)),
+            Container(width: 1, height: 28, color: const Color(0x22E87722)),
             // Inline Schedule Switcher
             InkWell(
               onTap: () {
@@ -739,7 +739,7 @@ class ArcherReservationCapsule extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                 child: Row(
                   children: [
-                    const Icon(Icons.calendar_month_rounded, color: Color(0xFFDFBE82), size: 16),
+                    const Icon(Icons.calendar_month_rounded, color: Color(0xFFF88938), size: 16),
                     const SizedBox(width: 6),
                     const Text(
                       'RESERVE',
@@ -747,7 +747,7 @@ class ArcherReservationCapsule extends StatelessWidget {
                         fontSize: 10,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 1.0,
-                        color: Color(0xFFDFBE82),
+                        color: Color(0xFFF88938),
                       ),
                     ),
                   ],
@@ -804,7 +804,7 @@ class ArcherMissionProgressCard extends StatelessWidget {
       case 'on_my_way':
         return 'SPECIALIST EN ROUTE • ETA 6 MIN';
       case 'at_doorstep':
-        return 'CHAUFFEUR AT DOORSTEP • VEHICLE STAGED';
+        return 'DRIVER AT DOORSTEP • VEHICLE STAGED';
       case 'in_progress':
         return 'MISSION IN PROGRESS • EN ROUTE';
       default:
@@ -825,7 +825,7 @@ class ArcherMissionProgressCard extends StatelessWidget {
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0x66C8A96A), width: 1.2),
+        border: Border.all(color: const Color(0x66E87722), width: 1.2),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.5),
@@ -833,7 +833,7 @@ class ArcherMissionProgressCard extends StatelessWidget {
             offset: const Offset(0, 6),
           ),
           BoxShadow(
-            color: const Color(0xFFC8A96A).withOpacity(0.14),
+            color: const Color(0xFFE87722).withOpacity(0.14),
             blurRadius: 16,
             spreadRadius: 1,
           ),
@@ -873,7 +873,7 @@ class ArcherMissionProgressCard extends StatelessWidget {
                             fontSize: 11,
                             fontWeight: FontWeight.w800,
                             letterSpacing: 1.6,
-                            color: Color(0xFFDFBE82),
+                            color: Color(0xFFF88938),
                           ),
                         ),
                       ],
@@ -881,7 +881,7 @@ class ArcherMissionProgressCard extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                       decoration: BoxDecoration(
-                        color: const Color(0x33C8A96A),
+                        color: const Color(0x33E87722),
                         borderRadius: BorderRadius.circular(6),
                       ),
                       child: const Text(
@@ -890,7 +890,7 @@ class ArcherMissionProgressCard extends StatelessWidget {
                           fontSize: 9,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 1.0,
-                          color: Color(0xFFDFBE82),
+                          color: Color(0xFFF88938),
                         ),
                       ),
                     ),
@@ -939,7 +939,7 @@ class ArcherMissionProgressCard extends StatelessWidget {
                               width: constraints.maxWidth * progress,
                               decoration: BoxDecoration(
                                 gradient: const LinearGradient(
-                                  colors: [Color(0xFFC8A96A), Color(0xFF10B981)],
+                                  colors: [Color(0xFFE87722), Color(0xFF10B981)],
                                 ),
                                 borderRadius: BorderRadius.circular(2),
                               ),
@@ -953,10 +953,10 @@ class ArcherMissionProgressCard extends StatelessWidget {
                                 decoration: BoxDecoration(
                                   color: const Color(0xFF0F1420),
                                   shape: BoxShape.circle,
-                                  border: Border.all(color: const Color(0xFFDFBE82), width: 1.5),
+                                  border: Border.all(color: const Color(0xFFF88938), width: 1.5),
                                   boxShadow: [
                                     BoxShadow(
-                                      color: const Color(0xFFC8A96A).withOpacity(0.4),
+                                      color: const Color(0xFFE87722).withOpacity(0.4),
                                       blurRadius: 6,
                                     ),
                                   ],
@@ -965,7 +965,7 @@ class ArcherMissionProgressCard extends StatelessWidget {
                                   child: Icon(
                                     Icons.directions_car_filled_rounded,
                                     size: 13,
-                                    color: Color(0xFFDFBE82),
+                                    color: Color(0xFFF88938),
                                   ),
                                 ),
                               ),
@@ -982,7 +982,7 @@ class ArcherMissionProgressCard extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 9.5,
                                 fontWeight: isPassed ? FontWeight.w700 : FontWeight.w500,
-                                color: isPassed ? const Color(0xFFDFBE82) : const Color(0xFF6B7280),
+                                color: isPassed ? const Color(0xFFF88938) : const Color(0xFF6B7280),
                               ),
                             );
                           }),
@@ -992,10 +992,10 @@ class ArcherMissionProgressCard extends StatelessWidget {
                   },
                 ),
                 const SizedBox(height: 16),
-                const Divider(color: Color(0x18C8A96A), height: 1),
+                const Divider(color: Color(0x18E87722), height: 1),
                 const SizedBox(height: 12),
 
-                // Chauffeur & Vehicle row
+                // Driver & Vehicle row
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -1003,7 +1003,7 @@ class ArcherMissionProgressCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          driverName ?? 'Assigned Chauffeur Specialist',
+                          driverName ?? 'Assigned Driver Specialist',
                           style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Colors.white),
                         ),
                         const SizedBox(height: 2),
@@ -1016,10 +1016,10 @@ class ArcherMissionProgressCard extends StatelessWidget {
                     if (onCall != null)
                       ElevatedButton.icon(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0x22C8A96A),
-                          foregroundColor: const Color(0xFFDFBE82),
+                          backgroundColor: const Color(0x22E87722),
+                          foregroundColor: const Color(0xFFF88938),
                           elevation: 0,
-                          side: const BorderSide(color: Color(0x55C8A96A)),
+                          side: const BorderSide(color: Color(0x55E87722)),
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                           minimumSize: Size.zero,

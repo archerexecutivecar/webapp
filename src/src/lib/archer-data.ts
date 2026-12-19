@@ -31,10 +31,10 @@ export interface Service {
 export const SERVICES: Service[] = [
   {
     id: "executive-chauffeur",
-    label: "Executive Chauffeur",
-    tag: "01 — Chauffeur",
+    label: "Executive Driver",
+    tag: "01 — Driver",
     description:
-      "Professional chauffeur-driven transportation for executives, private clients and important journeys.",
+      "Professional driver-driven transportation for executives, private clients and important journeys.",
     image: "/images/archer/svc-executive.png",
   },
   {
@@ -47,10 +47,10 @@ export const SERVICES: Service[] = [
   },
   {
     id: "hourly-chauffeur",
-    label: "Hourly Chauffeur",
+    label: "Hourly Driver",
     tag: "03 — Hourly",
     description:
-      "A dedicated chauffeur and vehicle available around your itinerary, for as long as you need.",
+      "A dedicated driver and vehicle available around your itinerary, for as long as you need.",
     image: "/images/archer/svc-hourly.png",
   },
   {
@@ -106,18 +106,18 @@ export interface ServiceMenuGroup {
 /* Grouped services — short one-line blurbs written for the menu */
 export const SERVICE_MENU_GROUPS: ServiceMenuGroup[] = [
   {
-    label: "The Chauffeur",
+    label: "The Driver",
     entries: [
       {
         id: "executive-chauffeur",
-        label: "Executive Chauffeur",
+        label: "Executive Driver",
         blurb: "Point-to-point journeys, handled end to end.",
         index: "01",
       },
       {
         id: "hourly-chauffeur",
-        label: "Hourly Chauffeur",
-        blurb: "A dedicated chauffeur around your schedule.",
+        label: "Hourly Driver",
+        blurb: "A dedicated driver around your schedule.",
         index: "03",
       },
       {
@@ -176,7 +176,7 @@ export interface ExploreLink {
 export const SERVICE_MENU_EXPLORE: ExploreLink[] = [
   { label: "The Fleet", targetId: "fleet" },
   { label: "Choose City", openCity: true },
-  { label: "Chauffeur Experience", targetId: "chauffeur" },
+  { label: "Driver Experience", targetId: "chauffeur" },
   { label: "Questions, Answered", targetId: "faq" },
 ];
 
@@ -348,37 +348,37 @@ export interface City {
 export const CITIES: City[] = [
   {
     name: "New York",
-    services: ["Executive Chauffeur", "Airport Transfers", "Hourly Service"],
+    services: ["Executive Driver", "Airport Transfers", "Hourly Service"],
     airports: ["JFK", "LGA", "EWR"],
     note: "Primary service city",
   },
   {
     name: "London",
-    services: ["Executive Chauffeur", "Airport Transfers"],
+    services: ["Executive Driver", "Airport Transfers"],
     airports: ["LHR", "LGW"],
     note: "Sample city",
   },
   {
     name: "Dubai",
-    services: ["Executive Chauffeur", "Airport Transfers", "Private Aviation"],
+    services: ["Executive Driver", "Airport Transfers", "Private Aviation"],
     airports: ["DXB", "DWC"],
     note: "Sample city",
   },
   {
     name: "Los Angeles",
-    services: ["Executive Chauffeur", "Airport Transfers", "Special Events"],
+    services: ["Executive Driver", "Airport Transfers", "Special Events"],
     airports: ["LAX", "BUR"],
     note: "Sample city",
   },
   {
     name: "Paris",
-    services: ["Executive Chauffeur", "Airport Transfers"],
+    services: ["Executive Driver", "Airport Transfers"],
     airports: ["CDG", "ORY"],
     note: "Sample city",
   },
   {
     name: "Miami",
-    services: ["Executive Chauffeur", "Airport Transfers", "Private Aviation"],
+    services: ["Executive Driver", "Airport Transfers", "Private Aviation"],
     airports: ["MIA", "OPF"],
     note: "Sample city",
   },
@@ -549,7 +549,7 @@ export const PRINCIPLES = [
   {
     title: "Vetted & Certified",
     description:
-      "Every chauffeur undergoes stringent background vetting, SOAR certification, and defensive driving qualification, with elite tiers drawing from military and law enforcement ranks.",
+      "Every driver undergoes stringent background vetting, SOAR certification, and defensive driving qualification, with elite tiers drawing from military and law enforcement ranks.",
   },
   {
     title: "Complete Discretion",
@@ -579,13 +579,13 @@ export const CHAUFFEUR_STEPS = [
     step: "02",
     title: "Prepare",
     description:
-      "Your chauffeur is briefed, your vehicle is prepared, and every detail is checked before you step outside.",
+      "Your driver is briefed, your vehicle is prepared, and every detail is checked before you step outside.",
   },
   {
     step: "03",
     title: "Arrive",
     description:
-      "Your chauffeur arrives ahead of schedule — positioned, presented, and ready when you are.",
+      "Your driver arrives ahead of schedule — positioned, presented, and ready when you are.",
   },
   {
     step: "04",
@@ -620,7 +620,7 @@ export const AVIATION_POINTS = [
   },
   {
     title: "Private aviation support",
-    description: "Chauffeur service coordinated around private aviation journeys, where supported.",
+    description: "Driver service coordinated around private aviation journeys, where supported.",
   },
 ];
 
@@ -721,11 +721,11 @@ export const HOW_IT_WORKS = [
 export const SECURITY_POINTS = [
   {
     title: "Vetted Military & Law Enforcement Drivers",
-    description: "Chauffeurs originating from law enforcement, military service, and licensed executive protection backgrounds.",
+    description: "Drivers originating from law enforcement, military service, and licensed executive protection backgrounds.",
   },
   {
     title: "Tiered Protective Mobility",
-    description: "From SOAR-certified corporate chauffeurs to armed close-protection specialists with active carry permits.",
+    description: "From SOAR-certified corporate drivers to armed close-protection specialists with active carry permits.",
   },
   {
     title: "Situational Readiness & Threat Mitigation",
@@ -768,9 +768,9 @@ export const FAQS: FaqCategory[] = [
           "Absolutely. WhatsApp is a first-class booking channel at Archer — message dispatch with your journey details and we will coordinate your ride conversationally.",
       },
       {
-        question: "Can I request an hourly chauffeur?",
+        question: "Can I request an hourly driver?",
         answer:
-          "Yes. Choose the HOURLY tab in the booking panel and set your pickup, date, time and duration. A dedicated chauffeur and vehicle stay with your itinerary.",
+          "Yes. Choose the HOURLY tab in the booking panel and set your pickup, date, time and duration. A dedicated driver and vehicle stay with your itinerary.",
       },
     ],
   },
@@ -795,7 +795,7 @@ export const FAQS: FaqCategory[] = [
       {
         question: "Can Archer support private aviation / FBO journeys?",
         answer:
-          "Yes, where supported. Archer coordinates chauffeur service around private aviation journeys. Specific access and permissions depend on the airport and operator — dispatch will confirm the details for your journey.",
+          "Yes, where supported. Archer coordinates driver service around private aviation journeys. Specific access and permissions depend on the airport and operator — dispatch will confirm the details for your journey.",
       },
     ],
   },
@@ -914,7 +914,7 @@ export interface Testimonial {
 export const TESTIMONIALS: Testimonial[] = [
   {
     quote:
-      "The chauffeur was curbside before we cleared the terminal, flight number already in hand. No calls, no coordination — the car was simply there.",
+      "The driver was curbside before we cleared the terminal, flight number already in hand. No calls, no coordination — the car was simply there.",
     name: "Sample Voice — Executive Assistant",
     role: "Financial services, monthly airport runs",
   },
@@ -932,7 +932,7 @@ export const TESTIMONIALS: Testimonial[] = [
   },
   {
     quote:
-      "Every detail was confirmed in writing before the journey — vehicle, chauffeur, route, wait time. It felt less like a booking and more like a briefing.",
+      "Every detail was confirmed in writing before the journey — vehicle, driver, route, wait time. It felt less like a booking and more like a briefing.",
     name: "Sample Voice — Private Client",
     role: "Occasions and event travel",
   },

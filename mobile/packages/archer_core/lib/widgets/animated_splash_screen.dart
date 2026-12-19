@@ -6,10 +6,10 @@ import 'package:flutter/material.dart';
 /// Visually and behaviorally identical to the Archer frontpage loader
 /// (src/src/components/ui/ArcherLoader.tsx):
 /// - Jet-black background (#0b0b0c)
-/// - Centered 112x112 mark with spinning gold arc (#c8a96a) on a subtle track
+/// - Centered 112x112 mark with spinning gold arc (#E87722) on a subtle track
 /// - Archer emblem in center with breathing luminescence (scale 0.85 -> 1.0, opacity breathing)
 /// - Serif brand wordmark typed letter-by-letter ("ARCHER") with blinking gold cursor
-/// - Fading gold/silver tagline ("EXECUTIVE SERVICES" / "CHAUFFEUR PARTNER")
+/// - Fading gold/silver tagline ("EXECUTIVE SERVICES" / "DRIVER PARTNER")
 class AnimatedSplashScreen extends StatefulWidget {
   final String title;
   final String subtitle;
@@ -219,7 +219,7 @@ class _AnimatedSplashScreenState extends State<AnimatedSplashScreen>
                               errorBuilder: (context, error, stackTrace) {
                                 return const Icon(
                                   Icons.shield_outlined,
-                                  color: Color(0xFFC8A96A),
+                                  color: Color(0xFFE87722),
                                   size: 40,
                                 );
                               },
@@ -259,7 +259,7 @@ class _AnimatedSplashScreenState extends State<AnimatedSplashScreen>
                         margin: const EdgeInsets.only(left: 4),
                         width: 2.2,
                         height: 28, // .85em
-                        color: const Color(0xFFC8A96A),
+                        color: const Color(0xFFE87722),
                       ),
                     ),
                   ],
@@ -298,7 +298,7 @@ class _AnimatedSplashScreenState extends State<AnimatedSplashScreen>
 ///   <circle className="al-arc" cx="56" cy="56" r="54" />
 /// </svg>
 /// Track stroke: rgba(200, 169, 106, 0.15), width: 1.5
-/// Arc stroke: #c8a96a, stroke-linecap: round, stroke-dasharray: 80 260 (~85 degrees sweep)
+/// Arc stroke: #E87722, stroke-linecap: round, stroke-dasharray: 80 260 (~85 degrees sweep)
 class _ArcherRingPainter extends CustomPainter {
   final double angle;
 
@@ -318,7 +318,7 @@ class _ArcherRingPainter extends CustomPainter {
 
     // Spinning gold arc
     final arcPaint = Paint()
-      ..color = const Color(0xFFC8A96A)
+      ..color = const Color(0xFFE87722)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.5
       ..strokeCap = StrokeCap.round;

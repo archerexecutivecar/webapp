@@ -40,13 +40,13 @@ class _CustomerRootNavigatorState extends State<CustomerRootNavigator> {
   final List<OnboardingSlide> _slides = const [
     OnboardingSlide(
       icon: Icons.directions_car_filled_rounded,
-      title: 'Elite Chauffeur Fleet',
+      title: 'Elite Driver Fleet',
       subtitle: 'Bespoke Travel',
       description:
           'Travel in absolute luxury with pristine Cadillac Escalades, Suburbans, and executive sedans operated by vetted security specialists.',
       highlights: [
         'Pristine Luxury Fleet',
-        'Vetted Security Chauffeurs',
+        'Vetted Security Drivers',
         'Complimentary Amenities',
       ],
     ),
@@ -55,7 +55,7 @@ class _CustomerRootNavigatorState extends State<CustomerRootNavigator> {
       title: 'Live Vehicle Telemetry',
       subtitle: 'Precision Timing',
       description:
-          'Track your assigned chauffeur in real time with high-accuracy GPS telemetry, instant arrival alerts, and flight synchronization.',
+          'Track your assigned driver in real time with high-accuracy GPS telemetry, instant arrival alerts, and flight synchronization.',
       highlights: [
         'Live GPS Tracking',
         'Flight Number Sync',
@@ -439,7 +439,7 @@ class _CustomerLoginScreenState extends State<CustomerLoginScreen> {
                       decoration: BoxDecoration(
                         color: const Color(0xFF0F121A),
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: const Color(0x22C8A96A)),
+                        border: Border.all(color: const Color(0x22E87722)),
                       ),
                       child: TextField(
                         controller: _nameController,
@@ -447,7 +447,7 @@ class _CustomerLoginScreenState extends State<CustomerLoginScreen> {
                         decoration: const InputDecoration(
                           labelText: 'Full Name',
                           labelStyle: TextStyle(color: Color(0xFF9CA3AF), fontSize: 13),
-                          prefixIcon: Icon(Icons.person_outline_rounded, color: Color(0xFFC8A96A), size: 20),
+                          prefixIcon: Icon(Icons.person_outline_rounded, color: Color(0xFFE87722), size: 20),
                           border: InputBorder.none,
                           contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                         ),
@@ -460,7 +460,7 @@ class _CustomerLoginScreenState extends State<CustomerLoginScreen> {
                     decoration: BoxDecoration(
                       color: const Color(0xFF0F121A),
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: const Color(0x22C8A96A)),
+                      border: Border.all(color: const Color(0x22E87722)),
                     ),
                     child: TextField(
                       controller: _emailController,
@@ -470,7 +470,7 @@ class _CustomerLoginScreenState extends State<CustomerLoginScreen> {
                       decoration: const InputDecoration(
                         labelText: 'Executive Account Email',
                         labelStyle: TextStyle(color: Color(0xFF9CA3AF), fontSize: 13),
-                        prefixIcon: Icon(Icons.mail_outline_rounded, color: Color(0xFFC8A96A), size: 20),
+                        prefixIcon: Icon(Icons.mail_outline_rounded, color: Color(0xFFE87722), size: 20),
                         border: InputBorder.none,
                         contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                       ),
@@ -482,7 +482,7 @@ class _CustomerLoginScreenState extends State<CustomerLoginScreen> {
                       decoration: BoxDecoration(
                         color: const Color(0xFF0F121A),
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: const Color(0x22C8A96A)),
+                        border: Border.all(color: const Color(0x22E87722)),
                       ),
                       child: TextField(
                         controller: _phoneController,
@@ -491,7 +491,7 @@ class _CustomerLoginScreenState extends State<CustomerLoginScreen> {
                         decoration: const InputDecoration(
                           labelText: 'Mobile Phone (Optional)',
                           labelStyle: TextStyle(color: Color(0xFF9CA3AF), fontSize: 13),
-                          prefixIcon: Icon(Icons.phone_outlined, color: Color(0xFFC8A96A), size: 20),
+                          prefixIcon: Icon(Icons.phone_outlined, color: Color(0xFFE87722), size: 20),
                           border: InputBorder.none,
                           contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                         ),
@@ -504,7 +504,7 @@ class _CustomerLoginScreenState extends State<CustomerLoginScreen> {
                       decoration: BoxDecoration(
                         color: const Color(0xFF0F121A),
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: const Color(0x22C8A96A)),
+                        border: Border.all(color: const Color(0x22E87722)),
                       ),
                       child: TextField(
                         controller: _passwordController,
@@ -513,7 +513,7 @@ class _CustomerLoginScreenState extends State<CustomerLoginScreen> {
                         decoration: const InputDecoration(
                           labelText: 'Password',
                           labelStyle: TextStyle(color: Color(0xFF9CA3AF), fontSize: 13),
-                          prefixIcon: Icon(Icons.lock_outline_rounded, color: Color(0xFFC8A96A), size: 20),
+                          prefixIcon: Icon(Icons.lock_outline_rounded, color: Color(0xFFE87722), size: 20),
                           border: InputBorder.none,
                           contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                         ),
@@ -525,7 +525,7 @@ class _CustomerLoginScreenState extends State<CustomerLoginScreen> {
                         decoration: BoxDecoration(
                           color: const Color(0xFF0F121A),
                           borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: const Color(0x22C8A96A)),
+                          border: Border.all(color: const Color(0x22E87722)),
                         ),
                         child: TextField(
                           controller: _confirmPasswordController,
@@ -534,7 +534,7 @@ class _CustomerLoginScreenState extends State<CustomerLoginScreen> {
                           decoration: const InputDecoration(
                             labelText: 'Confirm Password',
                             labelStyle: TextStyle(color: Color(0xFF9CA3AF), fontSize: 13),
-                            prefixIcon: Icon(Icons.lock_reset_rounded, color: Color(0xFFC8A96A), size: 20),
+                            prefixIcon: Icon(Icons.lock_reset_rounded, color: Color(0xFFE87722), size: 20),
                             border: InputBorder.none,
                             contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                           ),
@@ -546,7 +546,7 @@ class _CustomerLoginScreenState extends State<CustomerLoginScreen> {
                       decoration: BoxDecoration(
                         color: const Color(0xFF0F121A),
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: const Color(0x33C8A96A)),
+                        border: Border.all(color: const Color(0x33E87722)),
                       ),
                       child: TextField(
                         controller: _codeController,
@@ -555,7 +555,7 @@ class _CustomerLoginScreenState extends State<CustomerLoginScreen> {
                         decoration: const InputDecoration(
                           labelText: '6-Digit Verification Code',
                           labelStyle: TextStyle(color: Color(0xFF9CA3AF), fontSize: 13),
-                          prefixIcon: Icon(Icons.key_outlined, color: Color(0xFFC8A96A), size: 20),
+                          prefixIcon: Icon(Icons.key_outlined, color: Color(0xFFE87722), size: 20),
                           border: InputBorder.none,
                           contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                         ),
@@ -567,14 +567,14 @@ class _CustomerLoginScreenState extends State<CustomerLoginScreen> {
                     height: 50,
                     decoration: BoxDecoration(
                       gradient: const LinearGradient(
-                        colors: [Color(0xFFDFBE82), Color(0xFFC8A96A), Color(0xFF9E7D3B)],
+                        colors: [Color(0xFFF88938), Color(0xFFE87722), Color(0xFFC25F14)],
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                       ),
                       borderRadius: BorderRadius.circular(12),
                       boxShadow: [
                         BoxShadow(
-                          color: const Color(0xFFC8A96A).withOpacity(0.25),
+                          color: const Color(0xFFE87722).withOpacity(0.25),
                           blurRadius: 16,
                           offset: const Offset(0, 4),
                         ),
@@ -631,7 +631,7 @@ class _CustomerLoginScreenState extends State<CustomerLoginScreen> {
                             ? 'Switch to one-time email passcode'
                             : 'Sign in with password',
                         style: const TextStyle(
-                          color: Color(0xFFC8A96A),
+                          color: Color(0xFFE87722),
                           fontSize: 12,
                           letterSpacing: 0.5,
                         ),
@@ -1182,7 +1182,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
             : 'Tier 1 Client Portal';
         break;
       case 1:
-        title = 'Reserve Chauffeur';
+        title = 'Reserve Driver';
         subtitle = 'Bespoke Executive Fleet';
         break;
       case 2:
@@ -1207,7 +1207,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
       subtitle: subtitle,
       customLeading: _tabIndex == 4
           ? IconButton(
-              icon: const Icon(Icons.arrow_back_ios_new_rounded, color: Color(0xFFC8A96A), size: 18),
+              icon: const Icon(Icons.arrow_back_ios_new_rounded, color: Color(0xFFE87722), size: 18),
               tooltip: 'Return to Dashboard',
               onPressed: () {
                 HapticFeedback.lightImpact();
@@ -1233,11 +1233,11 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
           margin: const EdgeInsets.symmetric(vertical: 4),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: const Color(0x33C8A96A)),
+            border: Border.all(color: const Color(0x33E87722)),
             color: const Color(0xFF11141E),
           ),
           child: IconButton(
-            icon: const Icon(Icons.phone_in_talk_rounded, color: Color(0xFFC8A96A), size: 16),
+            icon: const Icon(Icons.phone_in_talk_rounded, color: Color(0xFFE87722), size: 16),
             constraints: const BoxConstraints(minWidth: 34, minHeight: 34),
             padding: EdgeInsets.zero,
             tooltip: 'Priority Concierge Line',
@@ -1247,7 +1247,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
         if (_tabIndex == 3) ...[
           const SizedBox(width: 4),
           IconButton(
-            icon: const Icon(Icons.refresh_rounded, size: 19, color: Color(0xFFC8A96A)),
+            icon: const Icon(Icons.refresh_rounded, size: 19, color: Color(0xFFE87722)),
             constraints: const BoxConstraints(minWidth: 34, minHeight: 34),
             padding: EdgeInsets.zero,
             tooltip: 'Refresh Reservations',
@@ -1321,7 +1321,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                   statusText: activeMission.status == 'on_my_way'
                       ? 'Specialist En Route'
                       : (activeMission.status == 'at_doorstep'
-                          ? 'Chauffeur At Doorstep'
+                          ? 'Driver At Doorstep'
                           : (activeMission.status == 'in_progress'
                               ? 'Mission In Progress'
                               : 'Mission Confirmed')),
@@ -1382,7 +1382,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
               color: const Color(0xF20B0E16), // Deep frosted obsidian
               borderRadius: BorderRadius.circular(32),
               border: Border.all(
-                color: const Color(0x38C8A96A), // Fine champagne gold hairline
+                color: const Color(0x38E87722), // Fine champagne gold hairline
                 width: 1.2,
               ),
               boxShadow: [
@@ -1393,7 +1393,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                   spreadRadius: 2,
                 ),
                 BoxShadow(
-                  color: const Color(0xFFC8A96A).withOpacity(0.12),
+                  color: const Color(0xFFE87722).withOpacity(0.12),
                   blurRadius: 20,
                   offset: const Offset(0, 2),
                 ),
@@ -1422,10 +1422,10 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                       curve: Curves.easeOutCubic,
                       padding: const EdgeInsets.symmetric(vertical: 6),
                       decoration: BoxDecoration(
-                        color: isSelected ? const Color(0x24C8A96A) : Colors.transparent,
+                        color: isSelected ? const Color(0x24E87722) : Colors.transparent,
                         borderRadius: BorderRadius.circular(24),
                         border: isSelected
-                            ? Border.all(color: const Color(0x48C8A96A), width: 1.0)
+                            ? Border.all(color: const Color(0x48E87722), width: 1.0)
                             : Border.all(color: Colors.transparent),
                       ),
                       child: Column(
@@ -1438,7 +1438,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                               Icon(
                                 isSelected ? item.activeIcon : item.icon,
                                 size: isSelected ? 20 : 19,
-                                color: isSelected ? const Color(0xFFDFBE82) : const Color(0xFF7E8698),
+                                color: isSelected ? const Color(0xFFF88938) : const Color(0xFF7E8698),
                               ),
                               if (item.badgeCount != null && item.badgeCount! > 0)
                                 Positioned(
@@ -1447,7 +1447,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                                   child: Container(
                                     padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
                                     decoration: BoxDecoration(
-                                      color: const Color(0xFFC8A96A),
+                                      color: const Color(0xFFE87722),
                                       borderRadius: BorderRadius.circular(6),
                                     ),
                                     constraints: const BoxConstraints(minWidth: 12, minHeight: 12),
@@ -1472,7 +1472,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                               fontSize: 9.5,
                               fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
                               letterSpacing: 0.5,
-                              color: isSelected ? const Color(0xFFDFBE82) : const Color(0xFF7E8698),
+                              color: isSelected ? const Color(0xFFF88938) : const Color(0xFF7E8698),
                             ),
                           ),
                         ],
@@ -1511,7 +1511,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
           decoration: BoxDecoration(
             color: const Color(0xFF101420),
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: const Color(0x33C8A96A), width: 1),
+            border: Border.all(color: const Color(0x33E87722), width: 1),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -1522,9 +1522,9 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: const Color(0xFF192030),
-                  border: Border.all(color: const Color(0x44C8A96A)),
+                  border: Border.all(color: const Color(0x44E87722)),
                 ),
-                child: Icon(icon, size: 16, color: const Color(0xFFDFBE82)),
+                child: Icon(icon, size: 16, color: const Color(0xFFF88938)),
               ),
               const SizedBox(width: 10),
               Column(
@@ -1564,7 +1564,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
 
     return RefreshIndicator(
       onRefresh: _loadAllData,
-      color: const Color(0xFFC8A96A),
+      color: const Color(0xFFE87722),
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 24, 20, 180),
         children: [
@@ -1578,7 +1578,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                   fontSize: 15,
                   fontStyle: FontStyle.italic,
                   letterSpacing: 1.2,
-                  color: Color(0xFFC8A96A),
+                  color: Color(0xFFE87722),
                   fontFamily: 'serif',
                 ),
               ),
@@ -1600,8 +1600,8 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                     padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(4),
-                      border: Border.all(color: const Color(0x44C8A96A)),
-                      color: const Color(0x18C8A96A),
+                      border: Border.all(color: const Color(0x44E87722)),
+                      color: const Color(0x18E87722),
                     ),
                     child: const Text(
                       'VIP',
@@ -1609,7 +1609,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                         fontSize: 9,
                         fontWeight: FontWeight.bold,
                         letterSpacing: 1.0,
-                        color: Color(0xFFDFBE82),
+                        color: Color(0xFFF88938),
                       ),
                     ),
                   ),
@@ -1631,10 +1631,10 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
               decoration: BoxDecoration(
                 color: const Color(0xFF0F121A),
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: const Color(0x44C8A96A), width: 1.2),
+                border: Border.all(color: const Color(0x44E87722), width: 1.2),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xFFC8A96A).withOpacity(0.08),
+                    color: const Color(0xFFE87722).withOpacity(0.08),
                     blurRadius: 20,
                     offset: const Offset(0, 4),
                   ),
@@ -1652,7 +1652,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                             width: 8,
                             height: 8,
                             decoration: const BoxDecoration(
-                              color: Color(0xFFC8A96A),
+                              color: Color(0xFFE87722),
                               shape: BoxShape.circle,
                             ),
                           ),
@@ -1663,7 +1663,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                               fontSize: 10,
                               fontWeight: FontWeight.w700,
                               letterSpacing: 1.8,
-                              color: Color(0xFFC8A96A),
+                              color: Color(0xFFE87722),
                             ),
                           ),
                         ],
@@ -1671,9 +1671,9 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
                         decoration: BoxDecoration(
-                          color: const Color(0x22C8A96A),
+                          color: const Color(0x22E87722),
                           borderRadius: BorderRadius.circular(6),
-                          border: Border.all(color: const Color(0x44C8A96A)),
+                          border: Border.all(color: const Color(0x44E87722)),
                         ),
                         child: Text(
                           _nextRide!.formattedStatus.toUpperCase(),
@@ -1681,7 +1681,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                             fontSize: 10,
                             fontWeight: FontWeight.w700,
                             letterSpacing: 0.8,
-                            color: Color(0xFFDFBE82),
+                            color: Color(0xFFF88938),
                           ),
                         ),
                       ),
@@ -1699,13 +1699,13 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                             height: 10,
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
-                              border: Border.all(color: const Color(0xFFC8A96A), width: 2),
+                              border: Border.all(color: const Color(0xFFE87722), width: 2),
                             ),
                           ),
                           Container(
                             width: 1.5,
                             height: 28,
-                            color: const Color(0x33C8A96A),
+                            color: const Color(0x33E87722),
                           ),
                           const Icon(Icons.location_on, color: Color(0xFFEF4444), size: 14),
                         ],
@@ -1742,7 +1742,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                     ],
                   ),
                   const SizedBox(height: 14),
-                  const Divider(color: Color(0x18C8A96A), height: 1),
+                  const Divider(color: Color(0x18E87722), height: 1),
                   const SizedBox(height: 12),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -1750,7 +1750,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                       Text(
                         _nextRide!.driverName != null
                             ? 'Specialist: ${_nextRide!.driverName}'
-                            : 'Chauffeur: Assigned by Dispatch',
+                            : 'Driver: Assigned by Dispatch',
                         style: const TextStyle(fontSize: 12, color: Color(0xFF9CA3AF)),
                       ),
                       GestureDetector(
@@ -1760,14 +1760,14 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                             Text(
                               'Telemetry Details',
                               style: TextStyle(
-                                color: Color(0xFFC8A96A),
+                                color: Color(0xFFE87722),
                                 fontSize: 11,
                                 fontWeight: FontWeight.w600,
                                 letterSpacing: 0.5,
                               ),
                             ),
                             SizedBox(width: 4),
-                            Icon(Icons.arrow_forward_rounded, color: Color(0xFFC8A96A), size: 12),
+                            Icon(Icons.arrow_forward_rounded, color: Color(0xFFE87722), size: 12),
                           ],
                         ),
                       ),
@@ -1839,7 +1839,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 2.2,
-                  color: Color(0xFFC8A96A),
+                  color: Color(0xFFE87722),
                 ),
               ),
               GestureDetector(
@@ -1904,14 +1904,14 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                 end: Alignment.bottomRight,
               ),
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0x33C8A96A)),
+              border: Border.all(color: const Color(0x33E87722)),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Row(
                   children: [
-                    Icon(Icons.verified_rounded, color: Color(0xFFC8A96A), size: 18),
+                    Icon(Icons.verified_rounded, color: Color(0xFFE87722), size: 18),
                     SizedBox(width: 8),
                     Text(
                       'THE ARCHER STANDARD OF EXCELLENCE',
@@ -1919,14 +1919,14 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                         fontSize: 10,
                         fontWeight: FontWeight.bold,
                         letterSpacing: 2.0,
-                        color: Color(0xFFC8A96A),
+                        color: Color(0xFFE87722),
                       ),
                     ),
                   ],
                 ),
                 const SizedBox(height: 10),
                 const Text(
-                  'Every Archer vehicle undergoes strict 40-point daily sanitation and telemetry checks. Chauffeurs are vetted protection specialists with defensive driving certifications.',
+                  'Every Archer vehicle undergoes strict 40-point daily sanitation and telemetry checks. Drivers are vetted protection specialists with defensive driving certifications.',
                   style: TextStyle(fontSize: 12, height: 1.5, color: Color(0xFF9CA3AF)),
                 ),
                 const SizedBox(height: 16),
@@ -1934,7 +1934,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                   height: 44,
                   decoration: BoxDecoration(
                     gradient: const LinearGradient(
-                      colors: [Color(0xFFDFBE82), Color(0xFFC8A96A), Color(0xFF9E7D3B)],
+                      colors: [Color(0xFFF88938), Color(0xFFE87722), Color(0xFFC25F14)],
                     ),
                     borderRadius: BorderRadius.circular(10),
                   ),
@@ -1946,7 +1946,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                     ),
                     onPressed: () => setState(() => _tabIndex = 1),
                     child: const Text(
-                      'COMMISSION CHAUFFEUR',
+                      'COMMISSION DRIVER',
                       style: TextStyle(
                         color: Colors.black,
                         fontWeight: FontWeight.w700,
@@ -1982,7 +1982,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
         decoration: BoxDecoration(
           color: const Color(0xFF0F121A),
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: const Color(0x22C8A96A)),
+          border: Border.all(color: const Color(0x22E87722)),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -1992,10 +1992,10 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
               width: 36,
               height: 36,
               decoration: BoxDecoration(
-                color: const Color(0x18C8A96A),
+                color: const Color(0x18E87722),
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: Icon(icon, color: const Color(0xFFC8A96A), size: 20),
+              child: Icon(icon, color: const Color(0xFFE87722), size: 20),
             ),
             const SizedBox(height: 12),
             Text(
@@ -2046,7 +2046,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
             fontSize: 11,
             letterSpacing: 2.2,
             fontWeight: FontWeight.bold,
-            color: Color(0xFFC8A96A),
+            color: Color(0xFFE87722),
           ),
         ),
         const SizedBox(height: 6),
@@ -2059,7 +2059,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
         // Section 1: Service Type
         const Text(
           'SERVICE TYPE',
-          style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.2, color: Color(0xFFC8A96A)),
+          style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.2, color: Color(0xFFE87722)),
         ),
         const SizedBox(height: 10),
         Wrap(
@@ -2082,7 +2082,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
         // Section 2: Route & Stops
         const Text(
           'TRIP ITINERARY & ROUTE',
-          style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.2, color: Color(0xFFC8A96A)),
+          style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.2, color: Color(0xFFE87722)),
         ),
         const SizedBox(height: 10),
 
@@ -2092,7 +2092,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
           label: 'Pickup Address',
           hint: 'Street, city or airport',
           icon: Icons.trip_origin_rounded,
-          iconColor: const Color(0xFFC8A96A),
+          iconColor: const Color(0xFFE87722),
           googleMapsKey: _googleMapsKey,
           countries: _googleMapsCountries,
         ),
@@ -2120,8 +2120,8 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                 label: 'Stop ${idx + 1}',
                 hint: 'Street, city or venue',
                 icon: Icons.add_location_alt_rounded,
-                iconColor: const Color(0xFFDFBE82),
-                borderColor: const Color(0x33DFBE82),
+                iconColor: const Color(0xFFF88938),
+                borderColor: const Color(0x33F88938),
                 googleMapsKey: _googleMapsKey,
                 countries: _googleMapsCountries,
                 onRemove: () {
@@ -2140,7 +2140,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
           alignment: Alignment.centerLeft,
           child: OutlinedButton.icon(
             style: OutlinedButton.styleFrom(
-              side: const BorderSide(color: Color(0x44C8A96A), style: BorderStyle.solid),
+              side: const BorderSide(color: Color(0x44E87722), style: BorderStyle.solid),
               foregroundColor: const Color(0xFFE87722),
               backgroundColor: const Color(0x0DE87722),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
@@ -2169,7 +2169,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
         // Section 3: Date, Time & Hours
         const Text(
           'DATE & SCHEDULE',
-          style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.2, color: Color(0xFFC8A96A)),
+          style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.2, color: Color(0xFFE87722)),
         ),
         const SizedBox(height: 10),
         Row(
@@ -2188,7 +2188,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                       return Theme(
                         data: ThemeData.dark().copyWith(
                           colorScheme: const ColorScheme.dark(
-                            primary: Color(0xFFC8A96A),
+                            primary: Color(0xFFE87722),
                             onPrimary: Colors.black,
                             surface: Color(0xFF141824),
                             onSurface: Colors.white,
@@ -2215,11 +2215,11 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                   decoration: BoxDecoration(
                     color: const Color(0xFF0F121A),
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0x22C8A96A)),
+                    border: Border.all(color: const Color(0x22E87722)),
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.calendar_today_rounded, size: 16, color: Color(0xFFC8A96A)),
+                      const Icon(Icons.calendar_today_rounded, size: 16, color: Color(0xFFE87722)),
                       const SizedBox(width: 10),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -2251,7 +2251,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                       return Theme(
                         data: ThemeData.dark().copyWith(
                           colorScheme: const ColorScheme.dark(
-                            primary: Color(0xFFC8A96A),
+                            primary: Color(0xFFE87722),
                             onPrimary: Colors.black,
                             surface: Color(0xFF141824),
                             onSurface: Colors.white,
@@ -2278,11 +2278,11 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                   decoration: BoxDecoration(
                     color: const Color(0xFF0F121A),
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0x22C8A96A)),
+                    border: Border.all(color: const Color(0x22E87722)),
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.access_time_rounded, size: 16, color: Color(0xFFC8A96A)),
+                      const Icon(Icons.access_time_rounded, size: 16, color: Color(0xFFE87722)),
                       const SizedBox(width: 10),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -2318,10 +2318,10 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
               return ChoiceChip(
                 label: Text('$h hrs', style: TextStyle(fontSize: 12, fontWeight: sel ? FontWeight.bold : FontWeight.normal)),
                 selected: sel,
-                selectedColor: const Color(0x33C8A96A),
+                selectedColor: const Color(0x33E87722),
                 backgroundColor: const Color(0xFF0F121A),
-                side: BorderSide(color: sel ? const Color(0xFFC8A96A) : const Color(0x22C8A96A)),
-                labelStyle: TextStyle(color: sel ? const Color(0xFFDFBE82) : const Color(0xFF9CA3AF)),
+                side: BorderSide(color: sel ? const Color(0xFFE87722) : const Color(0x22E87722)),
+                labelStyle: TextStyle(color: sel ? const Color(0xFFF88938) : const Color(0xFF9CA3AF)),
                 onSelected: (val) {
                   if (val) setState(() => _selectedHours = h);
                 },
@@ -2334,7 +2334,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
         // Section 4: Passengers & Bags Counters
         const Text(
           'PASSENGERS & LUGGAGE',
-          style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.2, color: Color(0xFFC8A96A)),
+          style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.2, color: Color(0xFFE87722)),
         ),
         const SizedBox(height: 10),
         Row(
@@ -2346,7 +2346,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                 decoration: BoxDecoration(
                   color: const Color(0xFF0F121A),
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: const Color(0x22C8A96A)),
+                  border: Border.all(color: const Color(0x22E87722)),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -2357,7 +2357,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         IconButton(
-                          icon: const Icon(Icons.remove_circle_outline_rounded, size: 20, color: Color(0xFFC8A96A)),
+                          icon: const Icon(Icons.remove_circle_outline_rounded, size: 20, color: Color(0xFFE87722)),
                           constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
                           padding: EdgeInsets.zero,
                           onPressed: _passengers > 1 ? () => setState(() => _passengers--) : null,
@@ -2367,7 +2367,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                           style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
                         ),
                         IconButton(
-                          icon: const Icon(Icons.add_circle_outline_rounded, size: 20, color: Color(0xFFC8A96A)),
+                          icon: const Icon(Icons.add_circle_outline_rounded, size: 20, color: Color(0xFFE87722)),
                           constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
                           padding: EdgeInsets.zero,
                           onPressed: _passengers < 60 ? () => setState(() => _passengers++) : null,
@@ -2387,7 +2387,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                 decoration: BoxDecoration(
                   color: const Color(0xFF0F121A),
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: const Color(0x22C8A96A)),
+                  border: Border.all(color: const Color(0x22E87722)),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -2398,7 +2398,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         IconButton(
-                          icon: const Icon(Icons.remove_circle_outline_rounded, size: 20, color: Color(0xFFC8A96A)),
+                          icon: const Icon(Icons.remove_circle_outline_rounded, size: 20, color: Color(0xFFE87722)),
                           constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
                           padding: EdgeInsets.zero,
                           onPressed: _bags > 0 ? () => setState(() => _bags--) : null,
@@ -2408,7 +2408,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                           style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
                         ),
                         IconButton(
-                          icon: const Icon(Icons.add_circle_outline_rounded, size: 20, color: Color(0xFFC8A96A)),
+                          icon: const Icon(Icons.add_circle_outline_rounded, size: 20, color: Color(0xFFE87722)),
                           constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
                           padding: EdgeInsets.zero,
                           onPressed: _bags < 60 ? () => setState(() => _bags++) : null,
@@ -2430,18 +2430,18 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
             decoration: BoxDecoration(
               color: const Color(0xFF0F121A),
               borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: const Color(0x22C8A96A)),
+              border: Border.all(color: const Color(0x22E87722)),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Row(
                   children: [
-                    Icon(Icons.flight_takeoff_rounded, color: Color(0xFFC8A96A), size: 16),
+                    Icon(Icons.flight_takeoff_rounded, color: Color(0xFFE87722), size: 16),
                     SizedBox(width: 8),
                     Text(
                       'FLIGHT TELEMETRY TRACKING',
-                      style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, letterSpacing: 1.5, color: Color(0xFFC8A96A)),
+                      style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, letterSpacing: 1.5, color: Color(0xFFE87722)),
                     ),
                   ],
                 ),
@@ -2454,7 +2454,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                     labelStyle: TextStyle(color: Color(0xFF9CA3AF), fontSize: 12),
                     hintText: 'e.g. UA 1234, DL 402',
                     hintStyle: TextStyle(color: Color(0xFF4B5563), fontSize: 11),
-                    border: UnderlineInputBorder(borderSide: BorderSide(color: Color(0x33C8A96A))),
+                    border: UnderlineInputBorder(borderSide: BorderSide(color: Color(0x33E87722))),
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -2466,7 +2466,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                     labelStyle: TextStyle(color: Color(0xFF9CA3AF), fontSize: 12),
                     hintText: 'e.g. Terminal C, Signature FBO',
                     hintStyle: TextStyle(color: Color(0xFF4B5563), fontSize: 11),
-                    border: UnderlineInputBorder(borderSide: BorderSide(color: Color(0x33C8A96A))),
+                    border: UnderlineInputBorder(borderSide: BorderSide(color: Color(0x33E87722))),
                   ),
                 ),
               ],
@@ -2481,18 +2481,18 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
             decoration: BoxDecoration(
               color: const Color(0xFF0F121A),
               borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: const Color(0x22C8A96A)),
+              border: Border.all(color: const Color(0x22E87722)),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Row(
                   children: [
-                    Icon(Icons.directions_car_rounded, color: Color(0xFFC8A96A), size: 16),
+                    Icon(Icons.directions_car_rounded, color: Color(0xFFE87722), size: 16),
                     SizedBox(width: 8),
                     Text(
                       'CLIENT VEHICLE DETAILS',
-                      style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, letterSpacing: 1.5, color: Color(0xFFC8A96A)),
+                      style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, letterSpacing: 1.5, color: Color(0xFFE87722)),
                     ),
                   ],
                 ),
@@ -2505,12 +2505,12 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                     labelStyle: TextStyle(color: Color(0xFF9CA3AF), fontSize: 12),
                     hintText: 'e.g. 2025 Cadillac Escalade ESV',
                     hintStyle: TextStyle(color: Color(0xFF4B5563), fontSize: 11),
-                    border: UnderlineInputBorder(borderSide: BorderSide(color: Color(0x33C8A96A))),
+                    border: UnderlineInputBorder(borderSide: BorderSide(color: Color(0x33E87722))),
                   ),
                 ),
                 const SizedBox(height: 8),
                 const Text(
-                  'Client Car is billed round trip: your chauffeur safely returns your car to your departure address.',
+                  'Client Car is billed round trip: your driver safely returns your car to your departure address.',
                   style: TextStyle(fontSize: 11, color: Color(0xFF6B7280), height: 1.3),
                 ),
               ],
@@ -2522,7 +2522,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
         // Section 6: Tier of Service
         const Text(
           'TIER OF SERVICE',
-          style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.2, color: Color(0xFFC8A96A)),
+          style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.2, color: Color(0xFFE87722)),
         ),
         const SizedBox(height: 10),
         Row(
@@ -2552,7 +2552,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                           color: isSelected ? const Color(0xFFE87722) : const Color(0xFF0F121A),
                           borderRadius: BorderRadius.circular(10),
                           border: Border.all(
-                            color: isSelected ? const Color(0xFFE87722) : const Color(0x33C8A96A),
+                            color: isSelected ? const Color(0xFFE87722) : const Color(0x33E87722),
                           ),
                         ),
                         child: Text(
@@ -2577,7 +2577,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
         if (!isClient && !isSecurity) ...[
           const Text(
             'VEHICLE FLEET',
-            style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.2, color: Color(0xFFC8A96A)),
+            style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.2, color: Color(0xFFE87722)),
           ),
           const SizedBox(height: 6),
           const Text(
@@ -2592,7 +2592,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
         // Section 8: Add-on Security Protocol
         Text(
           isSecurity ? 'NUMBER OF GUARDS' : 'ADD-ON SECURITY',
-          style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.2, color: Color(0xFFC8A96A)),
+          style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.2, color: Color(0xFFE87722)),
         ),
         const SizedBox(height: 10),
         Wrap(
@@ -2608,7 +2608,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
               selected: sel,
               selectedColor: const Color(0xFFE87722),
               backgroundColor: const Color(0xFF0F121A),
-              side: BorderSide(color: sel ? const Color(0xFFE87722) : const Color(0x33C8A96A)),
+              side: BorderSide(color: sel ? const Color(0xFFE87722) : const Color(0x33E87722)),
               labelStyle: TextStyle(color: sel ? Colors.white : const Color(0xFF9CA3AF)),
               onSelected: (val) {
                 if (val) setState(() => _selectedGuards = g);
@@ -2621,14 +2621,14 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
         // Section 9: Special Requests (Optional)
         const Text(
           'SPECIAL REQUESTS (OPTIONAL)',
-          style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.2, color: Color(0xFFC8A96A)),
+          style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.2, color: Color(0xFFE87722)),
         ),
         const SizedBox(height: 8),
         Container(
           decoration: BoxDecoration(
             color: const Color(0xFF0F121A),
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: const Color(0x22C8A96A)),
+            border: Border.all(color: const Color(0x22E87722)),
           ),
           child: TextField(
             controller: _specialRequestsController,
@@ -2649,12 +2649,12 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
           height: 50,
           decoration: BoxDecoration(
             gradient: const LinearGradient(
-              colors: [Color(0xFFDFBE82), Color(0xFFC8A96A), Color(0xFF9E7D3B)],
+              colors: [Color(0xFFF88938), Color(0xFFE87722), Color(0xFFC25F14)],
             ),
             borderRadius: BorderRadius.circular(12),
             boxShadow: [
               BoxShadow(
-                color: const Color(0xFFC8A96A).withOpacity(0.2),
+                color: const Color(0xFFE87722).withOpacity(0.2),
                 blurRadius: 16,
                 offset: const Offset(0, 4),
               ),
@@ -2693,7 +2693,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
             decoration: BoxDecoration(
               color: const Color(0xFF0F121A),
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFFC8A96A), width: 1.2),
+              border: Border.all(color: const Color(0xFFE87722), width: 1.2),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -2707,7 +2707,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                         fontSize: 10,
                         letterSpacing: 1.8,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFFC8A96A),
+                        color: Color(0xFFE87722),
                       ),
                     ),
                     Icon(Icons.verified_rounded, color: Color(0xFF10B981), size: 18),
@@ -2720,7 +2720,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                     fontSize: 34,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 0.5,
-                    color: Color(0xFFDFBE82),
+                    color: Color(0xFFF88938),
                     fontFamily: 'serif',
                   ),
                 ),
@@ -2751,11 +2751,11 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                       ),
                     );
                   })),
-                  const Divider(color: Color(0x18C8A96A), height: 16),
+                  const Divider(color: Color(0x18E87722), height: 16),
                 ],
 
                 const Text(
-                  'Estimate only. Dispatch confirms the final price. All-inclusive: Chauffeur meet & greet, telemetry tracking, fuel, toll surcharges, and gratuity.',
+                  'Estimate only. Dispatch confirms the final price. All-inclusive: Driver meet & greet, telemetry tracking, fuel, toll surcharges, and gratuity.',
                   style: TextStyle(fontSize: 11, height: 1.4, color: Color(0xFF6B7280)),
                 ),
                 const SizedBox(height: 20),
@@ -2805,7 +2805,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                     height: 48,
                     decoration: BoxDecoration(
                       gradient: const LinearGradient(
-                        colors: [Color(0xFFDFBE82), Color(0xFFC8A96A), Color(0xFF9E7D3B)],
+                        colors: [Color(0xFFF88938), Color(0xFFE87722), Color(0xFFC25F14)],
                       ),
                       borderRadius: BorderRadius.circular(12),
                     ),
@@ -2819,7 +2819,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                           ? const SizedBox(height: 18, width: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.black))
                           : const Icon(Icons.lock_outline_rounded, color: Colors.black, size: 16),
                       label: Text(
-                        _submittingBooking ? 'DISPATCHING MISSION...' : 'REQUEST MY RIDE / CONFIRM CHAUFFEUR',
+                        _submittingBooking ? 'DISPATCHING MISSION...' : 'REQUEST MY RIDE / CONFIRM DRIVER',
                         style: const TextStyle(color: Colors.black, fontWeight: FontWeight.w700, fontSize: 12, letterSpacing: 0.8),
                       ),
                       onPressed: _submittingBooking ? null : _submitBooking,
@@ -2847,7 +2847,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
           color: selected ? const Color(0xFFE87722) : const Color(0xFF0F121A),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: selected ? const Color(0xFFE87722) : const Color(0x33C8A96A),
+            color: selected ? const Color(0xFFE87722) : const Color(0x33E87722),
             width: selected ? 1.4 : 1.0,
           ),
         ),
@@ -2886,7 +2886,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
           decoration: BoxDecoration(
             color: const Color(0xFF0F121A),
             borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: const Color(0x22C8A96A)),
+            border: Border.all(color: const Color(0x22E87722)),
           ),
           child: const Text(
             'Loading live fleet & rates from Archer Operations…',
@@ -2906,7 +2906,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
       final header = (list.first.classLabel.isNotEmpty ? list.first.classLabel : clsKey).toUpperCase();
       widgets.add(Text(
         header,
-        style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, letterSpacing: 1.5, color: Color(0xFFDFBE82)),
+        style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, letterSpacing: 1.5, color: Color(0xFFF88938)),
       ));
       widgets.add(const SizedBox(height: 8));
       widgets.add(Row(
@@ -2962,7 +2962,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
           color: isSelected ? const Color(0xFFE87722) : const Color(0xFF0F121A),
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
-            color: isSelected ? const Color(0xFFE87722) : const Color(0x22C8A96A),
+            color: isSelected ? const Color(0xFFE87722) : const Color(0x22E87722),
             width: isSelected ? 1.5 : 1,
           ),
         ),
@@ -2976,7 +2976,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
               style: TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.bold,
-                color: isSelected ? Colors.white : const Color(0xFFDFBE82),
+                color: isSelected ? Colors.white : const Color(0xFFF88938),
               ),
             ),
             const SizedBox(height: 2),
@@ -3016,7 +3016,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
             fontSize: 11,
             letterSpacing: 2.2,
             fontWeight: FontWeight.bold,
-            color: Color(0xFFC8A96A),
+            color: Color(0xFFE87722),
           ),
         ),
         const SizedBox(height: 6),
@@ -3059,14 +3059,14 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
           decoration: BoxDecoration(
             color: const Color(0xFF0F121A),
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: const Color(0x44C8A96A)),
+            border: Border.all(color: const Color(0x44E87722)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Row(
                 children: [
-                  Icon(Icons.phone_in_talk_rounded, color: Color(0xFFC8A96A), size: 18),
+                  Icon(Icons.phone_in_talk_rounded, color: Color(0xFFE87722), size: 18),
                   SizedBox(width: 8),
                   Text(
                     'PRIORITY SECURITY OPERATIONS',
@@ -3074,7 +3074,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                       fontSize: 10,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 2.0,
-                      color: Color(0xFFC8A96A),
+                      color: Color(0xFFE87722),
                     ),
                   ),
                 ],
@@ -3089,7 +3089,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                 height: 46,
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [Color(0xFFDFBE82), Color(0xFFC8A96A), Color(0xFF9E7D3B)],
+                    colors: [Color(0xFFF88938), Color(0xFFE87722), Color(0xFFC25F14)],
                   ),
                   borderRadius: BorderRadius.circular(10),
                 ),
@@ -3130,7 +3130,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
       decoration: BoxDecoration(
         color: const Color(0xFF0F121A),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0x22C8A96A)),
+        border: Border.all(color: const Color(0x22E87722)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -3140,7 +3140,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
             children: [
               Row(
                 children: [
-                  Icon(icon, color: const Color(0xFFC8A96A), size: 18),
+                  Icon(icon, color: const Color(0xFFE87722), size: 18),
                   const SizedBox(width: 8),
                   Text(
                     title,
@@ -3151,12 +3151,12 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
-                  color: const Color(0x22C8A96A),
+                  color: const Color(0x22E87722),
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
                   badge,
-                  style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: Color(0xFFDFBE82)),
+                  style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: Color(0xFFF88938)),
                 ),
               ),
             ],
@@ -3169,7 +3169,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
           const SizedBox(height: 14),
           OutlinedButton(
             style: OutlinedButton.styleFrom(
-              side: const BorderSide(color: Color(0x44C8A96A)),
+              side: const BorderSide(color: Color(0x44E87722)),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
               minimumSize: const Size.fromHeight(38),
             ),
@@ -3186,7 +3186,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                 fontSize: 11,
                 fontWeight: FontWeight.bold,
                 letterSpacing: 1.0,
-                color: Color(0xFFC8A96A),
+                color: Color(0xFFE87722),
               ),
             ),
           ),
@@ -3206,8 +3206,8 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
           Container(
             color: const Color(0xFF090B10),
             child: const TabBar(
-              indicatorColor: Color(0xFFC8A96A),
-              labelColor: Color(0xFFC8A96A),
+              indicatorColor: Color(0xFFE87722),
+              labelColor: Color(0xFFE87722),
               unselectedLabelColor: Color(0xFF6B7280),
               labelStyle: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, letterSpacing: 0.5),
               tabs: [
@@ -3251,11 +3251,11 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
               const SizedBox(height: 18),
               OutlinedButton(
                 style: OutlinedButton.styleFrom(
-                  side: const BorderSide(color: Color(0xFFC8A96A)),
+                  side: const BorderSide(color: Color(0xFFE87722)),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                 ),
                 onPressed: () => setState(() => _tabIndex = 1),
-                child: const Text('RESERVE CHAUFFEUR', style: TextStyle(color: Color(0xFFC8A96A), fontSize: 12, letterSpacing: 1.0)),
+                child: const Text('RESERVE DRIVER', style: TextStyle(color: Color(0xFFE87722), fontSize: 12, letterSpacing: 1.0)),
               ),
             ],
           ),
@@ -3265,7 +3265,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
 
     return RefreshIndicator(
       onRefresh: _loadAllData,
-      color: const Color(0xFFC8A96A),
+      color: const Color(0xFFE87722),
       child: ListView.builder(
         padding: const EdgeInsets.fromLTRB(18, 18, 18, 180),
         itemCount: filtered.length,
@@ -3286,7 +3286,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                   onCall: () {
                     ArcherToast.show(
                       context,
-                      message: 'Calling assigned chauffeur specialist (+1 848-231-9997)...',
+                      message: 'Calling assigned driver specialist (+1 848-231-9997)...',
                       icon: Icons.phone_forwarded_rounded,
                     );
                   },
@@ -3300,11 +3300,11 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                           fontSize: 10,
                           fontWeight: FontWeight.bold,
                           letterSpacing: 1.6,
-                          color: Color(0xFFC8A96A),
+                          color: Color(0xFFE87722),
                         ),
                       ),
                       const SizedBox(width: 8),
-                      Expanded(child: Container(height: 1, color: const Color(0x18C8A96A))),
+                      Expanded(child: Container(height: 1, color: const Color(0x18E87722))),
                     ],
                   ),
                   const SizedBox(height: 12),
@@ -3318,7 +3318,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
             decoration: BoxDecoration(
               color: const Color(0xFF0F121A),
               borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: const Color(0x22C8A96A)),
+              border: Border.all(color: const Color(0x22E87722)),
             ),
             child: InkWell(
               borderRadius: BorderRadius.circular(14),
@@ -3338,12 +3338,12 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                           decoration: BoxDecoration(
-                            color: const Color(0x22C8A96A),
+                            color: const Color(0x22E87722),
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: Text(
                             ride.formattedStatus.toUpperCase(),
-                            style: const TextStyle(fontSize: 10, color: Color(0xFFDFBE82), fontWeight: FontWeight.bold),
+                            style: const TextStyle(fontSize: 10, color: Color(0xFFF88938), fontWeight: FontWeight.bold),
                           ),
                         ),
                       ],
@@ -3352,7 +3352,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Icon(Icons.trip_origin_rounded, color: Color(0xFFC8A96A), size: 14),
+                        const Icon(Icons.trip_origin_rounded, color: Color(0xFFE87722), size: 14),
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
@@ -3393,7 +3393,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                         ),
                       ),
                     ],
-                    const Divider(color: Color(0x18C8A96A), height: 1),
+                    const Divider(color: Color(0x18E87722), height: 1),
                     const SizedBox(height: 10),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -3404,7 +3404,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                         ),
                         Text(
                           ride.driverName != null ? 'Specialist: ${ride.driverName}' : 'View Details →',
-                          style: const TextStyle(fontSize: 11, color: Color(0xFFC8A96A), fontWeight: FontWeight.w600),
+                          style: const TextStyle(fontSize: 11, color: Color(0xFFE87722), fontWeight: FontWeight.w600),
                         ),
                       ],
                     ),
@@ -3415,13 +3415,13 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                         children: [
                           OutlinedButton.icon(
                             style: OutlinedButton.styleFrom(
-                              side: const BorderSide(color: Color(0x33C8A96A)),
+                              side: const BorderSide(color: Color(0x33E87722)),
                               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                               minimumSize: Size.zero,
                               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                             ),
-                            icon: const Icon(Icons.receipt_long_rounded, size: 13, color: Color(0xFFDFBE82)),
-                            label: const Text('INVOICE', style: TextStyle(fontSize: 10, color: Color(0xFFDFBE82), fontWeight: FontWeight.bold)),
+                            icon: const Icon(Icons.receipt_long_rounded, size: 13, color: Color(0xFFF88938)),
+                            label: const Text('INVOICE', style: TextStyle(fontSize: 10, color: Color(0xFFF88938), fontWeight: FontWeight.bold)),
                             onPressed: () {
                               ArcherToast.show(
                                 context,
@@ -3433,9 +3433,9 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                           const SizedBox(width: 8),
                           ElevatedButton.icon(
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0x22C8A96A),
-                              foregroundColor: const Color(0xFFDFBE82),
-                              side: const BorderSide(color: Color(0x44C8A96A)),
+                              backgroundColor: const Color(0x22E87722),
+                              foregroundColor: const Color(0xFFF88938),
+                              side: const BorderSide(color: Color(0x44E87722)),
                               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                               minimumSize: Size.zero,
                               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
@@ -3472,7 +3472,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
       backgroundColor: const Color(0xFF0C1018),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-        side: BorderSide(color: Color(0x44C8A96A), width: 1.2),
+        side: BorderSide(color: Color(0x44E87722), width: 1.2),
       ),
       builder: (context) {
         return DraggableScrollableSheet(
@@ -3491,7 +3491,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                     width: 38,
                     height: 4,
                     decoration: BoxDecoration(
-                      color: const Color(0x44C8A96A),
+                      color: const Color(0x44E87722),
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ),
@@ -3511,13 +3511,13 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                             fontSize: 14,
                             fontWeight: FontWeight.w800,
                             letterSpacing: 1.8,
-                            color: Color(0xFFDFBE82),
+                            color: Color(0xFFF88938),
                             fontFamily: 'serif',
                           ),
                         ),
                         const SizedBox(height: 2),
                         const Text(
-                          'Executive Chauffeur Detail • Telemetry Monitored',
+                          'Executive Driver Detail • Telemetry Monitored',
                           style: TextStyle(fontSize: 11, color: Color(0xFF9CA3AF)),
                         ),
                       ],
@@ -3581,7 +3581,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                   decoration: BoxDecoration(
                     color: const Color(0xFF131826),
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: const Color(0x33C8A96A)),
+                    border: Border.all(color: const Color(0x33E87722)),
                   ),
                   child: Column(
                     children: [
@@ -3595,10 +3595,10 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                                 height: 12,
                                 decoration: BoxDecoration(
                                   shape: BoxShape.circle,
-                                  border: Border.all(color: const Color(0xFFC8A96A), width: 2.5),
+                                  border: Border.all(color: const Color(0xFFE87722), width: 2.5),
                                 ),
                               ),
-                              Container(width: 1.5, height: 36, color: const Color(0x33C8A96A)),
+                              Container(width: 1.5, height: 36, color: const Color(0x33E87722)),
                               const Icon(Icons.location_on_rounded, color: Color(0xFFEF4444), size: 16),
                             ],
                           ),
@@ -3609,7 +3609,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                               children: [
                                 const Text(
                                   'PICKUP EMBARKATION',
-                                  style: TextStyle(fontSize: 9, fontWeight: FontWeight.bold, letterSpacing: 1.2, color: Color(0xFFC8A96A)),
+                                  style: TextStyle(fontSize: 9, fontWeight: FontWeight.bold, letterSpacing: 1.2, color: Color(0xFFE87722)),
                                 ),
                                 const SizedBox(height: 2),
                                 Text(
@@ -3637,7 +3637,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                         decoration: BoxDecoration(
                           color: const Color(0xFF0F1420),
                           borderRadius: BorderRadius.circular(10),
-                          border: Border.all(color: const Color(0x22C8A96A)),
+                          border: Border.all(color: const Color(0x22E87722)),
                         ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -3671,14 +3671,14 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                 ),
                 const SizedBox(height: 16),
 
-                // 1. Chauffeur Specialist Dossier (only when a chauffeur is assigned)
+                // 1. Driver Specialist Dossier (only when a driver is assigned)
                 if (ride.driverName != null && ride.driverName!.isNotEmpty) ...[
                   Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
                       color: const Color(0xFF131826),
                       borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: const Color(0x33C8A96A)),
+                      border: Border.all(color: const Color(0x33E87722)),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -3691,10 +3691,10 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
                                 color: const Color(0xFF1A2234),
-                                border: Border.all(color: const Color(0xFFC8A96A), width: 1.5),
+                                border: Border.all(color: const Color(0xFFE87722), width: 1.5),
                               ),
                               child: const Center(
-                                child: Icon(Icons.person_rounded, color: Color(0xFFDFBE82), size: 28),
+                                child: Icon(Icons.person_rounded, color: Color(0xFFF88938), size: 28),
                               ),
                             ),
                             const SizedBox(width: 14),
@@ -3716,8 +3716,8 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                                   ),
                                   const SizedBox(height: 3),
                                   Text(
-                                    ride.tierName ?? 'Assigned Executive Chauffeur',
-                                    style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Color(0xFFDFBE82)),
+                                    ride.tierName ?? 'Assigned Executive Driver',
+                                    style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Color(0xFFF88938)),
                                   ),
                                 ],
                               ),
@@ -3726,7 +3726,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                         ),
                         if (ride.driverBio != null && ride.driverBio!.isNotEmpty) ...[
                           const SizedBox(height: 12),
-                          const Divider(color: Color(0x22C8A96A), height: 1),
+                          const Divider(color: Color(0x22E87722), height: 1),
                           const SizedBox(height: 10),
                           Text(
                             ride.driverBio!,
@@ -3745,7 +3745,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                   decoration: BoxDecoration(
                     color: const Color(0xFF131826),
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: const Color(0x33C8A96A)),
+                    border: Border.all(color: const Color(0x33E87722)),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -3756,7 +3756,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                           Expanded(
                             child: Row(
                               children: [
-                                const Icon(Icons.directions_car_filled_rounded, color: Color(0xFFC8A96A), size: 18),
+                                const Icon(Icons.directions_car_filled_rounded, color: Color(0xFFE87722), size: 18),
                                 const SizedBox(width: 8),
                                 Flexible(
                                   child: Text(
@@ -3771,13 +3771,13 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                               decoration: BoxDecoration(
-                                color: const Color(0x22C8A96A),
+                                color: const Color(0x22E87722),
                                 borderRadius: BorderRadius.circular(6),
-                                border: Border.all(color: const Color(0x44C8A96A)),
+                                border: Border.all(color: const Color(0x44E87722)),
                               ),
                               child: Text(
                                 ride.vehiclePlate!,
-                                style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w900, letterSpacing: 1.2, color: Color(0xFFDFBE82)),
+                                style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w900, letterSpacing: 1.2, color: Color(0xFFF88938)),
                               ),
                             ),
                         ],
@@ -3800,14 +3800,14 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                     Expanded(
                       child: OutlinedButton.icon(
                         style: OutlinedButton.styleFrom(
-                          side: const BorderSide(color: Color(0x55C8A96A)),
+                          side: const BorderSide(color: Color(0x55E87722)),
                           backgroundColor: const Color(0xFF131826),
-                          foregroundColor: const Color(0xFFDFBE82),
+                          foregroundColor: const Color(0xFFF88938),
                           padding: const EdgeInsets.symmetric(vertical: 14),
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                         ),
                         icon: const Icon(Icons.phone_rounded, size: 16),
-                        label: const Text('CALL CHAUFFEUR', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, letterSpacing: 1.0)),
+                        label: const Text('CALL DRIVER', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, letterSpacing: 1.0)),
                         onPressed: () => ArcherDialer.call(context, ride.driverPhone),
                       ),
                     ),
@@ -3815,7 +3815,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                     Expanded(
                       child: ElevatedButton.icon(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFFC8A96A),
+                          backgroundColor: const Color(0xFFE87722),
                           foregroundColor: Colors.black,
                           padding: const EdgeInsets.symmetric(vertical: 14),
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -3839,13 +3839,13 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3.5),
       decoration: BoxDecoration(
-        color: const Color(0x18C8A96A),
+        color: const Color(0x18E87722),
         borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: const Color(0x33C8A96A)),
+        border: Border.all(color: const Color(0x33E87722)),
       ),
       child: Text(
         label,
-        style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: Color(0xFFDFBE82)),
+        style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: Color(0xFFF88938)),
       ),
     );
   }
@@ -3863,7 +3863,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
             fontSize: 11,
             letterSpacing: 2.2,
             fontWeight: FontWeight.bold,
-            color: Color(0xFFC8A96A),
+            color: Color(0xFFE87722),
           ),
         ),
         const SizedBox(height: 16),
@@ -3874,7 +3874,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
           decoration: BoxDecoration(
             color: const Color(0xFF0F121A),
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: const Color(0x22C8A96A)),
+            border: Border.all(color: const Color(0x22E87722)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -3889,10 +3889,10 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                     decoration: BoxDecoration(
-                      color: const Color(0x22C8A96A),
+                      color: const Color(0x22E87722),
                       borderRadius: BorderRadius.circular(6),
                     ),
-                    child: const Text('TIER 1 VIP', style: TextStyle(color: Color(0xFFDFBE82), fontSize: 9, fontWeight: FontWeight.bold)),
+                    child: const Text('TIER 1 VIP', style: TextStyle(color: Color(0xFFF88938), fontSize: 9, fontWeight: FontWeight.bold)),
                   ),
                 ],
               ),
@@ -3919,21 +3919,21 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
           decoration: BoxDecoration(
             color: const Color(0xFF0F121A),
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: const Color(0x22C8A96A)),
+            border: Border.all(color: const Color(0x22E87722)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text(
                 'DEFAULT RESIDENCE / DEPARTURE ADDRESS',
-                style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, letterSpacing: 1.5, color: Color(0xFFC8A96A)),
+                style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, letterSpacing: 1.5, color: Color(0xFFE87722)),
               ),
               const SizedBox(height: 12),
               Container(
                 decoration: BoxDecoration(
                   color: const Color(0xFF131722),
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: const Color(0x18C8A96A)),
+                  border: Border.all(color: const Color(0x18E87722)),
                 ),
                 child: TextField(
                   controller: _homeAddressController,
@@ -3943,7 +3943,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                     labelStyle: TextStyle(color: Color(0xFF9CA3AF), fontSize: 12),
                     hintText: 'e.g. 14 Berkeley Square, Mayfair',
                     hintStyle: TextStyle(color: Color(0xFF4B5563), fontSize: 12),
-                    prefixIcon: Icon(Icons.home_rounded, color: Color(0xFFC8A96A), size: 18),
+                    prefixIcon: Icon(Icons.home_rounded, color: Color(0xFFE87722), size: 18),
                     border: InputBorder.none,
                     contentPadding: EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                   ),
@@ -3953,7 +3953,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                 const SizedBox(height: 8),
                 Text(
                   _accountFeedback!,
-                  style: const TextStyle(fontSize: 12, color: Color(0xFFDFBE82)),
+                  style: const TextStyle(fontSize: 12, color: Color(0xFFF88938)),
                 ),
               ],
               const SizedBox(height: 14),
@@ -3961,7 +3961,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                 height: 42,
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [Color(0xFFDFBE82), Color(0xFFC8A96A), Color(0xFF9E7D3B)],
+                    colors: [Color(0xFFF88938), Color(0xFFE87722), Color(0xFFC25F14)],
                   ),
                   borderRadius: BorderRadius.circular(10),
                 ),
@@ -3991,7 +3991,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
           decoration: BoxDecoration(
             color: const Color(0xFF0F121A),
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: const Color(0x22C8A96A)),
+            border: Border.all(color: const Color(0x22E87722)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -4001,9 +4001,9 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                 children: [
                   Text(
                     'EXECUTIVE ASSISTANT (EA/PA) DELEGATES',
-                    style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, letterSpacing: 1.5, color: Color(0xFFC8A96A)),
+                    style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, letterSpacing: 1.5, color: Color(0xFFE87722)),
                   ),
-                  Icon(Icons.people_alt_outlined, color: Color(0xFFC8A96A), size: 16),
+                  Icon(Icons.people_alt_outlined, color: Color(0xFFE87722), size: 16),
                 ],
               ),
               const SizedBox(height: 8),
@@ -4021,7 +4021,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                 ..._assistantProfiles.map((asst) {
                   return ListTile(
                     contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.person, color: Color(0xFFC8A96A), size: 20),
+                    leading: const Icon(Icons.person, color: Color(0xFFE87722), size: 20),
                     title: Text(asst['name']?.toString() ?? 'Executive Assistant', style: const TextStyle(fontSize: 13, color: Colors.white)),
                     subtitle: Text(asst['email']?.toString() ?? '', style: const TextStyle(fontSize: 11, color: Color(0xFF6B7280))),
                   );
@@ -4037,17 +4037,17 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
           decoration: BoxDecoration(
             color: const Color(0xFF0F121A),
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: const Color(0x22C8A96A)),
+            border: Border.all(color: const Color(0x22E87722)),
           ),
           child: Column(
             children: [
               ListTile(
-                leading: const Icon(Icons.play_circle_outline_rounded, color: Color(0xFFC8A96A), size: 20),
+                leading: const Icon(Icons.play_circle_outline_rounded, color: Color(0xFFE87722), size: 20),
                 title: const Text('Replay Introduction Tutorial', style: TextStyle(fontSize: 13, color: Colors.white)),
                 trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 12, color: Color(0xFF6B7280)),
                 onTap: widget.onReplayTutorial,
               ),
-              const Divider(color: Color(0x18C8A96A), height: 1),
+              const Divider(color: Color(0x18E87722), height: 1),
               ListTile(
                 leading: const Icon(Icons.logout_rounded, color: Color(0xFFEF4444), size: 20),
                 title: const Text('Sign Out of Archer Account', style: TextStyle(fontSize: 13, color: Color(0xFFEF4444))),
@@ -4067,7 +4067,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                   fontSize: 10,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 2.5,
-                  color: const Color(0xFFC8A96A).withOpacity(0.7),
+                  color: const Color(0xFFE87722).withOpacity(0.7),
                   fontFamily: 'serif',
                 ),
               ),
@@ -4114,12 +4114,12 @@ class _VehicleAmenityChip extends StatelessWidget {
       decoration: BoxDecoration(
         color: const Color(0xFF0F1420),
         borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: const Color(0x22C8A96A)),
+        border: Border.all(color: const Color(0x22E87722)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 12, color: const Color(0xFFDFBE82)),
+          Icon(icon, size: 12, color: const Color(0xFFF88938)),
           const SizedBox(width: 4),
           Text(
             label,
@@ -4131,7 +4131,7 @@ class _VehicleAmenityChip extends StatelessWidget {
   }
 }
 
-/// Real Google Maps route & live chauffeur telemetry widget backed by
+/// Real Google Maps route & live driver telemetry widget backed by
 /// GET /customer/rides/{id}/tracking and Google Maps Static API.
 class ArcherLiveRouteMapWidget extends StatefulWidget {
   final ArcherApiClient? api;
@@ -4233,7 +4233,7 @@ class _ArcherLiveRouteMapWidgetState extends State<ArcherLiveRouteMapWidget> {
       'size=640x320',
       'scale=2',
       'maptype=roadmap',
-      'markers=${Uri.encodeComponent('color:0xC8A96A|label:P|$origin')}',
+      'markers=${Uri.encodeComponent('color:0xE87722|label:P|$origin')}',
     ];
 
     if (dest.isNotEmpty && dest != origin) {
@@ -4281,7 +4281,7 @@ class _ArcherLiveRouteMapWidgetState extends State<ArcherLiveRouteMapWidget> {
     final eta = _tracking?.etaMinutes;
     final statusBadge = isLive
         ? 'LIVE GPS • TRACKING'
-        : (_isTrackableStatus ? 'AWAITING CHAUFFEUR GPS' : 'SCHEDULED ROUTE');
+        : (_isTrackableStatus ? 'AWAITING DRIVER GPS' : 'SCHEDULED ROUTE');
     final etaBadge = eta != null
         ? 'ETA: $eta MIN'
         : ((widget.status == 'at_doorstep' || widget.status == 'at_your_doorstep') ? 'ARRIVED' : 'ROUTE');
@@ -4293,7 +4293,7 @@ class _ArcherLiveRouteMapWidgetState extends State<ArcherLiveRouteMapWidget> {
       decoration: BoxDecoration(
         color: const Color(0xFF0F1420),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0x44C8A96A), width: 1.2),
+        border: Border.all(color: const Color(0x44E87722), width: 1.2),
         boxShadow: const [
           BoxShadow(
             color: Color(0x33000000),
@@ -4313,7 +4313,7 @@ class _ArcherLiveRouteMapWidgetState extends State<ArcherLiveRouteMapWidget> {
                     loadingBuilder: (context, child, loadingProgress) {
                       if (loadingProgress == null) return child;
                       return const Center(
-                        child: CircularProgressIndicator(color: Color(0xFFC8A96A), strokeWidth: 2),
+                        child: CircularProgressIndicator(color: Color(0xFFE87722), strokeWidth: 2),
                       );
                     },
                     errorBuilder: (context, error, stackTrace) => _buildFallbackBanner(
@@ -4332,7 +4332,7 @@ class _ArcherLiveRouteMapWidgetState extends State<ArcherLiveRouteMapWidget> {
               decoration: BoxDecoration(
                 color: const Color(0xF00F1420),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: const Color(0x55C8A96A), width: 1),
+                border: Border.all(color: const Color(0x55E87722), width: 1),
                 boxShadow: const [
                   BoxShadow(color: Colors.black38, blurRadius: 6),
                 ],
@@ -4345,7 +4345,7 @@ class _ArcherLiveRouteMapWidgetState extends State<ArcherLiveRouteMapWidget> {
                     height: 7,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: isLive ? const Color(0xFF10B981) : const Color(0xFFC8A96A),
+                      color: isLive ? const Color(0xFF10B981) : const Color(0xFFE87722),
                     ),
                   ),
                   const SizedBox(width: 6),
@@ -4355,7 +4355,7 @@ class _ArcherLiveRouteMapWidgetState extends State<ArcherLiveRouteMapWidget> {
                       fontSize: 10,
                       fontWeight: FontWeight.w800,
                       letterSpacing: 0.8,
-                      color: Color(0xFFDFBE82),
+                      color: Color(0xFFF88938),
                     ),
                   ),
                 ],
@@ -4370,7 +4370,7 @@ class _ArcherLiveRouteMapWidgetState extends State<ArcherLiveRouteMapWidget> {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
               decoration: BoxDecoration(
-                color: isLive ? const Color(0xF010B981) : const Color(0xF0C8A96A),
+                color: isLive ? const Color(0xF010B981) : const Color(0xF0E87722),
                 borderRadius: BorderRadius.circular(12),
                 boxShadow: const [
                   BoxShadow(color: Colors.black26, blurRadius: 4),
@@ -4400,16 +4400,16 @@ class _ArcherLiveRouteMapWidgetState extends State<ArcherLiveRouteMapWidget> {
                 decoration: BoxDecoration(
                   color: const Color(0xF00F1420),
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: const Color(0x55C8A96A)),
+                  border: Border.all(color: const Color(0x55E87722)),
                 ),
                 child: const Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.map_rounded, size: 13, color: Color(0xFFDFBE82)),
+                    Icon(Icons.map_rounded, size: 13, color: Color(0xFFF88938)),
                     SizedBox(width: 5),
                     Text(
                       'OPEN IN GOOGLE MAPS',
-                      style: TextStyle(fontSize: 9.5, fontWeight: FontWeight.w800, color: Color(0xFFDFBE82)),
+                      style: TextStyle(fontSize: 9.5, fontWeight: FontWeight.w800, color: Color(0xFFF88938)),
                     ),
                   ],
                 ),
@@ -4475,7 +4475,7 @@ class _ArcherLiveRouteMapWidgetState extends State<ArcherLiveRouteMapWidget> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.map_outlined, color: Color(0xFFC8A96A), size: 28),
+          const Icon(Icons.map_outlined, color: Color(0xFFE87722), size: 28),
           const SizedBox(height: 8),
           Text(
             msg,
@@ -4631,7 +4631,7 @@ class _UberStyleMapPainter extends CustomPainter {
     canvas.drawRect(dropoffRect, dropoffOuter);
     canvas.drawRect(Rect.fromCenter(center: endPoint, width: 4, height: 4), dropoffInner);
 
-    // 8. Chauffeur Car Marker with Live Pulsing Radar Beacon
+    // 8. Driver Car Marker with Live Pulsing Radar Beacon
     final carPoint = Offset(w * 0.49, h * 0.44);
 
     final radarPaint = Paint()
@@ -4644,7 +4644,7 @@ class _UberStyleMapPainter extends CustomPainter {
     canvas.drawCircle(carPoint, 8, carHalo);
     canvas.drawCircle(carPoint, 6.5, carBg);
 
-    final carDot = Paint()..color = const Color(0xFFDFBE82);
+    final carDot = Paint()..color = const Color(0xFFF88938);
     canvas.drawCircle(carPoint, 2.8, carDot);
   }
 
@@ -4674,7 +4674,7 @@ class ArcherAddressField extends StatefulWidget {
     required this.hint,
     required this.icon,
     required this.iconColor,
-    this.borderColor = const Color(0x22C8A96A),
+    this.borderColor = const Color(0x22E87722),
     required this.googleMapsKey,
     this.countries = const ['us'],
     this.onRemove,
@@ -4804,7 +4804,7 @@ class _ArcherAddressFieldState extends State<ArcherAddressField> {
             decoration: BoxDecoration(
               color: const Color(0xFF131826),
               borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: const Color(0x44C8A96A)),
+              border: Border.all(color: const Color(0x44E87722)),
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -4820,7 +4820,7 @@ class _ArcherAddressFieldState extends State<ArcherAddressField> {
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                     child: Row(
                       children: [
-                        const Icon(Icons.place_rounded, size: 15, color: Color(0xFFC8A96A)),
+                        const Icon(Icons.place_rounded, size: 15, color: Color(0xFFE87722)),
                         const SizedBox(width: 10),
                         Expanded(
                           child: Text(

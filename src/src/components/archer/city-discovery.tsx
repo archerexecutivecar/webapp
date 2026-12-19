@@ -29,7 +29,7 @@ export function CityDiscovery() {
                   wherever you go.
                 </>
               }
-              description="Each Archer city has its own service profile — chauffeur service, airport transfers, hourly availability and private aviation support, confirmed by dispatch."
+              description="Each Archer city has its own service profile — driver service, airport transfers, hourly availability and private aviation support, confirmed by dispatch."
             />
 
             <Reveal delay={0.12}>

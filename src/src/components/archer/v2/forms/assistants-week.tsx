@@ -67,7 +67,7 @@ export function AssistantsWeek() {
     return (
       <FormShell>
         <Done title="Your executive's week is in good hands." backHref="/services/assistants" backLabel="Back to For EA's & PA's">
-          <p className={doneP}>Your plan reference is <Ref>{reference}</Ref>. Your dedicated dispatch team will confirm each ride, chauffeur and vehicle, and send updates the way you asked.</p>
+          <p className={doneP}>Your plan reference is <Ref>{reference}</Ref>. Your dedicated dispatch team will confirm each ride, driver and vehicle, and send updates the way you asked.</p>
           <p className={doneP}>Consider it handled. Let Archer help you get things done.</p>
         </Done>
       </FormShell>
@@ -118,7 +118,7 @@ export function AssistantsWeek() {
             <Fieldset legend="Your executive">
               <Grid min={240}>
                 <Text label="Executive's name (or initials)" />
-                <Text label="Executive's mobile (optional, for chauffeur updates)" type="tel" />
+                <Text label="Executive's mobile (optional, for driver updates)" type="tel" />
                 <label className="flex flex-col gap-1.5 text-[14px] text-[#C9C3BB]">Preferred vehicle
                   <select value={veh} onChange={(e) => setVeh(e.target.value)} className={inputCls}>{VEH_OPTS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
                 </label>
@@ -152,7 +152,7 @@ export function AssistantsWeek() {
                           <option value="airport_in">Airport pickup</option>
                           <option value="airport_out">Airport drop-off</option>
                           <option value="p2p">Point to point</option>
-                          <option value="hourly">Hourly (chauffeur stays with them)</option>
+                          <option value="hourly">Hourly (driver stays with them)</option>
                         </select>
                       </label>
                       <Text label="Date" name={`ride_${r.id}_date`} type="date" value={r.date} onChange={(e) => patch(r.id, { date: e.target.value })} />

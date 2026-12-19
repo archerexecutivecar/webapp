@@ -229,7 +229,7 @@ export default function PaymentsEarningsPage() {
                 onChange={(e) => setQuoteInput({ ...quoteInput, service: e.target.value })}
                 style={{ width: '100%', background: 'var(--surface-2)', border: '1px solid var(--border)', color: 'var(--text)', padding: '6px 8px', borderRadius: 4 }}
               >
-                <option value="hourly">Hourly Chauffeur</option>
+                <option value="hourly">Hourly Driver</option>
                 <option value="airport">Airport Transfer</option>
                 <option value="p2p">Point to Point</option>
                 <option value="client">Client Car</option>
@@ -529,7 +529,7 @@ export default function PaymentsEarningsPage() {
 
       {/* Explanatory Footnote box matching Screenshot 6 */}
       <div style={{ marginTop: 24, padding: '14px 18px', background: 'var(--surface-2)', border: '1px solid var(--border)', borderRadius: 6, fontSize: '0.78rem', color: 'var(--muted)', lineHeight: 1.5 }}>
-        Card payments are charged to the client’s card on file via Stripe at ride completion. Cash and Venmo payments are collected in person by the chauffeur and only available to clients with prior admin approval. Stripe processing fees apply only to card transactions.
+        Card payments are charged to the client’s card on file via Stripe at ride completion. Cash and Venmo payments are collected in person by the driver and only available to clients with prior admin approval. Stripe processing fees apply only to card transactions.
       </div>
     </div>
   );

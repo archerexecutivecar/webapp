@@ -89,7 +89,7 @@ function Detail() {
       {ride.chauffeur && (
         <section className="card" aria-label="Your chauffeur" style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
           <div className="avatar" style={ride.chauffeur.avatar_url ? { backgroundImage: `url(${ride.chauffeur.avatar_url})` } : undefined}>{ride.chauffeur.avatar_url ? "" : ride.chauffeur.name.slice(0, 1)}</div>
-          <div><div className="muted" style={{ fontSize: 13 }}>YOUR CHAUFFEUR</div><strong style={{ fontFamily: "var(--head)", fontSize: 16 }}>{ride.chauffeur.name}</strong></div>
+          <div><div className="muted" style={{ fontSize: 13 }}>YOUR DRIVER</div><strong style={{ fontFamily: "var(--head)", fontSize: 16 }}>{ride.chauffeur.name}</strong></div>
         </section>
       )}
 

@@ -62,7 +62,7 @@ const DEFAULT_CONFIG: ClubConfig = {
   ],
   community_title: "Driven by service, on and off the road.",
   community_body:
-    "Many of our chauffeurs come from military and law-enforcement service. Giving back is part of who we are. Archer supports the veterans, first responders and neighbors who make our community what it is, here at Fort Monmouth and across New Jersey.",
+    "Many of our drivers come from military and law-enforcement service. Giving back is part of who we are. Archer supports the veterans, first responders and neighbors who make our community what it is, here at Fort Monmouth and across New Jersey.",
   causes: [
     { k: "Veterans", v: "Rides, sponsorships and volunteer time for organizations that serve veterans and their families.", note: "Monmouth County & NJ" },
     { k: "First responders", v: "Honoring the police, fire and EMS families who protect our towns.", note: "Community partnerships" },

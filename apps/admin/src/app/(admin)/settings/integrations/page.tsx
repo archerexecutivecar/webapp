@@ -818,7 +818,7 @@ export default function IntegrationsSettingsPage() {
                     </span>
                     <div>
                       <h2>Payment Processing (Stripe)</h2>
-                      <p>Secure credit card vaulting, booking deposits, and automated chauffeur payout settlements.</p>
+                      <p>Secure credit card vaulting, booking deposits, and automated driver payout settlements.</p>
                     </div>
                   </div>
                   <a
@@ -888,8 +888,8 @@ export default function IntegrationsSettingsPage() {
                       <MessageSquare size={16} />
                     </span>
                     <div>
-                      <h2>SMS Telemetry & Chauffeur Alerts</h2>
-                      <p>Powers real-time SMS ride confirmations, chauffeur dispatch alerts, and arrival notifications.</p>
+                      <h2>SMS Telemetry & Driver Alerts</h2>
+                      <p>Powers real-time SMS ride confirmations, driver dispatch alerts, and arrival notifications.</p>
                     </div>
                   </div>
                 </div>
@@ -921,7 +921,7 @@ export default function IntegrationsSettingsPage() {
                     </span>
                     <div>
                       <h2>DocuSign Electronic Signatures</h2>
-                      <p>Automates legally binding client-car liability agreements and chauffeur NDA execution.</p>
+                      <p>Automates legally binding client-car liability agreements and driver NDA execution.</p>
                     </div>
                   </div>
                   <a

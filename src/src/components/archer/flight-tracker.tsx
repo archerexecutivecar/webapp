@@ -166,7 +166,7 @@ export function FlightTracker() {
                   Our awareness.
                 </>
               }
-              description="Look up any flight by flight number or aircraft tail number. For booked journeys, Archer dispatch coordinates your chauffeur around your flight details."
+              description="Look up any flight by flight number or aircraft tail number. For booked journeys, Archer dispatch coordinates your driver around your flight details."
             />
 
             <Reveal delay={0.12}>

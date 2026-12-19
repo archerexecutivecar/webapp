@@ -15,6 +15,7 @@ const MENU = [
   ["POINT TO POINT", "/services/point-to-point"],
   ["CLIENT CAR", "/services/client-car"],
   ["CONCIERGE", "/services/concierge"],
+  ["FBO & HOTEL CONCIERGE", "/services/fbo-hotel-concierge"],
   ["FOR EA'S & PA'S", "/services/assistants"],
   ["TIERS OF SERVICE", "/tiers"],
   ["FLEET", "/fleet"],
@@ -39,7 +40,7 @@ export function AppStores() {
   return (
     <div className="mt-1.5 flex flex-col items-center gap-3">
       {live ? (
-        <span className="text-center text-[15px] text-[#B3ADA5]">Book rides, track your chauffeur live, and keep your profile and receipts in one place.</span>
+        <span className="text-center text-[15px] text-[#B3ADA5]">Book rides, track your driver live, and keep your profile and receipts in one place.</span>
       ) : (
         <>
           <span className="rounded-full border border-[#E87722] px-3 py-1 text-[12px] font-semibold tracking-[0.14em] text-[#E87722]">COMING SOON</span>

@@ -125,7 +125,7 @@ export default function Login() {
           <p className="muted" style={{ margin: 0, fontSize: 14 }}>
             {mode === "register"
               ? "Create an Archer account to book and manage your private rides."
-              : "Sign in to access your itinerary, vehicle tracking, and chauffeur details."}
+              : "Sign in to access your itinerary, vehicle tracking, and driver details."}
           </p>
         </div>
 
